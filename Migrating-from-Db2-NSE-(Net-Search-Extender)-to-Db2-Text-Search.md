@@ -6,6 +6,7 @@
 
  So, reference to this documentation to create your own test migration and migration script before apply to production. 
 
+
 **# Introduction**
 
 Db2 NSE (Net Search Extender) and Text Search are features that makes the database available for text searching.
@@ -31,6 +32,7 @@ _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.ad
 
 So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must migrate to Text Search
 
+
 **# Differences about the NSE and Text Search**
 
  Next Search Extender is like a plugin that you installs in the Db2 Server.
@@ -54,6 +56,46 @@ Net Search <br>
 
 Text Search <br>
   _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
+<br>
 
+**# Test Case**
 
-vwvrevrevr
+## **1) Creating a Sample Database for Text Search**
+
+ There is a script bundled with Db2 that creates a database with data to be used with NSE.
+
+ So I created the NSE environment running that script:
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> ./nsesample NSEdb_<br>
+_Setup the database NSEdb ..._<br>
+_Create the text indexes ..._<br>
+_Check /home/db2inst2/nsesample.log for execution information._<br>
+
+ 
+ Basically, that script makes the following (it does more, but those are the core):
+
+_db2 "create table db2ext.texttab (docid INTEGER NOT NULL, author VARCHAR(50), title VARCHAR(50),_
+_comment LONG VARCHAR, price DECIMAL(8,2), PRIMARY KEY (docid))" >> $HOME/nsesample.log_
+<br>
+_db2 "create table db2ext.htmltab (DOCID INTEGER NOT NULL PRIMARY KEY, CATEGORY_
+_VARCHAR(20), DATE DATE, HTMLFILE CLOB(1M), FILENAME VARCHAR(20))" >>_
+_$HOME/nsesample.log_
+<br>
+_db2text start_
+<br>
+_export DB2DBDFT=<db_name>_
+<br>
+_db2text enable database for text_
+<br>
+_db2text "create index DB2EXT.COMMENT for text on DB2EXT.TEXTTAB (COMMENT) ATTRIBUTES_
+_(CAST(PRICE AS DOUBLE) AS PRICE) CACHE TABLE(docid,title) TEMPORARY MAXIMUM CACHE_
+_SIZE 1 " >> $HOME/nsesample.log_
+<br>
+_db2text "create index DB2EXT.HTMLIDX for text on DB2EXT.HTMLTAB(HTMLFILE) format HTML"_
+<br>
+_db2text update index DB2EXT.COMMENT for text_
+<br>
+_db2text update index DB2EXT.HTMLIDX for text_
+<br>
+
+vsdvfbfbfbf
