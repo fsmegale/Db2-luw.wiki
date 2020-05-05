@@ -72,7 +72,7 @@ _Setup the database NSEdb ..._<br>
 _Create the text indexes ..._<br>
 _Check /home/db2inst2/nsesample.log for execution information._<br><br>
  
- Basically, that script makes the following (it does more, but those are the core):<br>
+ Basically, that script makes the following (it does more, but those are the core):<br><br>
 
 _db2 "create table db2ext.texttab (docid INTEGER NOT NULL, author VARCHAR(50), title VARCHAR(50),_
 _comment LONG VARCHAR, price DECIMAL(8,2), PRIMARY KEY (docid))" >> $HOME/nsesample.log_
