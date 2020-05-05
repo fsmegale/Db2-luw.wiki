@@ -323,4 +323,16 @@ _https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin
 
 _**db2iupdt - Update instances command**_<br>
 _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0002060.html_<br>
+
+_**Deprecated functionality in Version 10.1**<br> https://www.ibm.com/support/knowledgecenter/en/SSEPGG_10.1.0/com.ibm.db2.luw.wn.doc/doc/c0023496.html_<br>
+
+_**Discontinued functionality in Version 11.5**<br> https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.wn.doc/doc/c0023234.html_<br>
+
+_**Db2 Text Search v11.5**_<br>
+_https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0051296.html_<br>
+
+_**Scenario: Indexing and searching - V9.7**_<br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.ts.doc/doc/c0053088.html_<br>
+
+_**Db2 Text Search and Net Search Extender comparison**<br> https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br>
  
