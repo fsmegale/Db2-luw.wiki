@@ -76,26 +76,26 @@ _Check /home/db2inst2/nsesample.log for execution information._<br>
 
 _db2 "create table db2ext.texttab (docid INTEGER NOT NULL, author VARCHAR(50), title VARCHAR(50),_
 _comment LONG VARCHAR, price DECIMAL(8,2), PRIMARY KEY (docid))" >> $HOME/nsesample.log_
-<br>
+<br><br>
 _db2 "create table db2ext.htmltab (DOCID INTEGER NOT NULL PRIMARY KEY, CATEGORY_
 _VARCHAR(20), DATE DATE, HTMLFILE CLOB(1M), FILENAME VARCHAR(20))" >>_
 _$HOME/nsesample.log_
-<br>
+<br><br>
 _db2text start_
-<br>
+<br><br>
 _export DB2DBDFT=<db_name>_
-<br>
+<br><br>
 _db2text enable database for text_
-<br>
+<br><br>
 _db2text "create index DB2EXT.COMMENT for text on DB2EXT.TEXTTAB (COMMENT) ATTRIBUTES_
 _(CAST(PRICE AS DOUBLE) AS PRICE) CACHE TABLE(docid,title) TEMPORARY MAXIMUM CACHE_
 _SIZE 1 " >> $HOME/nsesample.log_
-<br>
+<br><br>
 _db2text "create index DB2EXT.HTMLIDX for text on DB2EXT.HTMLTAB(HTMLFILE) format HTML"_
-<br>
+<br><br>
 _db2text update index DB2EXT.COMMENT for text_
-<br>
+<br><br>
 _db2text update index DB2EXT.HTMLIDX for text_
-<br>
+<br><br>
 
 vsdvfbfbfbf
