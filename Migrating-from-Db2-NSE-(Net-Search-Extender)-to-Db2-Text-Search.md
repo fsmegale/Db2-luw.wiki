@@ -2,6 +2,8 @@
 
  This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
 
+ It contains a Test Case step by step and several references to help you and avoid spending time looking for more documentation.
+
  This won't cover capacity planning, for example. That is crucial in most production systems.
 
  So, reference to this documentation to create your own test migration and migration script before apply to production. 
@@ -72,7 +74,7 @@ Text Search <br>
 
 **# Test Case**
 
-## **1) Creating a Sample Database for Text Search**
+## **1) Creating a Sample Database for text searching**
 
  There is a script bundled with Db2 that creates a database with data to be used with NSE.
 
@@ -159,4 +161,41 @@ _(...)// I truncated the output because it is too long._
 _export DB2DBDFT=nsedb_
 <br><br>
 
-3.4) 
+### **3.4) Checking if NSE and Text Search are started:**<br><br>
+
+_db2inst2@linux-cpo9:~> db2text start_<br>
+_CTE0185 The update and locking services are already active._<br><br>
+
+_db2inst2@linux-cpo9:~> db2ts "START FOR TEXT"_<br>
+_SQL20427N An error occurred during a text search administration procedure or command. The error message is "CIE00204 Instance services already started. ". SQLSTATE=38H14_<br><br>
+
+### **3.5) Enabling database for Text Search tool:**<br><br>
+
+_db2inst2@linux-cpo9:~> db2ts ENABLE DATABASE FOR TEXT_<br>
+_CIE00001 Operation completed successfully._
+<br><br>
+
+### **3.6) Checking the NSE index status:**<br><br>
+
+ Per the query output, the index is Active (Active Flag =1 )<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG_
+_from DB2EXT.TTEXTCOLUMNS_<br>
+_INDEXIDENTIFIER      ACTIVEFLAG_<br>
+_------------------   -----------_<br>
+_IX393318 1_<br>
+_IX403318 1_<br>
+_2 record(s) selected._<br><br>
+
+ 
+ We can see IX393318 is the index Comment. And IX403318 is the index HTMLIDX.<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select EVENTVIEWNAME,INDNAME from_<br>
+_db2ext.TEXTINDEXES"_<br>
+_EVENTVIEWNAME          INDNAME_<br>
+_--------------------- ---------_<br>
+_EVENTIX393318          COMMENT_<br>
+_EVENTIX403318          HTMLIDX_<br>
+_2 record(s) selected._<br><br>
+
+3.7)
