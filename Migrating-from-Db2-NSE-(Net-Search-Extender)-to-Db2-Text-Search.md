@@ -3,9 +3,11 @@ Db2 NSE (Net Search Extender) and Text Search are features that makes the databa
 Db2 NSE is deprecated since version 10.1 and it was discontinued in v11.5:
 
 "
-_The following product has been deprecated in Version 10.1:
+
+_The following product has been deprecated in Version 10.1:_
 
 _Net Search Extender_
+
 "
 
 Deprecated functionality in Version 10.1
