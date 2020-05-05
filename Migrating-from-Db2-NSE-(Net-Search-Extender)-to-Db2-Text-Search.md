@@ -31,7 +31,7 @@ _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.ad
 
 So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must migrate to Text Search
 
-Differences about the NSE and Text Search
+**# Differences about the NSE and Text Search**
 
  Next Search Extender is like a plugin that you installs in the Db2 Server.
 
@@ -43,4 +43,19 @@ Db2 Text Search and Net Search Extender comparison
 https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/d
 oc/c0052757.html 
 
- 
+ Another point is that the prefixes to administrative commands are different on each tool as bellow:
+
+ db2ts - prefixes for the Text Search tool. Example: _db2ts "start for text"_
+ db2text - prefixes for the Net Search Extender tool. Example: _db2text start_
+
+ Also, the queries my have different operators, so you may need to change your application. For example:
+
+Net Search
+ _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
+
+
+Text Search
+ _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
+
+
+vwvrevrevr
