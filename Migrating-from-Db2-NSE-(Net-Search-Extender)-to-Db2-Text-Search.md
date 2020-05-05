@@ -1,3 +1,11 @@
+**# Objective**
+
+ This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
+
+ This won't cover capacity planning, for example. That is crucial in most production systems.
+
+ So, reference to this documentation to create your own test migration and migration script before apply to production. 
+
 **# Introduction**
 
 Db2 NSE (Net Search Extender) and Text Search are features that makes the database available for text searching.
@@ -21,4 +29,18 @@ _**Db2 Text Search**_
 _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0051296.html_
 
 
-So, if you make use of NSE you must migrate to Text Search
+So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must migrate to Text Search
+
+Differences about the NSE and Text Search
+
+ Next Search Extender is like a plugin that you installs in the Db2 Server.
+
+ Text Search is bundled with the product or may be installed in a separated sever if desired, as already mentioned.
+
+ In the documentation bellow you will find the functionally comparison between those:
+
+Db2 Text Search and Net Search Extender comparison
+https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/d
+oc/c0052757.html 
+
+ 
