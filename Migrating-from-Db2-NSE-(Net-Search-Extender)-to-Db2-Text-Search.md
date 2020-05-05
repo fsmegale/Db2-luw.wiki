@@ -64,15 +64,13 @@ Text Search <br>
 
  There is a script bundled with Db2 that creates a database with data to be used with NSE.
 
- So I created the NSE environment running that script:
+ So I created the NSE environment running that script:<br><br>
 
 
 _db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> ./nsesample NSEdb_<br>
 _Setup the database NSEdb ..._<br>
 _Create the text indexes ..._<br>
-_Check /home/db2inst2/nsesample.log for execution information._<br>
-
-
+_Check /home/db2inst2/nsesample.log for execution information._<br><br>
  
  Basically, that script makes the following (it does more, but those are the core):
 
