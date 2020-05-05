@@ -98,17 +98,17 @@ _db2text update index DB2EXT.COMMENT for text_
 _db2text update index DB2EXT.HTMLIDX for text_
 <br><br>
 
-2) Testing the NSE
+## **2) Testing the NSE**
 
  I am doing a query that uses the NSE text search ability.
 
  Note I am using double quotes, once it is the correct syntax (operator) for NSE:<br><br>
 
-_db2 => SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, '"mystery"') = 1_
-_TITLE_
-_--------------------------------------------------_
-_The Testament_
-_1 record(s) selected._
+_db2 => SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, '"mystery"') = 1_<br>
+_TITLE_<br>
+_--------------------------------------------------_<br>
+_The Testament_<br>
+_1 record(s) selected._<br>
 <br><br>
  
 ## **3) Migrating from NSE to Text Search:**
