@@ -305,7 +305,7 @@ _sh: cteprisc: not found_<br>
 _CTE0249 Executable program "cteprisc" terminated abnormally._<br><br>
 
  To fix it I run the _db2iupdt_ for the instance.
-<br>
+<br><br>
 
 ## **5) Additional Documentation Reference:**<br><br>
 
