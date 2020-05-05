@@ -48,13 +48,12 @@ _**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/supp
 
  Also, the queries my have different operators, so you may need to change your application. For example:
 
-Net Search
-
- _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
+Net Search <br>
+  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
 
 
 Text Search <br>
- _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
+  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 
 
 vwvrevrevr
