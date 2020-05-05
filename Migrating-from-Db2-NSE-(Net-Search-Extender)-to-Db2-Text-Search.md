@@ -54,7 +54,6 @@ Net Search
 
 
 Text Search
-
  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 
 
