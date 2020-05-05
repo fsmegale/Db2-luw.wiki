@@ -30,7 +30,19 @@ _**Db2 Text Search**_
 _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0051296.html_
 
 
+# **Note**
+
 So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must migrate to Text Search
+
+I will use Db2 11.1 for this Test Case.
+
+Starting with Version 9.7 Fix Pack 3 and later fix packs, DB2 Text Search and Net Search Extender text indexes can coexist on the same table column, according to the documentation below:
+
+https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.ts.doc/doc/c0053088.html
+
+I strongly recommend that you first migrate from NSE to Text Search before upgrading to Db2 v11.5. 
+
+In that way you will be able to let Text Search working while NSE is stopped. If any problem, you may want to to Text Search and start NSE again, so you will not be impacted while you fix the problem with Text Search. 
 
 
 **# Differences about the NSE and Text Search**
