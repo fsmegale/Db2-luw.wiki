@@ -293,7 +293,34 @@ _any activated index using the DEACTIVATE CACHE command, or use the FORCE option
 _db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop force_<br>
 _CTE0001 Operation completed successfully._<br><br>
 
-## **4) Additional Documentation Reference:**<br><br>
+
+## **4) Error found during the tests:**<br><br>
+
+ While trying to start the NSE, I received the error CTE0249<br><br>
+
+_db2inst2@linux-cpo9: db2text start_<br>
+_sh: cteprisc: not found_<br>
+_sh: cteprisc: not found_<br>
+_sh: cteprisc: not found_<br>
+_CTE0249 Executable program "cteprisc" terminated abnormally._<br><br>
+
+ To fix it I run the _db2iupdt_ for the instance.
 
 
+## **5) Additional Documentation Reference:**<br><br>
+
+_**Db2 Text Search and Net Search Extender comparison**_<br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br><br>
+
+_**Migrate DB2 Net Search Extender indexes to DB2 TextSearch**_<br>
+_https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmigration/dm-1203textsearchmigration-pdf.pdf_<br><br>
+
+_**Migration overview from Net Search Extender to Db2 Text Search**_<br>
+_https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0053115.html_<br><br>
+
+_**Application migration**_<br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/d12oc/c0059119.html_<br><br>
+
+_**db2iupdt - Update instances command**_<br>
+_https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0002060.html_<br><br>
  
