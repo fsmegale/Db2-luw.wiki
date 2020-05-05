@@ -305,15 +305,15 @@ _sh: cteprisc: not found_<br>
 _CTE0249 Executable program "cteprisc" terminated abnormally._<br><br>
 
  To fix it I run the _db2iupdt_ for the instance.
-
+<br>
 
 ## **5) Additional Documentation Reference:**<br><br>
 
 _**Db2 Text Search and Net Search Extender comparison**_<br>
-_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br><br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br>
 
 _**Migrate DB2 Net Search Extender indexes to DB2 TextSearch**_<br>
-_https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmigration/dm-1203textsearchmigration-pdf.pdf_<br><br>
+_https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmigration/dm-1203textsearchmigration-pdf.pdf_<br>
 
 _**Migration overview from Net Search Extender to Db2 Text Search**_<br>
 _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0053115.html_<br><br>
