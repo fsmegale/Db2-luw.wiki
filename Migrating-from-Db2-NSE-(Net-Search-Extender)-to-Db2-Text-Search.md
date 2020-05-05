@@ -231,4 +231,69 @@ _1 record(s) selected._<br><br>
  At this moment I have an Active NSE index and an Inactive Text Search index for the same column of the table.
 <br><br>
 
-3.10)
+### **3.10) Activating the Text Search index:**<br><br>
+
+ Activating the Text Search index will make the NSE index be inactive for that column.<br>
+
+ Activating the Text Search index:<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "ALTER INDEX DB2ts.COMMENT FOR TEXT SET ACTIVE"_<br>
+_CIE00001 Operation completed successfully._<br><br>
+
+ Confirming that the NSE index got inactive (Active Flag = 0 for indexID IX393318):
+<br>
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG from DB2EXT.TTEXTCOLUMNS_<br>
+_INDEXIDENTIFIER ACTIVEFLAG_<br>
+_------------------ -----------_<br>
+_IX393318 0_<br>
+_IX403318 1_<br>
+_2 record(s) selected._<br><br>
+
+ Confirming that the Text Search index got Activated:<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"_<br>
+_INDSCHEMA INDNAME INDSTATUS_<br>
+_-------------- -------------- ----------_<br>
+_DB2TS COMMENT ACTIVE_<br>
+_1 record(s) selected._<br>
+<br>
+
+### **3.11) Testing the query that will make use of the Text Search index:**<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, 'mystery') = 1"_<br>
+_TITLE_<br>
+_--------------------------------------------------_<br>
+_The Testament_<br>
+_1 record(s) selected._<br><br>
+
+
+ Nice. It worked.
+
+<br><br>
+### **3.12) Dropping the NSE index and stopping the NSE service:**<br><br>
+
+ In production, I recommend to drop the NSE indexes just after several days using the Text Search and making sure if is fully working.
+
+ If you are comfortable that Text Search is working and NSE will not be needed any more, go ahead and drop its indexes and stop it like this:
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.COMMENT for_
+_text"_<br>
+_CTE0001 Operation completed successfully._<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.HTMLIDX for text"_<br>
+_CTE0001 Operation completed successfully._<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "disable database for text"_<br>
+_CTE0001 Operation completed successfully._<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop_<br>
+_CTE0261 There is at least one cache activated for a text index in this instance. Deactivate the cache for_
+_any activated index using the DEACTIVATE CACHE command, or use the FORCE option to stop._<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop force_<br>
+_CTE0001 Operation completed successfully._<br><br>
+
+## **4) Additional Documentation Reference:**<br><br>
+
+
+ 
