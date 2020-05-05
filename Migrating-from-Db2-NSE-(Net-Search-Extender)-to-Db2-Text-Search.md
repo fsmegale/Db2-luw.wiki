@@ -141,7 +141,7 @@ _The request was successfully executed._
  
 <br><br>
 
-### ** 3.2) Checking the Text Search configuration:**
+### **3.2) Checking the Text Search configuration:**
 
  Use the _printAll_ option from configTool to check it:<br><br>
 
@@ -198,4 +198,37 @@ _EVENTIX393318          COMMENT_<br>
 _EVENTIX403318          HTMLIDX_<br>
 _2 record(s) selected._<br><br>
 
-3.7)
+### **3.7) Create a Text Search index for the same column that already has a NSE index**<br><br>
+
+ Note:
+
+ "If there exists an NSE index on the same column then the Text
+Search index by default will be created in inactive state. After migration, for enabling the searches using the Text Search index instead of NSE index then we need to use ALTER INDEX and set index as active. Refer
+the below steps for further details."
+<br><br>
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "create index DB2ts.COMMENT for text on DB2EXT.TEXTTAB (COMMENT)"_<br>
+_CIE00001 Operation completed successfully._
+<br><br>
+
+### **3.8) Populating the new Text Search index:**<br><br>
+
+ To populate the index, it is necessary to run the "update index" command:<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts update index DB2ts.COMMENT for text_<br>
+_CIE00001 Operation completed successfully._<br>
+<br>
+
+### **3.9) Checking the Text Search index status:**<br><br>
+
+ As we can see, the new index is Inactive.<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"_<br>
+_INDSCHEMA INDNAME INDSTATUS_<br>
+_------------------- ---------- ----------_<br>
+_DB2TS COMMENT INACTIVE_<br>
+_1 record(s) selected._<br><br>
+
+ At this moment I have an Active NSE index and an Inactive Text Search index for the same column of the table.
+<br><br>
+
+3.10)
