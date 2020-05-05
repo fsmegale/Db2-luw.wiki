@@ -39,9 +39,7 @@ So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must mi
 
  In the documentation bellow you will find the functionally comparison between those:
 
-Db2 Text Search and Net Search Extender comparison
-https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/d
-oc/c0052757.html 
+_**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/d oc/c0052757.html _
 
  Another point is that the prefixes to administrative commands are different on each tool as bellow:
 
@@ -51,10 +49,12 @@ oc/c0052757.html
  Also, the queries my have different operators, so you may need to change your application. For example:
 
 Net Search
+
  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
 
 
 Text Search
+
  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 
 
