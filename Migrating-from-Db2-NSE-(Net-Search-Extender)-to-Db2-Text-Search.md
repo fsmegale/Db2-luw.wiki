@@ -98,4 +98,53 @@ _db2text update index DB2EXT.COMMENT for text_
 _db2text update index DB2EXT.HTMLIDX for text_
 <br><br>
 
-vsdvfbfbfbf
+2) Testing the NSE
+
+ I am doing a query that uses the NSE text search ability.
+
+ Note I am using double quotes, once it is the correct syntax (operator) for NSE:<br><br>
+
+_db2 => SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, '"mystery"') = 1_
+_TITLE_
+_--------------------------------------------------_
+_The Testament_
+_1 record(s) selected._
+<br><br>
+ 
+## **3) Migrating from NSE to Text Search:**
+
+ ### **3.1) Configuring the Text Search**
+
+
+ Use the _configTool_ to configure the communication port fot the Text Search, log and temp directories:<br><br>
+
+_db2inst2@linux-cpo9:~/sqllib/db2tss/bin> ./configTool configureParams -logPath_
+_/home/db2inst2/sqllib/db2dump/ -tempDirPath /home/db2inst2/sqllib/db2dump/_
+_The request was successfully executed._
+<br>
+_db2inst2@linux-cpo9:~/sqllib/db2tss/bin> configTool configureHTTPListener -configPath /home/db2inst2/sqllib/db2tss/config -adminHTTPPort 50005_
+_The request was successfully executed._
+ 
+<br><br>
+
+### ** 3.2) Checking the Text Search configuration:**
+
+ Use the _printAll_ option from configTool to check it:<br><br>
+
+_db2inst2@linux-cpo9:/opt/ibm/db2/V11.1/db2tss/bin> ./configTool printAll -configPath /home/db2inst2/sqllib/db2tss/config_
+<br>
+_Build version = 5.2.1.0_
+_Build number = 4694_
+_Build timestamp = 2014/09/04 21:24:52.199_
+_Jar manifest version = 5.2.1.0, 4694, 2014/09/04 21:24:52.199_
+_(...)// I truncated the output because it is too long._
+ <br><br>
+
+### **3.3) Export the DB2DBDFT**
+
+ You need to export the DB2DBDFT to let the NSE and Text Search know what the database you are working with. In my case, the database name é "nsedb"
+<br><br>
+_export DB2DBDFT=nsedb_
+<br><br>
+
+3.4) 
