@@ -326,6 +326,7 @@ the below steps for further details."
 Nice. It worked.
 
 <br>
+
 # **4) Change your Application**
 
  Your application may be using the syntax to query the database that works only with Db2 NSE.
