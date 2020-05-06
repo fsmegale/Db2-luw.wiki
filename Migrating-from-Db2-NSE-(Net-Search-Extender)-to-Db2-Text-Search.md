@@ -1,6 +1,6 @@
 # **Objective**
 
- >This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
+ This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
 
  It contains a Test Case step by step and several references to help you and avoid spending time looking for more documentation.
 
@@ -74,11 +74,11 @@ _**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/supp
  Also, the queries my have different operators, so you may need to change your application. For example:
 
 Net Search <br>
-_SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
+    _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
 
 
 Text Search <br>
-_SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
+    _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 <br>
 
 # **Test Case**
