@@ -338,7 +338,7 @@ Nice. It worked.
 _**Migrate DB2 Net Search Extender indexes to DB2 TextSearch**_<br>
 _https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmigration/dm-1203textsearchmigration-pdf.pdf_
 
-<br><br>
+<br>
 ### **5) Dropping the NSE index and stopping the NSE service:**<br><br>
 
  In production, I recommend to drop the NSE indexes just after several days using the Text Search and making sure if is fully working.
