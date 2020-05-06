@@ -207,7 +207,7 @@ _EVENTIX393318          COMMENT_<br>
 _EVENTIX403318          HTMLIDX_<br>
 _2 record(s) selected._<br><br>
 
-     ### **3.6.1) Determining the NSE indexes that you have:**
+     3.6.1) Determining the NSE indexes that you have:
    
        There is no tool that will automatically export the DDL (Data Definition Language) of the create indexes from NSE.
 
