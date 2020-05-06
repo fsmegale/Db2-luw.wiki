@@ -32,7 +32,7 @@ _**Db2 Text Search**_
 _https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0051296.html_
 
 
-# **Note**
+# **Note 1 - Very Important**
 
 So, if you make use of NSE and are planning to upgrade to Db2 v11.5, you must migrate to Text Search
 
@@ -45,6 +45,12 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.t
 I strongly recommend that you first migrate from NSE to Text Search before upgrading to Db2 v11.5. 
 
 In that way you will be able to let Text Search working while NSE is stopped. If any problem, you may want to to Text Search and start NSE again, so you will not be impacted while you fix the problem with Text Search. 
+
+# **Note 2**
+
+ Basically, the migration consists in create the indexes in the Text Search and drop the indexes from NSE.
+  
+ You won't actually migrate the indexes from NSE to the Text Search tool.
 
 
 **# Differences about the NSE and Text Search**
