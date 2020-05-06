@@ -71,7 +71,7 @@ _**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/supp
  db2ts - prefixes for the Text Search tool. Example: _db2ts "start for text"_<br>
  db2text - prefixes for the Net Search Extender tool. Example: _db2text start_
 
- Also, the queries my have different operators, so you may need to change your application. For example:
+ Also, the queries may have different operators, so you may need to change your application. For example:
 
 Net Search
 
