@@ -404,4 +404,6 @@ _**Scenario: Indexing and searching - V9.7**_<br>
 _https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.ts.doc/doc/c0053088.html_<br>
 
 _**Db2 Text Search and Net Search Extender comparison**<br> https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br>
- 
+
+_**Creating a text search index**_<br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/t_creatingafulltextindex.html_ <br>
