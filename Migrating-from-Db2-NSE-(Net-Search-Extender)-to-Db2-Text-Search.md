@@ -52,6 +52,9 @@ In that way you will be able to let Text Search working while NSE is stopped. If
   
  You won't actually migrate the indexes from NSE to the Text Search tool.
 
+# **Note 3**
+
+ If you still have questions after reading this documentation, please, check the links/documents listed in the end of this article (section "_Additional Documentation Reference_"). The answer may be there.
 
 # **Differences about the NSE and Text Search**
 
