@@ -243,7 +243,7 @@ It would be nice if you had those DDLs saved anywhere.
 
    Based in your queries outputs from section 3.6.1 above, create the DDL ("create index") for the Text Search.
 
-      The "create index" statement would be:
+The "create index" statement would be:
 <br><br>
 _db2ts "CREATE INDEX index-name FOR TEXT ON table-name (column-name)"_
 <br><br>
