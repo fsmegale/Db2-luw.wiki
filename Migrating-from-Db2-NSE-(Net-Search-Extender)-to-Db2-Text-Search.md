@@ -74,12 +74,11 @@ _**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/supp
  Also, the queries my have different operators, so you may need to change your application. For example:
 
 Net Search <br>
-    _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
+    SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1
 
 
 Text Search <br>
-    _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
-<br>
+    SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1
 
 # **Test Case**
 
@@ -90,10 +89,10 @@ Text Search <br>
  So I created the NSE environment running that script:<br><br>
 
 
-    _db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> ./nsesample NSEdb_<br>
-    _Setup the database NSEdb ..._<br>
-    _Create the text indexes ..._<br>
-    _Check /home/db2inst2/nsesample.log for execution information._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> ./nsesample NSEdb
+    Setup the database NSEdb ...
+    Create the text indexes ...
+    Check /home/db2inst2/nsesample.log for execution information.
  
  Basically, that script makes the following (it does more, but those are the core):<br><br>
 
