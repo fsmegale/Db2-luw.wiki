@@ -1,6 +1,6 @@
 # **Objective**
 
- This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
+ >This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
 
  It contains a Test Case step by step and several references to help you and avoid spending time looking for more documentation.
 
