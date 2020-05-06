@@ -278,7 +278,7 @@ _1 record(s) selected._<br><br>
 
  Nice. It worked.
 
-<br><br>
+<br>
 # **4) Change your Application**
 
  Your application may be using the syntax to query the database that works only with Db2 NSE.
