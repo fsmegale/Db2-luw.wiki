@@ -1,4 +1,4 @@
-**# Objective**
+# **Objective**
 
  This documentation has the objective to help you to migrate from Db2 NSE (Net Search Extender) to Text Search, via a Test Case I created.
 
