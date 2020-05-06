@@ -53,7 +53,7 @@ In that way you will be able to let Text Search working while NSE is stopped. If
  You won't actually migrate the indexes from NSE to the Text Search tool.
 
 
-**# Differences about the NSE and Text Search**
+# **Differences about the NSE and Text Search**
 
  Next Search Extender is like a plugin that you installs in the Db2 Server.
 
@@ -78,7 +78,7 @@ Text Search <br>
   _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 <br>
 
-**# Test Case**
+# **Test Case**
 
 ## **1) Creating a Sample Database for text searching**
 
