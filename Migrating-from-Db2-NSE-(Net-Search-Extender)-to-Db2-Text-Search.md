@@ -127,12 +127,12 @@ _db2text update index DB2EXT.HTMLIDX for text_
 
  Note I am using double quotes, once it is the correct syntax (operator) for NSE:<br><br>
 
-_db2 => SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, '"mystery"') = 1_<br>
-_TITLE_<br>
-_--------------------------------------------------_<br>
-_The Testament_<br>
-_1 record(s) selected._<br>
-<br><br>
+    db2 => SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, '"mystery"') = 1
+    TITLE
+    --------------------------------------------------
+    The Testament
+    1 record(s) selected.
+
  
 ## **3) Migrating from NSE to Text Search:**
 
