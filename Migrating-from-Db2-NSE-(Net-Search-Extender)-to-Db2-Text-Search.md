@@ -322,7 +322,8 @@ the below steps for further details."
     1 record(s) selected.
 
 
- Nice. It worked.
+<br> 
+Nice. It worked.
 
 <br>
 # **4) Change your Application**
