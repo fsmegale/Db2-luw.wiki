@@ -9,7 +9,7 @@
  So, reference to this documentation to create your own test migration and migration script before apply to production. 
 
 
-**# Introduction**
+# **Introduction**
 
 Db2 NSE (Net Search Extender) and Text Search are features that makes the database available for text searching.
 
