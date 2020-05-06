@@ -141,8 +141,7 @@ _db2text update index DB2EXT.HTMLIDX for text_
 
  Use the _configTool_ to configure the communication port fot the Text Search, log and temp directories:<br><br>
 
-    db2inst2@linux-cpo9:~/sqllib/db2tss/bin> ./configTool configureParams -logPath /home/db2inst2/sqllib/db2dump/ - 
-    tempDirPath /home/db2inst2/sqllib/db2dump/
+    db2inst2@linux-cpo9:~/sqllib/db2tss/bin> ./configTool configureParams -logPath /home/db2inst2/sqllib/db2dump/ -tempDirPath /home/db2inst2/sqllib/db2dump/
     The request was successfully executed.
 
     db2inst2@linux-cpo9:~/sqllib/db2tss/bin> configTool configureHTTPListener -configPath /home/db2inst2/sqllib/db2tss/config adminHTTPPort 50005
@@ -154,14 +153,14 @@ _db2text update index DB2EXT.HTMLIDX for text_
 
  Use the _printAll_ option from configTool to check it:<br><br>
 
-_db2inst2@linux-cpo9:/opt/ibm/db2/V11.1/db2tss/bin> ./configTool printAll -configPath /home/db2inst2/sqllib/db2tss/config_
-<br>
-_Build version = 5.2.1.0_
-_Build number = 4694_
-_Build timestamp = 2014/09/04 21:24:52.199_
-_Jar manifest version = 5.2.1.0, 4694, 2014/09/04 21:24:52.199_
-_(...)// I truncated the output because it is too long._
- <br><br>
+    db2inst2@linux-cpo9:/opt/ibm/db2/V11.1/db2tss/bin> ./configTool printAll -configPath /home/db2inst2/sqllib/db2tss/config
+    
+    Build version = 5.2.1.0
+    Build number = 4694
+    Build timestamp = 2014/09/04 21:24:52.199
+    Jar manifest version = 5.2.1.0, 4694, 2014/09/04 21:24:52.199
+    (...)// I truncated the output because it is too long.
+
 
 ### **3.3) Export the DB2DBDFT**
 
