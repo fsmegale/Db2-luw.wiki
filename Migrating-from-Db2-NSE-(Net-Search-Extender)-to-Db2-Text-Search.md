@@ -165,46 +165,45 @@ _db2text update index DB2EXT.HTMLIDX for text_
 ### **3.3) Export the DB2DBDFT**
 
  You need to export the DB2DBDFT to let the NSE and Text Search know what the database you are working with. In my case, the database name é "nsedb"
-<br><br>
-_export DB2DBDFT=nsedb_
-<br><br>
+
+    export DB2DBDFT=nsedb
+
 
 ### **3.4) Checking if NSE and Text Search are started:**<br><br>
 
-_db2inst2@linux-cpo9:~> db2text start_<br>
-_CTE0185 The update and locking services are already active._<br><br>
+    db2inst2@linux-cpo9:~> db2text start
+    CTE0185 The update and locking services are already active.
 
-_db2inst2@linux-cpo9:~> db2ts "START FOR TEXT"_<br>
-_SQL20427N An error occurred during a text search administration procedure or command. The error message is "CIE00204 Instance services already started. ". SQLSTATE=38H14_<br><br>
+    db2inst2@linux-cpo9:~> db2ts "START FOR TEXT"
+    SQL20427N An error occurred during a text search administration procedure or command. The error message is "CIE00204 
+    Instance services already started. ". SQLSTATE=38H14
 
 ### **3.5) Enabling database for Text Search tool:**<br><br>
 
-_db2inst2@linux-cpo9:~> db2ts ENABLE DATABASE FOR TEXT_<br>
-_CIE00001 Operation completed successfully._
-<br><br>
+    db2inst2@linux-cpo9:~> db2ts ENABLE DATABASE FOR TEXT
+    CIE00001 Operation completed successfully.
+
 
 ### **3.6) Checking the NSE index status:**<br><br>
 
  Per the query output, the index is Active (Active Flag =1 )<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG_
-_from DB2EXT.TTEXTCOLUMNS_<br>
-_INDEXIDENTIFIER      ACTIVEFLAG_<br>
-_------------------   -----------_<br>
-_IX393318 1_<br>
-_IX403318 1_<br>
-_2 record(s) selected._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG from DB2EXT.TTEXTCOLUMNS
+    INDEXIDENTIFIER      ACTIVEFLAG
+    ------------------   -----------
+    IX393318              1
+    IX403318              1
+    2 record(s) selected.
 
  
  We can see IX393318 is the index Comment. And IX403318 is the index HTMLIDX.<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select EVENTVIEWNAME,INDNAME from_<br>
-_db2ext.TEXTINDEXES"_<br>
-_EVENTVIEWNAME          INDNAME_<br>
-_--------------------- ---------_<br>
-_EVENTIX393318          COMMENT_<br>
-_EVENTIX403318          HTMLIDX_<br>
-_2 record(s) selected._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select EVENTVIEWNAME,INDNAME from db2ext.TEXTINDEXES"
+    EVENTVIEWNAME          INDNAME
+    --------------------- ---------
+    EVENTIX393318          COMMENT
+    EVENTIX403318          HTMLIDX
+    2 record(s) selected.
 
 ### **3.6.1) Determining the NSE indexes that you have:**
    
@@ -224,15 +223,15 @@ table db2ext.TCONFIGURATION (its view: db2ext.INDEXCONFIGURATION)<br>
 
 This is an example of query (please check the tables/views above. Do not be limited to this query example):<br><br>
 
-_db2inst2@linux-cpo9:/> db2 select "substr(INDEXSCHEMA,1,7) as INDEXSCHEMA ,substr(INDEXNAME,1,8) as INDEXNAME,substr(TABLESCHEMA,1,8) AS TABBLESCHAME,substr(TABLENAME,1,10) as TABLENAME,substr(COLUMN,1,8) as COLUMN,substr(FORMAT,1,7) as FORMAT from db2ext.TEXTCOLUMNS"_<br>
+    db2inst2@linux-cpo9:/> db2 select "substr(INDEXSCHEMA,1,7) as INDEXSCHEMA ,substr(INDEXNAME,1,8) as INDEXNAME,substr(TABLESCHEMA,1,8) AS TABBLESCHAME,substr(TABLENAME,1,10) as TABLENAME,substr(COLUMN,1,8) as COLUMN,substr(FORMAT,1,7) as FORMAT from db2ext.TEXTCOLUMNS"
 
-_INDEXSCHEMA INDEXNAME TABBLESCHAME TABLENAME  COLUMN   FORMAT_<br>
-_----------- --------- ------------ ---------- -------- -------_<br>
-_DB2EXT      COMMENT   DB2EXT       TEXTTAB    COMMENT  TEXT_<br>
-_DB2EXT      HTMLIDX   DB2EXT       HTMLTAB    HTMLFILE HTML_<br>
+    INDEXSCHEMA INDEXNAME TABBLESCHAME TABLENAME  COLUMN   FORMAT
+    ----------- --------- ------------ ---------- -------- -------
+    DB2EXT      COMMENT   DB2EXT       TEXTTAB    COMMENT  TEXT
+    DB2EXT      HTMLIDX   DB2EXT       HTMLTAB    HTMLFILE HTML
 
-  _2 record(s) selected._<br>
-<br>
+    2 record(s) selected.
+
      So, query the NSE catalog tables to determine the NSE indexes you have.
    
 It would be nice if you had those DDLs saved anywhere.
@@ -243,9 +242,9 @@ It would be nice if you had those DDLs saved anywhere.
    Based in your queries outputs from section 3.6.1 above, create the DDL ("create index") for the Text Search.
 
 The "create index" statement would be:
-<br><br>
-_db2ts "CREATE INDEX index-name FOR TEXT ON table-name (column-name)"_
-<br><br>
+
+    db2ts "CREATE INDEX index-name FOR TEXT ON table-name (column-name)"
+
  Please, refer the following documentation to check permissions and any restrictions:
 <br><br>
 _**Creating a text search index**_<br>
@@ -262,27 +261,27 @@ the below steps for further details."
   So, in my environment, I did:
 <br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "create index DB2ts.COMMENT for text on DB2EXT.TEXTTAB (COMMENT)"_<br>
-_CIE00001 Operation completed successfully._
-<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "create index DB2ts.COMMENT for text on DB2EXT.TEXTTAB(COMMENT)"
+    CIE00001 Operation completed successfully.
+
 
 ### **3.8) Populating the new Text Search index:**<br><br>
 
  To populate the index, it is necessary to run the "update index" command:<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts update index DB2ts.COMMENT for text_<br>
-_CIE00001 Operation completed successfully._<br>
-<br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts update index DB2ts.COMMENT for text
+    CIE00001 Operation completed successfully.
+
 
 ### **3.9) Checking the Text Search index status:**<br><br>
 
  As we can see, the new index is Inactive.<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"_<br>
-_INDSCHEMA INDNAME INDSTATUS_<br>
-_------------------- ---------- ----------_<br>
-_DB2TS COMMENT INACTIVE_<br>
-_1 record(s) selected._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"
+    INDSCHEMA INDNAME    INDSTATUS
+    --------- ---------- ----------
+    DB2TS     COMMENT    INACTIVE
+    1 record(s) selected.
 
  At this moment I have an Active NSE index and an Inactive Text Search index for the same column of the table.
 <br><br>
@@ -293,34 +292,34 @@ _1 record(s) selected._<br><br>
 
  Activating the Text Search index:<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "ALTER INDEX DB2ts.COMMENT FOR TEXT SET ACTIVE"_<br>
-_CIE00001 Operation completed successfully._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "ALTER INDEX DB2ts.COMMENT FOR TEXT SET ACTIVE"
+    CIE00001 Operation completed successfully.
 
  Confirming that the NSE index got inactive (Active Flag = 0 for indexID IX393318):
-<br>
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG from DB2EXT.TTEXTCOLUMNS_<br>
-_INDEXIDENTIFIER ACTIVEFLAG_<br>
-_------------------ -----------_<br>
-_IX393318 0_<br>
-_IX403318 1_<br>
-_2 record(s) selected._<br><br>
+
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 select INDEXIDENTIFIER,ACTIVEFLAG from DB2EXT.TTEXTCOLUMNS
+    INDEXIDENTIFIER ACTIVEFLAG
+    ----------- -----------
+    IX393318    0
+    IX403318    1
+    2 record(s) selected.
 
  Confirming that the Text Search index got Activated:<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"_<br>
-_INDSCHEMA INDNAME INDSTATUS_<br>
-_-------------- -------------- ----------_<br>
-_DB2TS COMMENT ACTIVE_<br>
-_1 record(s) selected._<br>
-<br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "select indschema, indname, indstatus from SYSIBMTS.TSINDEXES"
+    INDSCHEMA INDNAME INDSTATUS
+    --------- -------- ----------
+    DB2TS     COMMENT  ACTIVE
+    1 record(s) selected.
+
 
 ### **3.11) Testing the query that will make use of the Text Search index:**<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "SELECT title FROM db2ext.texttab WHERE CONTAINS(comment, 'mystery') = 1"_<br>
-_TITLE_<br>
-_--------------------------------------------------_<br>
-_The Testament_<br>
-_1 record(s) selected._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2 "SELECT title FROM db2ext.texttab WHERE CONTAINS(comment,'mystery') = 1"
+    TITLE
+    ----------------------
+    The Testament
+    1 record(s) selected.
 
 
  Nice. It worked.
@@ -344,33 +343,31 @@ _https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmi
 
  If you are comfortable that Text Search is working and NSE will not be needed any more, go ahead and drop its indexes and stop it like this:
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.COMMENT for_
-_text"_<br>
-_CTE0001 Operation completed successfully._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.COMMENT for text"
+    CTE0001 Operation completed successfully.
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.HTMLIDX for text"_<br>
-_CTE0001 Operation completed successfully._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "drop index DB2EXT.HTMLIDX for text"
+    CTE0001 Operation completed successfully.
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "disable database for text"_<br>
-_CTE0001 Operation completed successfully._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text "disable database for text"
+    CTE0001 Operation completed successfully.
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop_<br>
-_CTE0261 There is at least one cache activated for a text index in this instance. Deactivate the cache for_
-_any activated index using the DEACTIVATE CACHE command, or use the FORCE option to stop._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop
+    CTE0261 There is at least one cache activated for a text index in this instance. Deactivate the cache for any activated index using the DEACTIVATE CACHE command, or use the FORCE option to stop.
 
-_db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop force_<br>
-_CTE0001 Operation completed successfully._<br><br>
+    db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop force
+    CTE0001 Operation completed successfully.
 
 
 ## **6) Error found during the tests:**<br><br>
 
  While trying to start the NSE, I received the error CTE0249<br><br>
 
-_db2inst2@linux-cpo9: db2text start_<br>
-_sh: cteprisc: not found_<br>
-_sh: cteprisc: not found_<br>
-_sh: cteprisc: not found_<br>
-_CTE0249 Executable program "cteprisc" terminated abnormally._<br><br>
+    db2inst2@linux-cpo9: db2text start
+    sh: cteprisc: not found
+    sh: cteprisc: not found>
+    sh: cteprisc: not found
+    CTE0249 Executable program "cteprisc" terminated abnormally.
 
  To fix it I run the _db2iupdt_ for the instance.
 <br><br>
