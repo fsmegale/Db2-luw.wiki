@@ -217,10 +217,10 @@ In other words, to know the NSE indexes you have, you need to query the NSE cata
 
 Those tables and views are:
 
-table db2ext.TEXTCOLUMNS
-table db2ext.TEXTINDEXES
-table db2ext.TMODELS (its views: db2ext.MODELS, db2ext.TEXTINDEXFORMATS)
-table db2ext.TCONFIGURATION (its view: db2ext.INDEXCONFIGURATION)
+table db2ext.TEXTCOLUMNS<br>
+table db2ext.TEXTINDEXES<br>
+table db2ext.TMODELS (its views: db2ext.MODELS, db2ext.TEXTINDEXFORMATS)<br>
+table db2ext.TCONFIGURATION (its view: db2ext.INDEXCONFIGURATION)<br>
 
 
 This is an example of query (please check the tables/views above. Do not be limited to this query example):<br><br>
