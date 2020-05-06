@@ -276,7 +276,19 @@ _1 record(s) selected._<br><br>
  Nice. It worked.
 
 <br><br>
-### **3.12) Dropping the NSE index and stopping the NSE service:**<br><br>
+# **4) Change your Application**
+
+ Your application may be using the syntax to query the database that works only with Db2 NSE.
+
+ So you need to review the queries of the application and change it to use the syntax for Text Search.
+
+ Please, refer the documentation below in the "Application Migration" section, to help you to change those syntaxes. 
+
+_**Migrate DB2 Net Search Extender indexes to DB2 TextSearch**_<br>
+_https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmigration/dm-1203textsearchmigration-pdf.pdf_
+
+<br><br>
+### **5) Dropping the NSE index and stopping the NSE service:**<br><br>
 
  In production, I recommend to drop the NSE indexes just after several days using the Text Search and making sure if is fully working.
 
@@ -300,7 +312,7 @@ _db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2text stop force_<br>
 _CTE0001 Operation completed successfully._<br><br>
 
 
-## **4) Error found during the tests:**<br><br>
+## **6) Error found during the tests:**<br><br>
 
  While trying to start the NSE, I received the error CTE0249<br><br>
 
@@ -313,7 +325,7 @@ _CTE0249 Executable program "cteprisc" terminated abnormally._<br><br>
  To fix it I run the _db2iupdt_ for the instance.
 <br><br>
 
-## **5) Additional Documentation Reference:**<br><br>
+## **7) Additional Documentation Reference:**<br><br>
 
 _**Db2 Text Search and Net Search Extender comparison**_<br>
 _https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br>
