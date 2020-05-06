@@ -55,7 +55,7 @@ In that way you will be able to let Text Search working while NSE is stopped. If
 # **Note 3**
 
  If you still have questions after reading this documentation, please, check the links/documents listed in the end of this article (section "_Additional Documentation Reference_"). The answer may be there.
-
+<br>
 # **Differences about the NSE and Text Search**
 
  Next Search Extender is like a plugin that you installs in the Db2 Server.
