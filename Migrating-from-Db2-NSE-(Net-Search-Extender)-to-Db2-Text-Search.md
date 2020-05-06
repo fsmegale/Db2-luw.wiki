@@ -207,7 +207,51 @@ _EVENTIX393318          COMMENT_<br>
 _EVENTIX403318          HTMLIDX_<br>
 _2 record(s) selected._<br><br>
 
+     ### **3.6.1) Determining the NSE indexes that you have:**
+   
+       There is no tool that will automatically export the DDL (Data Definition Language) of the create indexes from NSE.
+
+       Nether db2look will do that.
+
+       In other words, to know the NSE indexes you have, you need to query the NSE catalog tables or views.
+
+       Those tables and views are:
+
+table db2ext.TEXTCOLUMNS
+table db2ext.TEXTINDEXES
+table db2ext.TMODELS (its views: db2ext.MODELS, db2ext.TEXTINDEXFORMATS)
+table db2ext.TCONFIGURATION (its view: db2ext.INDEXCONFIGURATION)
+
+
+      This is an example of query (please check the tables/views above. Do not be limited to this query example):<br><br>
+
+_db2inst2@linux-cpo9:/> db2 select "substr(INDEXSCHEMA,1,7) as INDEXSCHEMA ,substr(INDEXNAME,1,8) as INDEXNAME,substr(TABLESCHEMA,1,8) AS TABBLESCHAME,substr(TABLENAME,1,10) as TABLENAME,substr(COLUMN,1,8) as COLUMN,substr(FORMAT,1,7) as FORMAT from db2ext.TEXTCOLUMNS"_<br>
+
+_INDEXSCHEMA INDEXNAME TABBLESCHAME TABLENAME  COLUMN   FORMAT_<br>
+_----------- --------- ------------ ---------- -------- -------_<br>
+_DB2EXT      COMMENT   DB2EXT       TEXTTAB    COMMENT  TEXT_<br>
+_DB2EXT      HTMLIDX   DB2EXT       HTMLTAB    HTMLFILE HTML_<br>
+
+  _2 record(s) selected._<br>
+<br>
+     So, query the NSE catalog tables to determine the NSE indexes you have.
+   
+     It would be nice if you had those DDLs saved anywhere.
+     <br>
+
 ### **3.7) Create a Text Search index for the same column that already has a NSE index**<br><br>
+
+   Based in your queries outputs from section 3.6.1 above, create the DDL ("create index") for the Text Search.
+
+      The "create index" statement would be:
+<br><br>
+_db2ts "CREATE INDEX index-name FOR TEXT ON table-name (column-name)"_
+<br><br>
+ Please, refer the following documentation to check permissions and any restrictions:
+<br><br>
+_**Creating a text search index**_<br>
+_https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/t_creatingafulltextindex.htm_l
+<br><br>
 
  Note:
 
@@ -215,6 +259,10 @@ _2 record(s) selected._<br><br>
 Search index by default will be created in inactive state. After migration, for enabling the searches using the Text Search index instead of NSE index then we need to use ALTER INDEX and set index as active. Refer
 the below steps for further details."
 <br><br>
+
+  So, in my environment, I did:
+<br><br>
+
 _db2inst2@linux-cpo9:~/sqllib/samples/extenders/db2ext> db2ts "create index DB2ts.COMMENT for text on DB2EXT.TEXTTAB (COMMENT)"_<br>
 _CIE00001 Operation completed successfully._
 <br><br>
