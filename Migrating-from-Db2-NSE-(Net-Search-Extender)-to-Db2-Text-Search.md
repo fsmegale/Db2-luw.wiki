@@ -68,17 +68,17 @@ _**Db2 Text Search and Net Search Extender comparison** https://www.ibm.com/supp
 
  Another point is that the prefixes to administrative commands are different on each tool as bellow:
 
- db2ts - prefixes for the Text Search tool. Example: _db2ts "start for text"_
+ db2ts - prefixes for the Text Search tool. Example: _db2ts "start for text"_<br>
  db2text - prefixes for the Net Search Extender tool. Example: _db2text start_
 
  Also, the queries my have different operators, so you may need to change your application. For example:
 
 Net Search <br>
-  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
+     _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" | "pulitzer" & "book"') = 1_
 
 
 Text Search <br>
-  _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
+     _SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'author || pulitzer && book') = 1_ 
 <br>
 
 # **Test Case**
