@@ -141,12 +141,12 @@ _db2text update index DB2EXT.HTMLIDX for text_
 
  Use the _configTool_ to configure the communication port fot the Text Search, log and temp directories:<br><br>
 
-_db2inst2@linux-cpo9:~/sqllib/db2tss/bin> ./configTool configureParams -logPath_
-_/home/db2inst2/sqllib/db2dump/ -tempDirPath /home/db2inst2/sqllib/db2dump/_
-_The request was successfully executed._
-<br>
-_db2inst2@linux-cpo9:~/sqllib/db2tss/bin> configTool configureHTTPListener -configPath /home/db2inst2/sqllib/db2tss/config -adminHTTPPort 50005_
-_The request was successfully executed._
+    db2inst2@linux-cpo9:~/sqllib/db2tss/bin> ./configTool configureParams -logPath /home/db2inst2/sqllib/db2dump/ - 
+    tempDirPath /home/db2inst2/sqllib/db2dump/
+    The request was successfully executed.
+
+    db2inst2@linux-cpo9:~/sqllib/db2tss/bin> configTool configureHTTPListener -configPath /home/db2inst2/sqllib/db2tss/config adminHTTPPort 50005
+    The request was successfully executed.
  
 <br><br>
 
