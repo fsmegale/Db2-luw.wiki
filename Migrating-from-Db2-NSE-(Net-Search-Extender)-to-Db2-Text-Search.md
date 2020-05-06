@@ -44,7 +44,7 @@ https://www.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.t
 
 I strongly recommend that you first migrate from NSE to Text Search before upgrading to Db2 v11.5. 
 
-In that way you will be able to let Text Search working while NSE is stopped. If any problem, you may want to to Text Search and start NSE again, so you will not be impacted while you fix the problem with Text Search. 
+In that way you will be able to let Text Search working while NSE is stopped. If any problem, you could stop Text Search and start NSE again, so you will not be impacted (if the application has syntax to work with both tools) while you fix the problem with Text Search. 
 
 # **Note 2**
 
