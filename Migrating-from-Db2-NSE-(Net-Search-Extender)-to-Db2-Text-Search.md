@@ -54,7 +54,7 @@ In that way you will be able to let Text Search working while NSE is stopped. If
 
 # **Note 3**
 
- If you still have questions after reading this documentation, please, check the links/documents listed in the end of this article (section "_Additional Documentation Reference_"). The answer may be there.
+ If you still have questions after reading this documentation, please, check the links/documents listed in the end of this article (section "_Documentation Reference_"). The answer may be there.
 <br>
 # **Differences between NSE and Text Search**
 
@@ -375,7 +375,7 @@ _https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmi
  To fix it I run the _db2iupdt_ for the instance.
 <br><br>
 
-## **7) Additional Documentation Reference:**<br><br>
+## **7) Documentation Reference:**<br><br>
 
 _**Db2 Text Search and Net Search Extender comparison**_<br>
 _https://www.ibm.com/support/knowledgecenter/SSEPGG_11.5.0/com.ibm.db2.luw.admin.ts.doc/doc/c0052757.html_<br>
