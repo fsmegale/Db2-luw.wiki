@@ -377,7 +377,7 @@ _Text Search: SELECT CATEGORY, DATE FROM DB2EXT.HTMLTAB WHERE CONTAINS(HTMLFILE,
 
 <br>
 
-# **5) Dropping the NSE index and stopping the NSE service:** <br><br>
+# **5) Dropping the NSE index and stopping the NSE service:**<br><br>
 
  In production, I recommend to drop the NSE indexes just after several days using the Text Search and making sure if is fully working.
 
