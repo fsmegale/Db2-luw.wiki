@@ -340,6 +340,42 @@ _https://www.ibm.com/developerworks/data/library/techarticle/dm-1203textsearchmi
 
 <br>
 
+ This is from the documentation above:
+
+
+"
+_The following examples compare various types of NSE queries and the corresponding Text Search queries:_
+
+_• Text search uses || and && operators as opposed to | and & in NSE._
+_NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"author" |"pulitzer" & "book"') = 1_
+_Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'author || pulitzer && book') = 1_
+
+_• The query below will search for all words that start with “thr” and end with “er” with any number of characters between them._
+_NSE: SELECT AUTHOR,TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"thr%er"') = 1_
+_Text Search: SELECT AUTHOR,TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'thr*er') = 1_
+
+_• The query below will return any word that starts with “th” and ends with “iller” with a single character between them._
+_NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'"th_iller"') = 1_
+_Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'th?iller') = 1_
+
+_• NSE has fuzzy search feature which can be achieved in Text Search by using the '~' operator. To specify the degree explicitly '~' followed by the number can be used._
+_NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'fuzzy form of 80 "pullitzer"') =1_
+_Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'pullitzer~0.8') =1_
+
+_• NSE searches need to specify stemmed form explicitly whereas the default for Text Search is stemmed (search term in single quotes). Double quotes can be used in Text Search for phrase search._
+_NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'stemmed form of "shock"') =1_
+_Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'shock') =1_
+
+_• NSE specifies the escape character with the 'ESCAPE' keyword, where as in text Search '\' is the escape character._
+_NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '"100!%"ESCAPE "!"') = 1_
+_Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, '100\%') = 1_
+
+_• In Text Search,the SYNONYM keyword can be set to use thesaurus/synonym dictionary associated with the text search index._
+_NSE: SELECT CATEGORY, DATE FROM DB2EXT.HTMLTAB WHERE CONTAINS(HTMLFILE, 'THESAURUS "nsesamplethes" EXPAND SYNONYM TERM OF "product"') = 1_
+_Text Search: SELECT CATEGORY, DATE FROM DB2EXT.HTMLTAB WHERE CONTAINS(HTMLFILE,'product', 'SYNONYM=ON') = 1_
+"
+
+<br>
 ### **5) Dropping the NSE index and stopping the NSE service:**<br><br>
 
  In production, I recommend to drop the NSE indexes just after several days using the Text Search and making sure if is fully working.
