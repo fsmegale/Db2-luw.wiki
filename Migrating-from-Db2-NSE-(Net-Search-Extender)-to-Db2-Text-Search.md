@@ -232,7 +232,7 @@ This is an example of query (please check the tables/views above. Do not be limi
 
     2 record(s) selected.
 
-     So, query the NSE catalog tables to determine the NSE indexes you have.
+So, query the NSE catalog tables to determine the NSE indexes you have.
    
 It would be nice if you had those DDLs saved anywhere.
      <br>
