@@ -358,7 +358,7 @@ _• The query below will return any word that starts with “th” and ends wit
 _NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'"th_iller"') = 1_
 _Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'th?iller') = 1_
 
-_• NSE has fuzzy search feature which can be achieved in Text Search by using the '~' operator.  To specify the degree explicitly  '~' followed by the number can be used._
+_• NSE has fuzzy search feature which can be achieved in Text Search by using the ' ~ ' operator.  To specify the degree explicitly  ' ~ ' followed by the number can be used._
 _NSE: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT, 'fuzzy form of 80 "pullitzer"') =1_
 _Text Search: SELECT AUTHOR, TITLE FROM DB2EXT.TEXTTAB WHERE CONTAINS(COMMENT,'pullitzer~0.8') =1_
 
