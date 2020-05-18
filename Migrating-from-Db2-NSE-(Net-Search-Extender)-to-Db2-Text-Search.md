@@ -60,7 +60,7 @@ In that way you will be able to let Text Search working while NSE is stopped. If
 
  Next Search Extender is like a plugin that you installs in the Db2 Server.
 
- Text Search is bundled with the product or may be installed in a separated sever if desired, as already mentioned.
+ Text Search is bundled with the Db2 product or may be installed in a separated sever if desired, as already mentioned.
 
  In the documentation bellow you will find the functionally comparison between those:
 
