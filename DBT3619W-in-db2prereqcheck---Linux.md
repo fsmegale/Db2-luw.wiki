@@ -27,7 +27,7 @@ db2prequecheck reported the following:
 `# type ksh`<br>
 
 <br>  
-  Showing what were the ksh links:<br>
+  Showing what were the ksh links:<br><br>
 
 `hostHADR2:/bin # type ksh`<br>
 `ksh is hashed (/usr/bin/ksh)`<br>
