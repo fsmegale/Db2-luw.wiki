@@ -43,10 +43,10 @@ db2prequecheck reported the following:
 
 # Solving the problem:
 <br>
- Install the ksh package.<br>
+ Install the ksh package.<br><br><br>
 
 
-`zypper install ksh `<br>
+`zypper install ksh `<br><br>
 
 
  Reference to install the repository for that package (you may want to talk to you Operational System admin.):<br>
