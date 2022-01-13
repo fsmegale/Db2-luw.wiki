@@ -24,6 +24,7 @@ db2prequecheck reported the following:
 
 
 `hostHADR2:/bin # ksh`
+
 `# type ksh`
 `ksh is /usr/bin/ksh`
 
