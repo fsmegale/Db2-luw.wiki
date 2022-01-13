@@ -64,7 +64,7 @@ _https://software.opensuse.org/download/package?package=ksh&project=shells_<br>
 `lrwxrwxrwx 1 root root 10 Jan 13 10:16 /etc/alternatives/usr-bin-ksh -> /bin/ksh93`<br>
 <br>
 
- db2prereqcheck worked for that:<br>
+ db2prereqcheck now matches that requirement:<br>
 
 `hostHADR2:/tmp/Db2_Installers/v11.5/server_dec # ./db2prereqcheck -v 11.5.7.0 -i`<br>
 <br>
