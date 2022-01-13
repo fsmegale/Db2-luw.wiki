@@ -24,7 +24,6 @@ db2prequecheck reported the following:
 
 
 `hostHADR2:/bin # ksh`
-
 `# type ksh`
 `ksh is /usr/bin/ksh`
 
@@ -85,6 +84,5 @@ _https://software.opensuse.org/download/package?package=ksh&project=shells_
 `Validating "mksh" ...`
    `Package (or file) found: "mksh"`
    `Requirement matched.`
-
 `(...)`
 
