@@ -20,8 +20,8 @@ db2prequecheck reported the following:
 
  KSH was presented in the machine but the links wasn't to ksh or ksh93.
 
-   Showing that ksh was presented:
-<br>
+   Showing that ksh was presented:<br>
+
 
 `hostHADR2:/bin # ksh`<br>
 `# type ksh`<br>
