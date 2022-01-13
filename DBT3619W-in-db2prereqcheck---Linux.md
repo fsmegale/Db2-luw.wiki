@@ -49,7 +49,7 @@ db2prequecheck reported the following:
 `zypper install ksh `<br><br>
 
 
- Reference to install the repository for that package (you may want to talk to you Operational System admin.):<br>
+ Reference to install the repository for that package (you may want to talk to your Operational System admin.):<br>
 
 
 _**ksh from shells project**_<br>
