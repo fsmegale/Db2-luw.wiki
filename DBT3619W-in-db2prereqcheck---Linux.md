@@ -27,8 +27,7 @@ db2prequecheck reported the following:
 `# type ksh`<br>
 
 <br>  
-  Showing what were the ksh links:
-<br>
+  Showing what were the ksh links:<br>
 
 `hostHADR2:/bin # type ksh`<br>
 `ksh is hashed (/usr/bin/ksh)`<br>
@@ -44,37 +43,36 @@ db2prequecheck reported the following:
 
 # Solving the problem:
 <br>
- Install the ksh package.
+ Install the ksh package.<br>
 
-<br>
-`zypper install ksh `
-<br>
 
- Reference to install the repository for that package (you may want to talk to you Operational System admin.):
+`zypper install ksh `<br>
 
-<br>
+
+ Reference to install the repository for that package (you may want to talk to you Operational System admin.):<br>
+
+
 _**ksh from shells project**_<br>
-_https://software.opensuse.org/download/package?package=ksh&project=shells_
-<br>
+_https://software.opensuse.org/download/package?package=ksh&project=shells_<br>
+
 
  # Results:
 
-  Link now points to ksh93
-<br>
+  Link now points to ksh93<br>
+
 `hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
 `lrwxrwxrwx 1 root root 10 Jan 13 10:16 /etc/alternatives/usr-bin-ksh -> /bin/ksh93`<br>
 <br>
 
- db2prereqcheck worked for that:
-<br>
+ db2prereqcheck worked for that:<br>
+
 `hostHADR2:/tmp/Db2_Installers/v11.5/server_dec # ./db2prereqcheck -v 11.5.7.0 -i`<br>
 <br>
 `Checking prerequisites for DB2 installation. Version "11.5.7.0". Operating system "Linux"`<br>
 <br>
 `Validating "Linux distribution " ...`<br>
    `Required minimum operating system distribution: "SUSE"; Version: "15"; Service pack: "1".`<br>
-   `Actual operating system distribution Version: "15"; Service pack: "3`<br>
-`".`<br>
+   `Actual operating system distribution Version: "15"; Service pack: "3"`<br>
    `Requirement matched.`<br>
 <br>
 `**Validating "ksh symbolic link" ...**`<br>
