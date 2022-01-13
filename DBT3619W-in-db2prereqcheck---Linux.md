@@ -31,15 +31,15 @@ db2prequecheck reported the following:
   Showing what were the ksh links:
 
 
-`hostHADR2:/bin # type ksh`
-`ksh is hashed (/usr/bin/ksh)`
-
-`hostHADR2:/bin # ls -l /usr/bin/ksh`
-`lrwxrwxrwx 1 root root 29 May 25  2018 /usr/bin/ksh -> /etc/alternatives/usr-bin-ksh`
-
-
-`hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`
-`lrwxrwxrwx 1 root root 13 Jan  4 12:46 /etc/alternatives/usr-bin-ksh -> /usr/bin/lksh`
+`hostHADR2:/bin # type ksh`<br>
+`ksh is hashed (/usr/bin/ksh)`<br>
+<br>
+`hostHADR2:/bin # ls -l /usr/bin/ksh`<br>
+`lrwxrwxrwx 1 root root 29 May 25  2018 /usr/bin/ksh -> /etc/alternatives/usr-bin-ksh`<br>
+<br>
+<br>
+`hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
+`lrwxrwxrwx 1 root root 13 Jan  4 12:46 /etc/alternatives/usr-bin-ksh -> /usr/bin/lksh`<br>
 
 
 
@@ -62,27 +62,27 @@ _https://software.opensuse.org/download/package?package=ksh&project=shells_
 
   Link now points to ksh93
 
-`hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`
-`lrwxrwxrwx 1 root root 10 Jan 13 10:16 /etc/alternatives/usr-bin-ksh -> /bin/ksh93`
+`hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
+`lrwxrwxrwx 1 root root 10 Jan 13 10:16 /etc/alternatives/usr-bin-ksh -> /bin/ksh93`<br>
 
 
  db2prereqcheck worked for that:
 
-`hostHADR2:/tmp/Db2_Installers/v11.5/server_dec # ./db2prereqcheck -v 11.5.7.0 -i`
-
-`Checking prerequisites for DB2 installation. Version "11.5.7.0". Operating system "Linux"`
-
-`Validating "Linux distribution " ...`
-   `Required minimum operating system distribution: "SUSE"; Version: "15"; Service pack: "1".`
-   `Actual operating system distribution Version: "15"; Service pack: "3`
-`".`
-   `Requirement matched.`
-
-`**Validating "ksh symbolic link" ...**`
-   `**Requirement matched.**`
-
-`Validating "mksh" ...`
-   `Package (or file) found: "mksh"`
-   `Requirement matched.`
+`hostHADR2:/tmp/Db2_Installers/v11.5/server_dec # ./db2prereqcheck -v 11.5.7.0 -i`<br>
+<br>
+`Checking prerequisites for DB2 installation. Version "11.5.7.0". Operating system "Linux"`<br>
+<br>
+`Validating "Linux distribution " ...`<br>
+   `Required minimum operating system distribution: "SUSE"; Version: "15"; Service pack: "1".`<br>
+   `Actual operating system distribution Version: "15"; Service pack: "3`<br>
+`".`<br>
+   `Requirement matched.`<br>
+<br>
+`**Validating "ksh symbolic link" ...**`<br>
+   `**Requirement matched.**`<br>
+<br>
+`Validating "mksh" ...`<br>
+   `Package (or file) found: "mksh"`<br>
+   `Requirement matched.`<br>
 `(...)`
 
