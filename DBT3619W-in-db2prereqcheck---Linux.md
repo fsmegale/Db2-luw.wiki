@@ -23,8 +23,8 @@ db2prequecheck reported the following:
    Showing that ksh was presented:
 
 
-`hostHADR2:/bin # ksh`
-`# type ksh`
+`hostHADR2:/bin # ksh`<br>
+`# type ksh`<br>
 `ksh is /usr/bin/ksh`
 
   
