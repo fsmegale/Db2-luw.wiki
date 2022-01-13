@@ -12,9 +12,9 @@ Suse Linux
 
 db2prequecheck reported the following:
 
-
+<br>
 `DBT3619W  The db2prereqcheck utility detected that ksh is not linked to ksh or ksh93. This is required for Db2 High Availability Feature with Tivoli SA MP.`
-
+<br>
 
 # Cause
 
@@ -22,14 +22,14 @@ db2prequecheck reported the following:
 
    Showing that ksh was presented:
 
-
+<br>
 `hostHADR2:/bin # ksh`<br>
 `# type ksh`<br>
 `ksh is /usr/bin/ksh`
-
+<br>
   
   Showing what were the ksh links:
-
+<br>
 
 `hostHADR2:/bin # type ksh`<br>
 `ksh is hashed (/usr/bin/ksh)`<br>
@@ -40,34 +40,34 @@ db2prequecheck reported the following:
 <br>
 `hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
 `lrwxrwxrwx 1 root root 13 Jan  4 12:46 /etc/alternatives/usr-bin-ksh -> /usr/bin/lksh`<br>
-
+<br>
 
 
 # Solving the problem:
-
+<br>
  Install the ksh package.
 
-
+<br>
 `zypper install ksh `
-
+<br>
 
  Reference to install the repository for that package (you may want to talk to you Operational System admin.):
 
-
-_**ksh from shells project**_
+<br>
+_**ksh from shells project**_<br>
 _https://software.opensuse.org/download/package?package=ksh&project=shells_
-
+<br>
 
  # Results:
 
   Link now points to ksh93
-
+<br>
 `hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
 `lrwxrwxrwx 1 root root 10 Jan 13 10:16 /etc/alternatives/usr-bin-ksh -> /bin/ksh93`<br>
-
+<br>
 
  db2prereqcheck worked for that:
-
+<br>
 `hostHADR2:/tmp/Db2_Installers/v11.5/server_dec # ./db2prereqcheck -v 11.5.7.0 -i`<br>
 <br>
 `Checking prerequisites for DB2 installation. Version "11.5.7.0". Operating system "Linux"`<br>
