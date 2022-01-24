@@ -29,6 +29,8 @@ https://www.ibm.com/docs/en/db2/11.5?topic=feature-integrated-solution-using-pac
 Quorum devices support on Pacemaker
 https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
 
+Install and configure a QDevice quorum
+https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
 
 
 # Environment used for the Test Case
@@ -486,7 +488,614 @@ Full List of Resources:
 The Two-Node Quorum is configured.  =)
 
 
-Testing Two-Quorum Takeover Automation
+# Testing Two-Quorum Takeover Automation
+
+
+ In this Test I will turn off virtual machines that has the Primary HADR database to see the Pacemaker taking over the cluster.
+
+ Turned off host hostHADR1 (that was the Primary database at that time):
+
+
+`hostHADR1:~ # shutdown now`
+
+
+  The old standby (hostHADR2) became the Primary:
+
+
+
+`hostHADR2:~ # su - db2inst1`
+`db2inst1@hostHADR2:~> db2pd -d hadrpace -hadr`
+
+`Database Member 0 -- Database HADRPACE -- Active -- Up 0 days 02:45:28 -- Date 2022-01-10-18.45.08.919199`
+
+                            `HADR_ROLE = PRIMARY`
+                          `REPLAY_TYPE = PHYSICAL`
+                        `HADR_SYNCMODE = NEARSYNC`
+                           `STANDBY_ID = 1`
+                        `LOG_STREAM_ID = 0`
+                           `HADR_STATE = DISCONNECTED`
+                           `HADR_FLAGS =`
+                  `PRIMARY_MEMBER_HOST = 192.168.145.136`
+                     `PRIMARY_INSTANCE = db2inst1`
+                       `PRIMARY_MEMBER = 0`
+                  `STANDBY_MEMBER_HOST = 192.168.145.134`
+                     `STANDBY_INSTANCE = db2inst1`
+                       `STANDBY_MEMBER = 0`
+                  `HADR_CONNECT_STATUS = DISCONNECTED`
+             `HADR_CONNECT_STATUS_TIME = 01/10/2022 18:43:49.748353 (1641851029)`
+
+
+
+ Checking "crm status":
+
+
+`hostHADR2:~ # crm status`
+`Cluster Summary:`
+  `* Stack: corosync`
+  `* Current DC: hostHADR2 (version 2.0.5+20201202.ba59be712-2.30.db2pcmk-2.0.5+20201202.ba59be712) - partition with quorum`
+  `* Last updated: Mon Jan 10 18:46:09 2022`
+  `* Last change:  Mon Jan 10 18:43:58 2022 by root via crm_attribute on hostHADR2`
+  `* 2 nodes configured`
+  `* 6 resource instances configured`
+
+`Node List:`
+  `* Online: [ hostHADR2 ]`
+  `* OFFLINE: [ hostHADR1 ]`
+
+`Full List of Resources:`
+  `* db2_hostHADR1_eth0  (ocf::heartbeat:db2ethmon):      Stopped`
+  `* db2_hostHADR2_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR2`
+  `* db2_hostHADR1_db2inst1_0    (ocf::heartbeat:db2inst):        Stopped`
+  `* db2_hostHADR2_db2inst1_0    (ocf::heartbeat:db2inst):        Started hostHADR2`
+  `* Clone Set: db2_db2inst1_db2inst1_HADRPACE-clone [db2_db2inst1_db2inst1_HADRPACE] (promotable):`
+    `* Masters: [ hostHADR2 ]`
+    `* Stopped: [ hostHADR1 ]`
+
+
+
+- Turning the Virtual Machine on again.
+
+ 
+ After the virtual machine was turned on again, the "crm status" changed the status some times until getting all resources Online/Started:
+
+
+`hostHADR2:~ # crm status`
+`Cluster Summary:`
+  `* Stack: corosync`
+  `* Current DC: hostHADR2 (version 2.0.5+20201202.ba59be712-2.30.db2pcmk-2.0.5+20201202.ba59be712) - partition with quorum`
+  `* Last updated: Mon Jan 10 18:57:42 2022`
+  `* Last change:  Mon Jan 10 18:55:54 2022 by root via crm_attribute on hostHADR1`
+  `* 2 nodes configured`
+  `* 6 resource instances configured`
+
+`Node List:`
+  `* Online: [ hostHADR1 hostHADR2 ]`
+
+`Full List of Resources:`
+  `* db2_hostHADR1_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR1`
+  `* db2_hostHADR2_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR2`
+  `* db2_hostHADR1_db2inst1_0    (ocf::heartbeat:db2inst):        Started hostHADR1`
+  `* db2_hostHADR2_db2inst1_0    (ocf::heartbeat:db2inst):        Started hostHADR2`
+  `* Clone Set: db2_db2inst1_db2inst1_HADRPACE-clone [db2_db2inst1_db2inst1_HADRPACE] (promotable):`
+    `* Masters: [ hostHADR2 ]`
+    `* Slaves: [ hostHADR1 ]`
+
+
+
+ db2pd showed the HADR was Connected and Peer:
+
+
+
+`db2inst1@hostHADR2:~> db2pd -d hadrpace -hadr`
+
+`Database Member 0 -- Database HADRPACE -- Active -- Up 0 days 02:58:15 -- Date 2022-01-10-18.57.55.733919`
+
+                            `HADR_ROLE = PRIMARY`
+                          `REPLAY_TYPE = PHYSICAL`
+                        `HADR_SYNCMODE = NEARSYNC`
+                           `STANDBY_ID = 1`
+                        `LOG_STREAM_ID = 0`
+                           `HADR_STATE = PEER`
+                           `HADR_FLAGS = TCP_PROTOCOL`
+                  `PRIMARY_MEMBER_HOST = 192.168.145.136`
+                     `PRIMARY_INSTANCE = db2inst1`
+                       `PRIMARY_MEMBER = 0`
+                  `STANDBY_MEMBER_HOST = 192.168.145.134`
+                     `STANDBY_INSTANCE = db2inst1`
+                       `STANDBY_MEMBER = 0`
+                  `HADR_CONNECT_STATUS = CONNECTED`
+
+
+
+
+      Great. It worked :)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ 
+# Configuring the qDevice Quorum
+
+
+ The qDevice host will be added to the cluster configured above.
+
+ This new host will be an arbitrator node so it is not actually part of the cluster and it can be used as arbitrator of N pacemakers clusters.
+ 
+
+# Configuring System Requirements
+
+##  Editing /etc/hosts
+
+ In all 3 hosts it was edited the /etc/hosts to have this:
+
+`## HADR Machines`
+`192.168.145.134         hostHADR1.com.br                hostHADR1`
+`192.168.145.136         hostHADR2.com.br                hostHADR2`
+
+`#qDevice Machine`
+`192.168.145.137           qDeviceHost.com.br      qDevicehost`
+
+
+ The qDevicehost host was rebooted to reflect its hostname change.
+
+
+## Configuring Passwordless
+
+ It is required Passwordless between the qDevice node and the HADR node that will be used to configure the qDevice.
+
+ The documentation says:
+
+"
+_Note: The db2cm command requires a passwordless SSH to be configured between the node that it is going to run on and the node that will host the QDevice._
+"
+
+
+ So, it was generated the key in the qDevicehost and copied to the hostHADR1 host with the following commands:
+
+
+`ssh-keygen -t rsa`
+			
+`ssh-copy-id root@<IP>`
+
+
+ The key from hostHADR1 was copied to qDevicehost host with the following:
+
+`ssh-copy-id root@<IP>`
+
+
+# Configuring the qDevice 
+
+
+ The documentation followed:
+
+   Install and configure a QDevice quorum
+  https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
+
+
+ It is required to check if the Corosync is installed in the HADR nodes.
+
+ Example from one of the nodes:
+
+
+`hostHADR1:~ # rpm -qa | grep corosync-qdevice`
+`corosync-qdevice-3.0.0-2.20.c0bf.db2pcmk.x86_64`
+
+
+ The Corosync qNetd component that is need to create the qDevice must be installed from the Db2 midia.
+
+ So the midia was sent to the qDevicehost host.
+
+
+Installing the corosync-qnetd
+
+ Navigated to the /<Db2_image_midia>/db2/<platform>/pcmk/Linux/<OS_distribution>/<architecture>/  and run:
+
+
+`zypper install --allow-unsigned-rpm corosync-qnetd*`
+
+ 
+ Note:
+
+ If any dependent lib/package is missing, check if it is in the path above (it should be there)
+
+
+ Output:
+
+`qDeviceHost:/tmp/Db2_Installer/server_dec/db2/linuxamd64/pcmk/Linux/suse/x86_64 # zypper install --allow-unsigned-rpm ./corosync-qnetd*`
+`Loading repository data...`
+`Reading installed packages...`
+`Resolving package dependencies...`
+
+`The following 2 NEW packages are going to be installed:`
+  `corosync-qnetd mozilla-nss-tools`
+
+`The following package has no support information from its vendor:`
+  `corosync-qnetd`
+
+`2 new packages to install.`
+`Overall download size: 771.4 KiB. Already cached: 0 B. After the operation, additional 3.2 MiB will be used.`
+`Continue? [y/n/v/...? shows all options] (y): y`
+`Retrieving package mozilla-nss-tools-3.68-3.56.1.x86_64                                                     (1/2), 461.6 KiB (  2.1 MiB unpacked)`
+`Retrieving package corosync-qnetd-3.0.0-2.20.c0bf.db2pcmk.x86_64                                            (2/2), 309.8 KiB (  1.2 MiB unpacked)`
+    `Package is not signed!`
+
+
+`Checking for file conflicts: ..............................................................................................................[done]`
+`(1/2) Installing: mozilla-nss-tools-3.68-3.56.1.x86_64 ....................................................................................[done]`
+`(2/2) Installing: corosync-qnetd-3.0.0-2.20.c0bf.db2pcmk.x86_64 ...........................................................................[done]`
+
+
+
+## Checking that corosync-qnetd is installed
+
+
+
+`	DeviceHost:/ # rpm -qa | grep corosync-qnetd`
+	`corosync-qnetd-3.0.0-2.20.c0bf.db2pcmk.x86_64`
+
+
+## Openning required Firewall ports
+
+
+ According to the documentation the ports were opened
+
+
+_Prerequisites for an integrated solution using Pacemaker_
+_https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using_
+
+
+		`firewall-cmd --permanent --add-port=5403/tcp`
+		
+		`firewall-cmd --reload`
+
+
+ From all hosts:
+
+	https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using
+	
+`		firewall-cmd --add-port=5404-5405/udp`
+		`firewall-cmd --add-port=3121/tcp`
+		`firewall-cmd --reload`
+
+
+
+## Configuring qDevice
+
+ From hostHADR1 host (the one that has Passwordless configured with qDeviceHost host) it was run:
+
+
+	hostHADR1:/home/db2inst1/sqllib/bin # ./db2cm -create -qdevice qDeviceHost
+	Error: Cluster named HadrPaceDomain is already using this quorum device.
+
+
+
+   So, I got the error.
+
+
+ The log /tmp/db2cm.run.log* showed:
+
+
+
+`2022-01-19-14.13.32.891937 [execCmd][665] Start crm corosync show`
+`totem {`
+    `version: 2`
+    `cluster_name: HadrPaceDomain`
+    `transport: knet`
+    `token: 10000`
+    `crypto_cipher: aes256`
+    `crypto_hash: sha256`
+`}`
+`nodelist {`
+    `node {`
+        `ring0_addr: hostHADR1`
+        `name: hostHADR1`
+        `nodeid: 1`
+    `}`
+    `node {`
+        `ring0_addr: hostHADR2`
+        `name: hostHADR2`
+        `nodeid: 2`
+    `}`
+`}`
+`quorum {`
+    `provider: corosync_votequorum`
+    `two_node: 1`
+`}`
+`logging {`
+    `to_logfile: yes`
+    `logfile: /var/log/cluster/corosync.log`
+    `to_syslog: yes`
+    `timestamp: hires`
+    `function_name: on`
+    `fileline: on`
+`}`
+`2022-01-19-14.13.33.228334 [execCmd][665] End`
+`2022-01-19-14.13.33.232134 [execCmd][3305] Start ssh qDeviceHost "test -f /etc/corosync/qnetd/nssdb/cluster-HadrPaceDomain.crt"`
+
+`2022-01-19-14.13.33.375846 [execCmd][3305] End`
+`2022-01-19-14.13.33.377092 [db2cm] End execution with exit code 1 on line 3307`
+
+
+
+ So, I did the following:
+
+
+ Moved everything inside the `/etc/corosync/qdevice` and `/etc/corosync/qnetd` directories to *.old on all the nodes including the qdevice.
+
+ Restarted corosync and pacemaker in the HADR nodes:
+
+`			systemctl stop corosync`
+ 			`systemctl stop pacemaker`
+
+
+` 			systemctl start corosync`
+ 			`systemctl start pacemaker`
+
+ 
+ Then I tried to add the qDevice again:
+
+
+`hostHADR1:/home/db2inst1/sqllib/bin # ./db2cm -create -qdevice qDeviceHost`
+`Password:`
+`Password:`
+`Password:`
+`Password:`
+`Error: Could not create qdevice via corosync-qdevice-net-certutil`
+
+
+ For some reason it required the Password 4 times until getting that new error.
+
+ The reported:
+
+
+`2022-01-19-14.54.34.725268 [execCmd][3311] End`
+`2022-01-19-14.54.34.735178 [execCmd][3316] Start /usr/sbin/corosync-qdevice-net-certutil -Q -n HadrPaceDomain qDeviceHost hostHADR1 hostHADR2`
+`Connection closed by 192.168.145.134 port 22`
+`Node hostHADR1 doesn't have /usr/sbin/corosync-qdevice-net-certutil installed`
+`2022-01-19-14.57.31.464232 [execCmd][3316] End - Failed`
+`2022-01-19-14.57.31.466790 [db2cm] End execution with exit code 1 on line 3318`
+
+
+ 
+
+ I checked that certutil was required.
+
+ For suse, this executable is part of:
+
+					mozilla-nss-tools
+
+
+			For redhat, it is part of:
+
+					nss-tools
+
+
+
+
+ But I checked that mozilla-nss-tools was already installed:
+
+
+`hostHADR1:/home/db2inst1/sqllib/bin # rpm -qa mozilla-nss-tools`
+`mozilla-nss-tools-3.68-3.56.1.x86_64`
+
+
+ Anyway, I installed it. Look the following outputs:
+
+
+`hostHADR1:/home/db2inst1/sqllib/bin # zypper install mozilla-nss-tools`
+`Loading repository data...`
+`Reading installed packages...`
+`'mozilla-nss-tools' is already installed.`
+`There is an update candidate for 'mozilla-nss-tools' from vendor 'openSUSE', while the current vendor is 'SUSE LLC <https://www.suse.com/>'. Use 'zypper install mozilla-nss-tools-3.68.1-lp152.2.13.1.x86_64' to install this candidate.`
+`Resolving package dependencies...`
+`Nothing to do.`
+
+
+
+ So I did:
+
+
+`hostHADR1:/home/db2inst1/sqllib/bin # zypper install mozilla-nss-tools-3.68.1-lp152.2.13.1.x86_64`
+`Loading repository data...`
+`Reading installed packages...`
+`Resolving package dependencies...`
+
+`Problem: the to be installed mozilla-nss-tools-3.68.1-lp152.2.13.1.x86_64 requires 'mozilla-nss >= 3.68.1', but this requirement cannot be provided`
+  `not installable providers: mozilla-nss-3.68.1-lp152.2.13.1.i586[openSUSE_Leap_15.2_Update]`
+                   `mozilla-nss-3.68.1-lp152.2.13.1.x86_64[openSUSE_Leap_15.2_Update]`
+ `Solution 1: Following actions will be done:`
+  `install mozilla-nss-3.68.1-lp152.2.13.1.x86_64 (with vendor change)`
+    `SUSE LLC <https://www.suse.com/>  -->  openSUSE`
+  `install libfreebl3-hmac-3.68.1-lp152.2.13.1.x86_64 (with vendor change)`
+    `SUSE LLC <https://www.suse.com/>  -->  openSUSE`
+  `install libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64 (with vendor change)`
+    `SUSE LLC <https://www.suse.com/>  -->  openSUSE`
+ `Solution 2: do not install mozilla-nss-tools-3.68.1-lp152.2.13.1.x86_64`
+ `Solution 3: break mozilla-nss-tools-3.68.1-lp152.2.13.1.x86_64 by ignoring some of its dependencies`
+
+`Choose from above solutions by number or cancel [1/2/3/c/d/?] (c): 1`
+`Resolving dependencies...`
+`Resolving package dependencies...`
+`2 Problems:`
+`Problem: the to be installed mozilla-nss-3.68.1-lp152.2.13.1.x86_64 requires 'libfreebl3 >= 3.68.1', but this requirement cannot be provided`
+`Problem: the to be installed libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64 requires 'libsoftokn3 = 3.68.1-lp152.2.13.1', but this requirement cannot be provided`
+
+`Problem: the to be installed mozilla-nss-3.68.1-lp152.2.13.1.x86_64 requires 'libfreebl3 >= 3.68.1', but this requirement cannot be provided`
+  `not installable providers: libfreebl3-3.68.1-lp152.2.13.1.i586[openSUSE_Leap_15.2_Update]`
+                   `libfreebl3-3.68.1-lp152.2.13.1.x86_64[openSUSE_Leap_15.2_Update]`
+ `Solution 1: Following actions will be done:`
+  `do not install mozilla-nss-3.68.1-lp152.2.13.1.x86_64`
+  `do not install libfreebl3-hmac-3.68.1-lp152.2.13.1.x86_64`
+ `Solution 2: install libfreebl3-3.68.1-lp152.2.13.1.x86_64 (with vendor change)`
+  `SUSE LLC <https://www.suse.com/>  -->  openSUSE`
+ `Solution 3: do not install mozilla-nss-3.68.1-lp152.2.13.1.x86_64`
+ `Solution 4: break mozilla-nss-3.68.1-lp152.2.13.1.x86_64 by ignoring some of its dependencies`
+
+`Choose from above solutions by number or skip, retry or cancel [1/2/3/4/s/r/c/d/?] (c): 2`
+
+`Problem: the to be installed libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64 requires 'libsoftokn3 = 3.68.1-lp152.2.13.1', but this requirement cannot be provided`
+  `not installable providers: libsoftokn3-3.68.1-lp152.2.13.1.i586[openSUSE_Leap_15.2_Update]`
+                   `libsoftokn3-3.68.1-lp152.2.13.1.x86_64[openSUSE_Leap_15.2_Update]`
+ `Solution 1: Following actions will be done:`
+  `do not install libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64`
+  `do not install libfreebl3-hmac-3.68.1-lp152.2.13.1.x86_64`
+ `Solution 2: Following actions will be done:`
+  `do not install libfreebl3-hmac-3.68.1-lp152.2.13.1.x86_64`
+  `do not install libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64`
+ `Solution 3: install libsoftokn3-3.68.1-lp152.2.13.1.x86_64 (with vendor change)`
+  `SUSE LLC <https://www.suse.com/>  -->  openSUSE`
+ `Solution 4: break libsoftokn3-hmac-3.68.1-lp152.2.13.1.x86_64 by ignoring some of its dependencies`
+
+`Choose from above solutions by number or skip, retry or cancel [1/2/3/4/s/r/c/d/?] (c): 3`
+`Resolving dependencies...`
+`Resolving package dependencies...`
+
+`The following 6 packages are going to be upgraded:`
+  `libfreebl3 libfreebl3-hmac libsoftokn3 libsoftokn3-hmac mozilla-nss mozilla-nss-tools`
+
+`The following 6 packages are going to change vendor:`
+  `libfreebl3         SUSE LLC <https://www.suse.com/> -> openSUSE`
+  `libfreebl3-hmac    SUSE LLC <https://www.suse.com/> -> openSUSE`
+  `libsoftokn3        SUSE LLC <https://www.suse.com/> -> openSUSE`
+  `libsoftokn3-hmac   SUSE LLC <https://www.suse.com/> -> openSUSE`
+  `mozilla-nss        SUSE LLC <https://www.suse.com/> -> openSUSE`
+  `mozilla-nss-tools  SUSE LLC <https://www.suse.com/> -> openSUSE`
+
+`The following 6 packages have no support information from their vendor:`
+  `libfreebl3 libfreebl3-hmac libsoftokn3 libsoftokn3-hmac mozilla-nss mozilla-nss-tools`
+
+`6 packages to upgrade, 6  to change vendor.`
+`Overall download size: 2.0 MiB. Already cached: 0 B. After the operation, additional 232.0 B will be used.`
+`Continue? [y/n/v/...? shows all options] (y): y`
+
+
+
+ After that, I restarted the Corosync and Pacemaker in the HADR nodes again:
+
+
+
+ 	systemctl stop corosync
+ 	systemctl stop pacemaker
+
+
+ 	systemctl start corosync
+ 	systemctl start pacemaker
+
+
+
+ Then, another try to add the qDevice.
+
+ For some reason it prompted to put the remote Password several times. I waited for some time after I put the password (even with the prompt requiring the Password again) and I received the Success message:
+
+
+hostHADR1:/home/db2inst1/sqllib/bin # ./db2cm -create -qdevice qDeviceHost
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Password:
+Successfully configured qdevice on nodes hostHADR1 and hostHADR2
+Attempting to start qdevice on qDeviceHost
+Quorum device qDeviceHost added successfully.
+
+
+
+## Checking in the in the HADR nodes if the setup was ok:
+
+
+
+	hostHADR1:
+	
+	"
+	
+`hostHADR1:/ # corosync-qdevice-tool -s`
+`Qdevice information`
+`-------------------`
+`Model:                  Net`
+`Node ID:                1`
+`Configured node list:`
+    `0   Node ID = 1`
+    `1   Node ID = 2`
+`Membership node list:   1, 2`
+
+`Qdevice-net information`
+`----------------------`
+`Cluster name:           HadrPaceDomain`
+`QNetd host:             qDeviceHost:5403`
+`Algorithm:              LMS`
+`Tie-breaker:            Node with lowest node ID`
+`State:                  Connected`
+
+	"
+	
+	
+	hostHADR2
+	
+
+	"
+	
+`hostHADR2:/etc/corosync/qdevice # corosync-qdevice-tool -s`
+`Qdevice information`
+`-------------------`
+`Model:                  Net`
+`Node ID:                2`
+`Configured node list:`
+    `0   Node ID = 1`
+    `1   Node ID = 2`
+`Membership node list:   1, 2`
+
+`Qdevice-net information`
+`----------------------`
+`Cluster name:           HadrPaceDomain`
+`QNetd host:             qDeviceHost:5403`
+`Algorithm:              LMS`
+`Tie-breaker:            Node with lowest node ID`
+`State:                  Connected`
+
+	"
+
+
+## Run the following corosync command on the QDevice host to verify that the quorum device is running correctly.
+
+
+				`corosync-qnetd-tool -l`
+
+
+Output:
+
+
+qDeviceHost:/ # corosync-qnetd-tool -l
+
+
+Cluster "HadrPaceDomain":
+    Algorithm:          LMS
+    Tie-breaker:        Node with lowest node ID
+    Node ID 1:
+        Client address:         ::ffff:192.168.145.134:55232
+        Configured node list:   1, 2
+        Membership node list:   1, 2
+        Vote:                   ACK (ACK)
+    Node ID 2:
+        Client address:         ::ffff:192.168.145.136:39618
+        Configured node list:   1, 2
+        Membership node list:   1, 2
+        Vote:                   ACK (ACK)
+
+				
+
+
+	
+
 
 
 
