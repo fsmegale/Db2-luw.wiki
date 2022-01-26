@@ -1285,6 +1285,7 @@ location prefer-hostHADR1-db2inst1-db2_db2inst1_db2inst1_HADRPACE-clone db2_db2i
 hostHADR1:~ # crm_node -l
 1 hostHADR1 member
 2 hostHADR2 member
+
 ``
 
 
