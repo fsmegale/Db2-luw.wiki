@@ -68,8 +68,8 @@ https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pace
  
  But I can highlight what the documentation above says:
 
-"
-Based on the advantages and disadvantages shown, the QDevice quorum is the recommended quorum mechanism for Db2.
+"<br>
+_Based on the advantages and disadvantages shown, the QDevice quorum is the recommended quorum mechanism for Db2._<br>
 "
 
 
