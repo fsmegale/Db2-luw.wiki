@@ -1091,7 +1091,142 @@ Cluster "HadrPaceDomain":
         Membership node list:   1, 2
         Vote:                   ACK (ACK)
 
-				
+	
+
+## The "crm status" after qDevice node
+
+
+
+ The "crm status" doesn't change after adding the qDevice node because that node isn't part of the Cluster actualy.
+
+
+
+`hostHADR1:/ # crm status`
+`Cluster Summary:`
+  `* Stack: corosync`
+  `* Current DC: hostHADR2 (version 2.0.5+20201202.ba59be712-2.30.db2pcmk-2.0.5+20201202.ba59be712) - partition with quorum`
+  `* Last updated: Wed Jan 19 15:49:32 2022`
+  `* Last change:  Wed Jan 19 15:38:21 2022 by root via cibadmin on hostHADR1`
+  `* 2 nodes configured`
+  `* 6 resource instances configured`
+
+`Node List:`
+  `* Online: [ hostHADR1 hostHADR2 ]`
+
+`Full List of Resources:`
+  `* db2_hostHADR1_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR1`
+  `* db2_hostHADR2_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR2`
+  `* db2_hostHADR1_db2inst1_0    (ocf::heartbeat:db2inst):        Started hostHADR1`
+  `* db2_hostHADR2_db2inst1_0    (ocf::heartbeat:db2inst):        Started hostHADR2`
+  `* Clone Set: db2_db2inst1_db2inst1_HADRPACE-clone [db2_db2inst1_db2inst1_HADRPACE] (promotable):`
+    `* Masters: [ hostHADR2 ]`
+    `* Slaves: [ hostHADR1 ]`
+
+
+
+
+## The "db2cm -list" output after qDevice added
+
+
+ The "db2cm -list" does shows the qDevice information:
+
+
+
+`hostHADR1:/home/db2inst1/sqllib/bin # ./db2cm -list`
+      `Cluster Status`
+
+`Domain information:`
+`Error: Could not get Pacemaker version. - 679`
+`Domain name               = HadrPaceDomain`
+`Pacemaker version         =`
+`Corosync version          = 3.0.4`
+`Current domain leader     = hostHADR2`
+`Number of nodes           = 2`
+`Number of resources       = 6`
+
+`Node information:`
+`Name name           State`
+`----------------    --------`
+`hostHADR1           Online`
+`hostHADR2           Online`
+
+`Resource Information:`
+
+`Resource Name             = db2_db2inst1_db2inst1_HADRPACE`
+  `Resource Type                 = HADR`
+    `DB Name                     = HADRPACE`
+    `Managed                     = true`
+    `HADR Primary Instance       = db2inst1`
+    `HADR Primary Node           = hostHADR2`
+    `HADR Primary State          = Online`
+    `HADR Standby Instance       = db2inst1`
+    `HADR Standby Node           = hostHADR1`
+    `HADR Standby State          = Online`
+
+`Resource Name             = db2_hostHADR1_db2inst1_0`
+  `State                         = Online`
+  `Managed                       = true`
+  `Resource Type                 = Instance`
+    `Node                        = hostHADR1`
+    `Instance Name               = db2inst1`
+
+`Resource Name             = db2_hostHADR1_eth0`
+  `State                         = Online`
+  `Managed                       = true`
+  `Resource Type                 = Network Interface`
+    `Node                        = hostHADR1`
+    `Interface Name              = eth0`
+
+`Resource Name             = db2_hostHADR2_db2inst1_0`
+  `State                         = Online`
+  `Managed                       = true`
+  `Resource Type                 = Instance`
+    `Node                        = hostHADR2`
+    `Instance Name               = db2inst1`
+
+`Resource Name             = db2_hostHADR2_eth0`
+  `State                         = Online`
+  `Managed                       = true`
+  `Resource Type                 = Network Interface`
+    `Node                        = hostHADR2`
+    `Interface Name              = eth0`
+
+`Fencing Information:`
+  `Not configured`
+`Quorum Information:`
+  `Qdevice`
+
+`Qdevice information`
+`-------------------`
+`Model:                  Net`
+`Node ID:                1`
+`Configured node list:`
+    `0   Node ID = 1`
+    `1   Node ID = 2`
+`Membership node list:   1, 2`
+
+`Qdevice-net information`
+`----------------------`
+`Cluster name:           HadrPaceDomain`
+`QNetd host:             qDeviceHost:5403`
+`Algorithm:              LMS`
+`Tie-breaker:            Node with lowest node ID`
+`State:                  Connected`
+
+
+
+
+## The "crm config show" output:
+
+
+
+asffbrb
+
+
+
+
+
+			
 
 
 	
