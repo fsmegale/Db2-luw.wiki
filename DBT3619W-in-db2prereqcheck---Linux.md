@@ -10,6 +10,7 @@ Suse Linux
 
 # Problem
 
+<br>
 db2prequecheck reported the following:
 
 <br>
