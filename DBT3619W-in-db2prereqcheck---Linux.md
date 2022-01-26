@@ -12,9 +12,9 @@ Suse Linux
 
 db2prequecheck reported the following:
 
-
-`DBT3619W  The db2prereqcheck utility detected that ksh is not linked to ksh or ksh93. This is required for Db2 High Availability Feature with Tivoli SA MP.`
-
+```
+DBT3619W  The db2prereqcheck utility detected that ksh is not linked to ksh or ksh93. This is required for Db2 High Availability Feature with Tivoli SA MP.`
+```
 
 # Cause
 
@@ -22,10 +22,10 @@ db2prequecheck reported the following:
 
    Showing that ksh was presented:<br>
 
-
-`hostHADR2:/bin # ksh`<br>
-`# type ksh`<br>
-
+```
+hostHADR2:/bin # ksh
+# type ksh
+```
 <br>  
   Showing what were the ksh links:<br><br>
 
