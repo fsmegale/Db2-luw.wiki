@@ -78,10 +78,10 @@ Validating "Linux distribution " ...
    Actual operating system distribution Version: "15"; Service pack: "3"
    Requirement matched.
 
-**Validating "ksh symbolic link" ...**
-   **Requirement matched.**
+Validating "ksh symbolic link" ...       //Here it is.
+   Requirement matched.
 
-Validating "mksh" ...
+Validating "mksh" ...                   //This was already appearing before the ksh was installed.
    Package (or file) found: "mksh"
    Requirement matched.
 (...)
