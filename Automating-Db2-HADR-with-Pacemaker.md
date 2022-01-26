@@ -1219,7 +1219,7 @@ Cluster "HadrPaceDomain":
 ## The "crm config show" output:
 
 
-
+```
 hostHADR1:/home/db2inst1/sqllib/bin # crm config show
 node 1: hostHADR1 \
         attributes db2hadr-db2inst1_db2inst1_HADRPACE_reint=0 db2inst-hostHADR1_db2inst1_0_start=0
@@ -1276,7 +1276,7 @@ location prefer-db2_hostHADR1_eth0 db2_hostHADR1_eth0 100: hostHADR1
 location prefer-db2_hostHADR2_db2inst1_0 db2_hostHADR2_db2inst1_0 100: hostHADR2
 location prefer-db2_hostHADR2_eth0 db2_hostHADR2_eth0 100: hostHADR2
 location prefer-hostHADR1-db2inst1-db2_db2inst1_db2inst1_HADRPACE-clone db2_db2inst1_db2inst1_HADRPACE-clone 100: hostHADR1
-
+```
 
 
 ## The "crm_node -l" output:
