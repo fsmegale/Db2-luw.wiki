@@ -1220,7 +1220,73 @@ Cluster "HadrPaceDomain":
 
 
 
-asffbrb
+hostHADR1:/home/db2inst1/sqllib/bin # crm config show
+node 1: hostHADR1 \
+        attributes db2hadr-db2inst1_db2inst1_HADRPACE_reint=0 db2inst-hostHADR1_db2inst1_0_start=0
+node 2: hostHADR2 \
+        attributes db2hadr-db2inst1_db2inst1_HADRPACE_reint=-1 db2hadr-db2inst1_db2inst1_HADRPACE_takeover=0 db2inst-hostHADR2_db2inst1_0_start=0
+primitive db2_db2inst1_db2inst1_HADRPACE db2hadr \
+        params instance="db2inst1,db2inst1" dbname=HADRPACE \
+        op demote interval=0s timeout=900s \
+        op monitor interval=9s role=Master timeout=60s \
+        op monitor interval=10s role=Slave timeout=60s \
+        op promote interval=0s timeout=900s \
+        op start interval=0s timeout=900s \
+        op stop interval=0s timeout=900s
+primitive db2_hostHADR1_db2inst1_0 db2inst \
+        params instance=db2inst1 hostname=hostHADR1 \
+        op monitor timeout=120s interval=10s on-fail=restart \
+        op start interval=0s timeout=900s \
+        op stop interval=0s timeout=900s \
+        meta migration-threshold=0 is-managed=true
+primitive db2_hostHADR1_eth0 db2ethmon \
+        params interface=eth0 hostname=hostHADR1 repeat_count=4 repeat_interval=4 \
+        op monitor timeout=30s interval=4 \
+        op start timeout=60s interval=0s \
+        op stop interval=0s timeout=20s \
+        meta is-managed=true
+primitive db2_hostHADR2_db2inst1_0 db2inst \
+        params instance=db2inst1 hostname=hostHADR2 \
+        op monitor timeout=120s interval=10s on-fail=restart \
+        op start interval=0s timeout=900s \
+        op stop interval=0s timeout=900s \
+        meta migration-threshold=0 is-managed=true
+primitive db2_hostHADR2_eth0 db2ethmon \
+        params interface=eth0 hostname=hostHADR2 repeat_count=4 repeat_interval=4 \
+        op monitor timeout=30s interval=4 \
+        op start timeout=60s interval=0s \
+        op stop interval=0s timeout=20s \
+        meta is-managed=true
+ms db2_db2inst1_db2inst1_HADRPACE-clone db2_db2inst1_db2inst1_HADRPACE \
+        meta resource-stickiness=5000 migration-threshold=1 ordered=true promotable=true is-managed=true
+location loc-rule-db2_db2inst1_db2inst1_HADRPACE-eth0-hostHADR1 db2_db2inst1_db2inst1_HADRPACE-clone \
+        rule -inf: db2ethmon-eth0 eq 0
+location loc-rule-db2_db2inst1_db2inst1_HADRPACE-eth0-hostHADR2 db2_db2inst1_db2inst1_HADRPACE-clone \
+        rule -inf: db2ethmon-eth0 eq 0
+location loc-rule-db2_db2inst1_db2inst1_HADRPACE-node-hostHADR1 db2_db2inst1_db2inst1_HADRPACE-clone \
+        rule -inf: db2inst-hostHADR1_db2inst1_0 eq 0
+location loc-rule-db2_db2inst1_db2inst1_HADRPACE-node-hostHADR2 db2_db2inst1_db2inst1_HADRPACE-clone \
+        rule -inf: db2inst-hostHADR2_db2inst1_0 eq 0
+location no-probe-db2_hostHADR1_db2inst1_0 db2_hostHADR1_db2inst1_0 resource-discovery=never -inf: hostHADR2
+location no-probe-db2_hostHADR1_eth0 db2_hostHADR1_eth0 resource-discovery=never -inf: hostHADR2
+location no-probe-db2_hostHADR2_db2inst1_0 db2_hostHADR2_db2inst1_0 resource-discovery=never -inf: hostHADR1
+location no-probe-db2_hostHADR2_eth0 db2_hostHADR2_eth0 resource-discovery=never -inf: hostHADR1
+location prefer-db2_hostHADR1_db2inst1_0 db2_hostHADR1_db2inst1_0 100: hostHADR1
+location prefer-db2_hostHADR1_eth0 db2_hostHADR1_eth0 100: hostHADR1
+location prefer-db2_hostHADR2_db2inst1_0 db2_hostHADR2_db2inst1_0 100: hostHADR2
+location prefer-db2_hostHADR2_eth0 db2_hostHADR2_eth0 100: hostHADR2
+location prefer-hostHADR1-db2inst1-db2_db2inst1_db2inst1_HADRPACE-clone db2_db2inst1_db2inst1_HADRPACE-clone 100: hostHADR1
+
+
+
+## The "crm_node -l" output:
+
+
+hostHADR1:~ # crm_node -l
+1 hostHADR1 member
+2 hostHADR2 member
+
+
 
 
 
