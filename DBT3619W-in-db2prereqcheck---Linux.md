@@ -11,7 +11,7 @@ Suse Linux
 # Problem
 
 <br>
-db2prequecheck reported the following:
+db2prequecheck reported the following:<br>
 
 
 <br>
