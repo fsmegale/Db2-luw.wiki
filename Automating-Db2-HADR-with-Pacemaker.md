@@ -62,7 +62,7 @@ Database HADR ports (40001 and 40002)
 
  To know more about Quorum in Pacemaker, check the following documentation:
 
-Quorum devices support on Pacemaker
+Quorum devices support on Pacemaker<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
 
  
@@ -695,7 +695,7 @@ ssh-copy-id root@<IP>
 
  The documentation followed:
 
-   Install and configure a QDevice quorum
+   Install and configure a QDevice quorum<br>
   https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
 
 
@@ -768,7 +768,7 @@ Checking for file conflicts: ...................................................
  According to the documentation the ports were opened
 
 
-_Prerequisites for an integrated solution using Pacemaker_
+_Prerequisites for an integrated solution using Pacemaker_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using_
 
 
