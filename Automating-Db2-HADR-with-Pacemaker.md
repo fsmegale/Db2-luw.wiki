@@ -10,26 +10,26 @@ The documentation says:
 
 "
 Important: Starting from version 11.5.6, the Pacemaker cluster manager for automated fail-over to HADR standby databases is packaged and installed with Db2. In version 11.5.5, Pacemaker is included and available for production environments. In version 11.5.4, Pacemaker is included as a technical preview, and should be restricted to development, test, and proof-of-concept environments.
-"
+"<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility
 
 
 # System Requirements and References
 
 
-Prerequisites for an integrated solution using Pacemaker
+Prerequisites for an integrated solution using Pacemaker<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using
 
-Configuring a clustered environment using the Db2 cluster manager (db2cm) utility
+Configuring a clustered environment using the Db2 cluster manager (db2cm) utility<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility
 
-Integrated solution using Pacemaker
+Integrated solution using Pacemaker<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=feature-integrated-solution-using-pacemaker
 
-Quorum devices support on Pacemaker
+Quorum devices support on Pacemaker<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
 
-Install and configure a QDevice quorum
+Install and configure a QDevice quorum<br>
 https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
 
 
