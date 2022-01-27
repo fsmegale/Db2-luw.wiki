@@ -1373,6 +1373,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 
 ###    Highlight:
 
+
      The most important thing from this tests and specially the second one is that no Split Brain happened.
 
      Pacemaker stopped the Db2 instance when the network adapter went down. So no transaction log was created in the old primary.
