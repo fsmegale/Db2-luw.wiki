@@ -43,7 +43,7 @@ _. /opt/ibm/db2/db2home/sqllib/db2profile_
  The /etc/profile makes all users load the libraries pointed there.
 
  But Db2 documantion states the following:
-
+<br>
 
   "
 _You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._
