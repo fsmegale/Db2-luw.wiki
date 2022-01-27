@@ -46,9 +46,9 @@ _. /opt/ibm/db2/db2home/sqllib/db2profile_
 
 
   "
-<br>
-_  You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._
-<br>
+
+_You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._
+
   "<br>
   db2iupdt - Update instances command
   https://www.ibm.com/docs/en/db2/11.5?topic=commands-db2iupdt-update-instances
