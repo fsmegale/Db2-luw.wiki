@@ -76,7 +76,7 @@ Database HADR ports (40001 and 40002)
 
  To know more about Quorum in Pacemaker, check the following documentation:
 
-Quorum devices support on Pacemaker<br>
+_Quorum devices support on Pacemaker_<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
 
  
@@ -709,8 +709,8 @@ ssh-copy-id root@<IP>
 
  The documentation followed:
 
-   Install and configure a QDevice quorum<br>
-  https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
+   _Install and configure a QDevice quorum_<br>
+  _https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum_
 
 
  It is required to check if the Corosync is installed in the HADR nodes.
@@ -1347,6 +1347,10 @@ hostHADR1:~ # crm_node -l
 ```
 
 
+ Once again, o see the tests from qDevice Quorum (the recommended Quorum mechanism) check my other Article below:
+
+_Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
+_https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
 
 
 
