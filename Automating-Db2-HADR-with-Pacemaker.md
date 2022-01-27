@@ -13,9 +13,10 @@ _Important: Starting from version 11.5.6, the Pacemaker cluster manager for auto
 <br>"<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility_
 
+<br>
+<br>
 
-
- On this Article we will also see the tests for Two-Node Quorum.
+ In this Article we will also see the tests for Two-Node Quorum.
 
  To see the tests from qDevice Quorum (the recommended Quorum mechanism) check my other Article below AFTER seeing this one you are reading now:
 
