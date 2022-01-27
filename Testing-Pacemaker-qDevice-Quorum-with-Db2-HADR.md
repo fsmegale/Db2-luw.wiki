@@ -1371,20 +1371,19 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
             - No Split Brain has occurred
 
 
-###    Highlight:
+###Highlight
 
 
-     The most important thing from this tests and specially the second one is that no Split Brain happened.
+The most important thing from this tests and specially the second one is that no Split Brain happened.
 
-     Pacemaker stopped the Db2 instance when the network adapter went down. So no transaction log was created in the old primary.
-    
-     Because of that, the "start hadr on db hadrpace as standby" worked fine in the old primary and no Split Brain happened.
+Pacemaker stopped the Db2 instance when the network adapter went down. So no transaction log was created in the old primary.
 
-     Another great thing is that qDevice host isn't actually part of cluster. So we can configure that only one qDevice host to be the arbitrator node for N (several) Db2 HADR clusters automated by Pacemaker.
+Because of that, the "start hadr on db hadrpace as standby" worked fine in the old primary and no Split Brain happened.
+
+Another great thing is that qDevice host isn't actually part of cluster. So we can configure that only one qDevice host to be the arbitrator node for N (several) Db2 HADR clusters automated by Pacemaker.
 
 
-
-# References:
+# References
 
  
 _Automating Db2 HADR with Pacemaker_<br>
