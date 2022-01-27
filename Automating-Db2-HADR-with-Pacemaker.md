@@ -9,9 +9,9 @@ Pacemaker can now be used to automate Db2 HADR takeover instead of using TSA (Ti
 The documentation says:
 
 "<br>
-Important: Starting from version 11.5.6, the Pacemaker cluster manager for automated fail-over to HADR standby databases is packaged and installed with Db2. In version 11.5.5, Pacemaker is included and available for production environments. In version 11.5.4, Pacemaker is included as a technical preview, and should be restricted to development, test, and proof-of-concept environments.
+_Important: Starting from version 11.5.6, the Pacemaker cluster manager for automated fail-over to HADR standby databases is packaged and installed with Db2. In version 11.5.5, Pacemaker is included and available for production environments. In version 11.5.4, Pacemaker is included as a technical preview, and should be restricted to development, test, and proof-of-concept environments._
 <br>"<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility
+_https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility_
 
 
 
@@ -26,21 +26,24 @@ _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-
 # System Requirements and References
 
 
-Prerequisites for an integrated solution using Pacemaker<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using
+_Prerequisites for an integrated solution using Pacemaker_<br>
+_https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-prerequisites-integrated-solution-using_
 
-Configuring a clustered environment using the Db2 cluster manager (db2cm) utility<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility
+_Configuring a clustered environment using the Db2 cluster manager (db2cm) utility_<br>
+_https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility_
 
-Integrated solution using Pacemaker<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=feature-integrated-solution-using-pacemaker
+_Integrated solution using Pacemaker_<br>
+_https://www.ibm.com/docs/en/db2/11.5?topic=feature-integrated-solution-using-pacemaker_
 
-Quorum devices support on Pacemaker<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
+_Quorum devices support on Pacemaker_<br>
+https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker_
 
-Install and configure a QDevice quorum<br>
-https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum
+_Install and configure a QDevice quorum_<br>
+_https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum_
 
+_Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
+_https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
+<br>
 
 # Environment used for the Test Case
 
