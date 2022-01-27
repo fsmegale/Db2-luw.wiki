@@ -22,7 +22,7 @@ _https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-envi
 
 _Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
-
+<br>
 
 # System Requirements and References
 
