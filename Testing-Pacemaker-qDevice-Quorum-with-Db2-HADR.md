@@ -163,7 +163,7 @@ Full List of Resources:
                  corosync-qdevice-tool -s
 
 
-````
+```
 hostHADR1:~ # corosync-qdevice-tool -s
 Qdevice information
 -------------------
