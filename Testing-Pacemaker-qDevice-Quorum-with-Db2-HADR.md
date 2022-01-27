@@ -1371,7 +1371,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
             - No Split Brain has occurred
 
 
-###Highlight
+### Highlight
 
 
 The most important thing from this tests and specially the second one is that no Split Brain happened.
