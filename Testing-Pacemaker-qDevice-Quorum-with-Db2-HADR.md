@@ -33,7 +33,7 @@ https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pace
 
 # Test Environment Topology
 
-![Db2-HADR-Pacemaker-Topology](https://user-images.githubusercontent.com/58230849/151382082-abf2e6cb-dd1d-448d-9f9c-e8201064a760.jpg)
+![Db2-HADR-Pacemaker-Topology](https://user-images.githubusercontent.com/58230849/151386523-d00a67fb-0459-4aa3-99f6-6a7af5478dee.jpg)
 
  
 Environment
