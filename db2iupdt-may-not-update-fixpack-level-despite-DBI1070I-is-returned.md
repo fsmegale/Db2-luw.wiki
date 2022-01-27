@@ -34,6 +34,7 @@ In the situation I saw, the problem was a reference to the db2profile in the /et
 
  So, /etc/profile had the following line:
 <br>
+
 "
 _. /opt/ibm/db2/db2home/sqllib/db2profile_
 "
@@ -44,13 +45,15 @@ _. /opt/ibm/db2/db2home/sqllib/db2profile_
  But Db2 documantion states the following:
 
 
-  "<br>
-_  You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._<br>
   "
+<br>
+_  You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._
+<br>
+  "<br>
   db2iupdt - Update instances command
   https://www.ibm.com/docs/en/db2/11.5?topic=commands-db2iupdt-update-instances
 
-
+<br>
  db2iupt really was run with success. But the initial expected upgrade of the instance wasn't done because of sourcing the instance environment (even partially) for the root.
 
 
