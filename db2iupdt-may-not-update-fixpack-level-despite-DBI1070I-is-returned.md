@@ -33,19 +33,19 @@ But you see in the db2level and db2ilist that the instance wasn't upgraded to th
 In the situation I saw, the problem was a reference to the db2profile in the /etc/profile.
 
  So, /etc/profile had the following line:
-
+<br>
 "
 _. /opt/ibm/db2/db2home/sqllib/db2profile_
 "
-
+<br>
 
  The /etc/profile makes all users load the libraries pointed there.
 
  But Db2 documantion states the following:
 
 
-  "
-_  You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._
+  "<br>
+_  You must not source the Db2 instance environment for the root user. Running db2iupdt when you sourced the Db2 instance environment is not supported._<br>
   "
   db2iupdt - Update instances command
   https://www.ibm.com/docs/en/db2/11.5?topic=commands-db2iupdt-update-instances
