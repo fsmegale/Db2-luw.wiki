@@ -10,8 +10,8 @@
 
  To configure the qDevice Quorum topology and/or the Two-Node Quorum topology you can reference to my article here:
 
-Automating Db2 HADR with Pacemaker<br>
-https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker
+_Automating Db2 HADR with Pacemaker_<br>
+_https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker_
 
 
  The test with Two-Node Quorum is described in the link above as well.
@@ -19,8 +19,8 @@ https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker
 
 To know more about Quorum in Pacemaker, check the following documentation:
 
-Quorum devices support on Pacemaker<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
+_Quorum devices support on Pacemaker_<br>
+_https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker_
 
 
 # Brief about Pacemaker with Db2 HADR
@@ -762,8 +762,8 @@ _PEER WINDOW ONLY_
 	
 	_You cannot use the PEER WINDOW ONLY option when the synchronization mode is set to ASYNC or SUPERASYNC._
 "<br>	
-TAKEOVER HADR command<br>	
-https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr
+_TAKEOVER HADR command_<br>	
+_https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr_
 
 
 ## 7) Turned the hostHADR2 on again
@@ -1062,8 +1062,8 @@ Peer epoch end:     0
 
  For more information about Split Brain:
 
-How a TSAMP cluster gets into Db2 Split-brain<br>
-https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain
+_How a TSAMP cluster gets into Db2 Split-brain_<br>
+_https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain_
 
 
 
@@ -1327,7 +1327,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 
  Let's recall the topology:
 
-https://user-images.githubusercontent.com/58230849/151387983-a2fd7412-926e-441b-b6a7-da9759fda97b.jpg
+![Db2-HADR-Pacemaker-Topology](https://user-images.githubusercontent.com/58230849/151387983-a2fd7412-926e-441b-b6a7-da9759fda97b.jpg)
 
 
   - hostHADR1 has the **Standby Database** and the **lowest Pacemaker ID** (ID 1).
@@ -1385,17 +1385,17 @@ https://user-images.githubusercontent.com/58230849/151387983-a2fd7412-926e-441b-
 # References:
 
  
-Automating Db2 HADR with Pacemaker<br>
-https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker
+_Automating Db2 HADR with Pacemaker_<br>
+_https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker_
 
-Quorum devices support on Pacemaker<br>
-https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
+_Quorum devices support on Pacemaker_<br>
+_https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker_
 
-TAKEOVER HADR command<br>	
-https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr
+_TAKEOVER HADR command_<br>	
+_https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr_
 
-How a TSAMP cluster gets into Db2 Split-brain<br>
-https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain
+_How a TSAMP cluster gets into Db2 Split-brain_<br>
+_https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain_
 
     
        
