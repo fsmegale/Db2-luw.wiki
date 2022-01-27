@@ -321,7 +321,7 @@ _Quorum device will pick the node with the lowest node id to survive in case of 
  - Turn off hostHADR2 network
    
 
-# Testing Scope 1 - Tunring hostHADR2 off
+# Testing Scope 1 - Turning hostHADR2 off
 
 
 ## 1) Shutting down hostHADR2
@@ -941,7 +941,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 ## 11) Checking the  "db2diag.log" after hostHADR2 was turned on
 
 
-````
+```
 2022-01-21-12.23.44.987880-180 I9379E480             LEVEL: Warning
 PID     : 46656                TID : 140388564199168 PROC : db2sysc 0
 INSTANCE: db2inst1             NODE : 000            DB   : HADRPACE
@@ -1049,4 +1049,144 @@ Standby peer epoch: 0
 Peer epoch begin:   0
 Peer epoch end:     0
 ```
+
+# Testing Scope 2 - Turning off the network of hostHADR2 
+
+
+ In this test I will turn the hostHADR2's network off.
+
+ The point of this test is to:
+
+   - check if the Db2 instance from hostHADR2 will really be automatically stopped by Pacemaker
+   - check if any Split Brain will occur after that
+
+ For more information about Split Brain:
+
+How a TSAMP cluster gets into Db2 Split-brain<br>
+https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain
+
+
+
+ Once again the start point of this test is the same of the previous test.
+
+ I mean:
+
+  - hostHADR1 has the **Standby Database** and the **lowest Pacemaker ID** (ID 1).
+  - hostHADR2 has the **Primary Database** and the **highest Pacemaker ID** (ID 2).
+
+ The Topology is described in the "Topology" section above.
+
+ The initial output from "db2pd", "db2cm -list" etc.. you can see in the "Configuration" section above.
+
+
+## 1) Turning the network off
+
+ The network adapter of hostHADR2 machina was turned off with the following.
+
+```
+ifdown eth0
+```
+
+ PS.: On Linux SUSE 15 you can check the network adpater and its IPs with the following:
+
+```
+ip r
+```
+
+## 2) Instance went down in hopstHADR2
+
+
+It was checked that the instance went down by Pacemaker in hostHADR2.
+
+
+## 3) "Takeover by force" made by Pacemaker
+
+ 
+ Pacemaker made a "takeover by force" (the "peer window only") and hostHADR1 became the Primary:
+
+
+```
+db2inst1@hostHADR1:~/sqllib/db2dump/DIAG0000> db2pd -hadr -d hadrpace
+
+Database Member 0 -- Database HADRPACE -- Active -- Up 2 days 00:13:03 -- Date 2022-01-21-15.46.00.097250
+
+                            HADR_ROLE = PRIMARY
+                          REPLAY_TYPE = PHYSICAL
+                        HADR_SYNCMODE = NEARSYNC
+                           STANDBY_ID = 1
+                        LOG_STREAM_ID = 0
+                           HADR_STATE = DISCONNECTED
+                           HADR_FLAGS =
+                  PRIMARY_MEMBER_HOST = 192.168.145.134
+                     PRIMARY_INSTANCE = db2inst1
+                       PRIMARY_MEMBER = 0
+                  STANDBY_MEMBER_HOST = 192.168.145.136
+                     STANDBY_INSTANCE = db2inst1
+                       STANDBY_MEMBER = 0
+                  HADR_CONNECT_STATUS = DISCONNECTED
+             HADR_CONNECT_STATUS_TIME = 01/21/2022 15:24:41.902454 (1642789481)
+          HEARTBEAT_INTERVAL(seconds) = 1
+                     HEARTBEAT_MISSED = 0
+                   HEARTBEAT_EXPECTED = 18755
+                HADR_TIMEOUT(seconds) = 3
+        TIME_SINCE_LAST_RECV(seconds) = 0
+             PEER_WAIT_LIMIT(seconds) = 0
+           LOG_HADR_WAIT_CUR(seconds) = 0.000
+    LOG_HADR_WAIT_RECENT_AVG(seconds) = 0.000452
+   LOG_HADR_WAIT_ACCUMULATED(seconds) = 0.101
+                  LOG_HADR_WAIT_COUNT = 227
+SOCK_SEND_BUF_REQUESTED,ACTUAL(bytes) = 0, 16384
+SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
+            PRIMARY_LOG_FILE,PAGE,POS = S0000010.LOG, 71, 86866515
+            STANDBY_LOG_FILE,PAGE,POS = S0000000.LOG, 0, 0
+                  HADR_LOG_GAP(bytes) = 0
+     STANDBY_REPLAY_LOG_FILE,PAGE,POS = S0000000.LOG, 0, 0
+       STANDBY_RECV_REPLAY_GAP(bytes) = 0
+                     PRIMARY_LOG_TIME = 01/21/2022 15:27:59.000000 (1642789679)
+                     STANDBY_LOG_TIME = NULL
+              STANDBY_REPLAY_LOG_TIME = NULL
+                 PEER_WINDOW(seconds) = 120
+              HADR_LAST_TAKEOVER_TIME = 01/21/2022 15:26:16.000000 (1642789576)
+```
+
+## 4) Created transaction log
+
+ Just to test, I created a table in the database to make sure some transactional log would be created.
+
+
+## 5) Made network available again
+
+ Start the network adapter from hostHADR2:
+
+```
+ifup eth0
+```
+
+## 6) HADR still DICONNECTED
+
+ Checked that HADR was still with "DISCONNECTED" STATUS  in "db2pd -hadr"
+
+
+7) Two "PRIMARY" databases in "get db cfg"
+
+ The "get db cfg" showed that the database from both hosts (hostHADR1 and hostHADR2) was set to PRIMARY:
+
+
+```
+ HADR database role                                      = PRIMARY
+ HADR local host name                  (HADR_LOCAL_HOST) = 192.168.145.136
+ HADR local service name                (HADR_LOCAL_SVC) = 40002
+ HADR remote host name                (HADR_REMOTE_HOST) = 192.168.145.134
+ HADR remote service name              (HADR_REMOTE_SVC) = 40001
+ HADR instance name of remote server  (HADR_REMOTE_INST) = db2inst1
+ HADR timeout value                       (HADR_TIMEOUT) = 3
+ HADR target list                     (HADR_TARGET_LIST) =
+ HADR log write synchronization mode     (HADR_SYNCMODE) = NEARSYNC
+ HADR spool log data limit (4KB)      (HADR_SPOOL_LIMIT) = AUTOMATIC(25600)
+ HADR log replay delay (seconds)     (HADR_REPLAY_DELAY) = 0
+ HADR peer window duration (seconds)  (HADR_PEER_WINDOW) = 120
+```
+
+
+
 
