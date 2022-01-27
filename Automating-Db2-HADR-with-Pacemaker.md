@@ -8,10 +8,19 @@ Pacemaker can now be used to automate Db2 HADR takeover instead of using TSA (Ti
 
 The documentation says:
 
-"
-Important: Starting from version 11.5.6, the Pacemaker cluster manager for automated fail-over to HADR standby databases is packaged and installed with Db2. In version 11.5.5, Pacemaker is included and available for production environments. In version 11.5.4, Pacemaker is included as a technical preview, and should be restricted to development, test, and proof-of-concept environments.
 "<br>
+Important: Starting from version 11.5.6, the Pacemaker cluster manager for automated fail-over to HADR standby databases is packaged and installed with Db2. In version 11.5.5, Pacemaker is included and available for production environments. In version 11.5.4, Pacemaker is included as a technical preview, and should be restricted to development, test, and proof-of-concept environments.
+<br>"<br>
 https://www.ibm.com/docs/en/db2/11.5?topic=pacemaker-configuring-clustered-environment-using-db2cm-utility
+
+
+
+ On this Article we will also see the tests for Two-Node Quorum.
+
+ To see the tests from qDevice Quorum (the recommended Quorum mechanism) check my other Article below AFTER seeing this one you are reading now:
+
+_Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
+_https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
 
 
 # System Requirements and References
