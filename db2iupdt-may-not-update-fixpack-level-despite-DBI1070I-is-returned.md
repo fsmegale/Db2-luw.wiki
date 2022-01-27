@@ -54,12 +54,12 @@ _You must not source the Db2 instance environment for the root user. Running db2
 <br>
  db2iupt really was run with success. But the initial expected upgrade of the instance wasn't done because of sourcing the instance environment (even partially) for the root.
 
-
+<br>
 # Solution
 
- Remove or comment out any reference to Db2 paths from /etc/profile and root's .profile
+ Remove or comment out any reference to Db2 paths from _/etc/profile_ and root's _.profile_
 
-
+<br>
 
 # Example of Reproducing the problem and solving it
 
