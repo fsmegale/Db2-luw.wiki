@@ -134,7 +134,7 @@ State:                  Connected
 ```
 
 
-    crm status
+                     crm status
 
 
 ```
