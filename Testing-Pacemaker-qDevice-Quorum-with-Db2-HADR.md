@@ -1383,6 +1383,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
      Another great thing is that qDevice host isn't actually part of cluster. So we can configure that only one qDevice host to be the arbitrator node for N (several) Db2 HADR clusters automated by Pacemaker.
 
 
+
 # References:
 
  
