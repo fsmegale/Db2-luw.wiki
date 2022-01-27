@@ -1188,5 +1188,220 @@ ifup eth0
 ```
 
 
+## 8) ERROR while trying to activate the database
+
+ 
+ While trying to activate the database in hostHADR2, I got an error:
+
+```
+db2inst1@hostHADR2:~> db2 activate db hadrpace
+SQL1776N  The command cannot be issued on an HADR database. Reason code = "6".
+
+(...)
+
+6
+
+         This database is an old primary database. It cannot be started
+         because the standby has become the new primary through forced
+         takeover.
+
+
+
+User Response:
+
+
+6
+
+         Consider the following scenarios when deciding on a suitable
+         response:
+
+         6.1) If the HADR primary database is running on a different server,
+         then the database on this server should be started as an HADR
+         standby database. Perform the following steps:
+
+         *  Issue the START HADR AS STANDBY command on the database on this
+            server.
+
+         *  Verify that this new HADR standby database has established a
+            connection with the HADR primary database by examining the
+            HADR_CONNECT_STATUS field of the db2pd -hadr command or the
+            MON_GET_HADR() table function on the HADR primary database. Note,
+            an ADM12513E message will also be reported in the administration
+            notification log on the HADR primary database if a connection
+            cannot be established.
+
+         *  If this new HADR standby database cannot establish a connection
+            to the HADR primary database, then this new HADR standby database
+            will need to be fully reinitialized based on a backup image of
+            the HADR primary database. Please see IBM Db2 Knowledge Center
+            article titled "Initializing high availability disaster recovery
+            (HADR)".
+
+         6.2) If the HADR primary database is not running on a different
+         server (or cannot be made to run), then the database on this server
+         should be started as an HADR primary database. Perform the following
+         steps:
+
+         *  Issue the STOP HADR command on the database on this server.
+
+         *  If you wish to establish an HADR standby database on a different
+            server before starting the database on this server as an HADR
+            primary database, then please see IBM Db2 Knowledge Center
+            article titled "Initializing high availability disaster recovery
+            (HADR)".
+
+         *  Issue the START HADR AS PRIMARY command on the database on this
+            server (or the START HADR AS PRIMARY BY FORCE command if there is
+            no HADR standby database running yet).
+```
+
+
+## 9) Start HADR
+
+ Based on the "User Response" from error above (SQL1776N RC=6), I did:
+
+
+```
+db2inst1@hostHADR2:~> db2 start hadr on db hadrpace as standby
+DB20000I  The START HADR ON DATABASE command completed successfully.
+```
+
+
+   
+ And the HADR got CONNECTED and PEER:
+
+
+```
+db2inst1@hostHADR1:~/sqllib/db2dump/DIAG0000> db2pd -hadr -d hadrpace
+
+Database Member 0 -- Database HADRPACE -- Active -- Up 2 days 00:31:59 -- Date 2022-01-21-16.04.56.714816
+
+                            HADR_ROLE = PRIMARY
+                          REPLAY_TYPE = PHYSICAL
+                        HADR_SYNCMODE = NEARSYNC
+                           STANDBY_ID = 1
+                        LOG_STREAM_ID = 0
+                           HADR_STATE = PEER
+                           HADR_FLAGS = TCP_PROTOCOL
+                  PRIMARY_MEMBER_HOST = 192.168.145.134
+                     PRIMARY_INSTANCE = db2inst1
+                       PRIMARY_MEMBER = 0
+                  STANDBY_MEMBER_HOST = 192.168.145.136
+                     STANDBY_INSTANCE = db2inst1
+                       STANDBY_MEMBER = 0
+                  HADR_CONNECT_STATUS = CONNECTED
+             HADR_CONNECT_STATUS_TIME = 01/21/2022 15:51:37.597068 (1642791097)
+          HEARTBEAT_INTERVAL(seconds) = 1
+                     HEARTBEAT_MISSED = 0
+                   HEARTBEAT_EXPECTED = 19554
+                HADR_TIMEOUT(seconds) = 3
+        TIME_SINCE_LAST_RECV(seconds) = 0
+             PEER_WAIT_LIMIT(seconds) = 0
+           LOG_HADR_WAIT_CUR(seconds) = 0.000
+    LOG_HADR_WAIT_RECENT_AVG(seconds) = 0.000452
+   LOG_HADR_WAIT_ACCUMULATED(seconds) = 0.101
+                  LOG_HADR_WAIT_COUNT = 227
+SOCK_SEND_BUF_REQUESTED,ACTUAL(bytes) = 0, 87040
+SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
+            PRIMARY_LOG_FILE,PAGE,POS = S0000010.LOG, 74, 86878440
+            STANDBY_LOG_FILE,PAGE,POS = S0000010.LOG, 74, 86878440
+                  HADR_LOG_GAP(bytes) = 0
+     STANDBY_REPLAY_LOG_FILE,PAGE,POS = S0000010.LOG, 74, 86878440
+       STANDBY_RECV_REPLAY_GAP(bytes) = 0
+                     PRIMARY_LOG_TIME = 01/21/2022 15:50:49.000000 (1642791049)
+                     STANDBY_LOG_TIME = 01/21/2022 15:50:49.000000 (1642791049)
+              STANDBY_REPLAY_LOG_TIME = 01/21/2022 15:50:49.000000 (1642791049)
+         STANDBY_RECV_BUF_SIZE(pages) = 3646
+             STANDBY_RECV_BUF_PERCENT = 0
+           STANDBY_SPOOL_LIMIT(pages) = 25600
+                STANDBY_SPOOL_PERCENT = 0
+                   STANDBY_ERROR_TIME = NULL
+                 PEER_WINDOW(seconds) = 120
+                      PEER_WINDOW_END = 01/21/2022 16:06:56.000000 (1642792016)
+             READS_ON_STANDBY_ENABLED = N
+              HADR_LAST_TAKEOVER_TIME = 01/21/2022 15:26:16.000000 (1642789576)
+```
+
+
+# Tests Conclusion
+
+ Let's recall the topology:
+
+https://user-images.githubusercontent.com/58230849/151387983-a2fd7412-926e-441b-b6a7-da9759fda97b.jpg
+
+
+  - hostHADR1 has the **Standby Database** and the **lowest Pacemaker ID** (ID 1).
+  - hostHADR2 has the **Primary Database** and the **highest Pacemaker ID** (ID 2).
+
+ And now let's see the Conclusion of the tests
+ 
+
+##  Test Scope 1 Conclusion
+
+  - Machine hostHADR2 was turned off.
+ 
+  - Pacemaker made a "takeover by force peer window only" with success
+ 
+  - after the machine hostHADR2 was turned on back:
+              - Pacemaker started the Db2 instance on hostHADR2 machine
+              - the HADR got CONNECTED and in PEER with no problems
+              - the resources got Started/Online in "crm status" output
+              - no Split Brain has occurred
+
+
+## Test Scope 2 Conclusion
+
+  - the network adapter of hostHADR2 was turned off
+  
+  - Pacemaker did a "takeover by force" with success
+
+  - Pacemaker stopped the Db2 instance from hostHADR2
+
+  - at this point, to make sure some transactional log could be created, we created a table in the database
+
+  
+  - after the network adapter from hostHADR2 was reestablished:
+            - Pacemaker started the Db2 instance in hostHAHDR2
+            - HADR got DISCONNECTED status
+            - the database kept in "deactivated" status in hostHADR2
+            - the "HADR Role" (get db cfg) was showed as PRIMARY in both HADR hosts
+            - the "activate database" command failed with SQL1776N RC=6 in the old Primary (hostHADR2)
+            - then the "start hadr on db hadrpace as standby" was executed with Success in the old Primary (hostHADR2)
+            - HADR then got CONNECCTED and PEER status. Working proporly.
+            - No Split Brain has occurred
+
+
+###    Highlight:
+
+     The most important thing from this tests and specially the second one is that no Split Brain happened.
+
+     Pacemaker stopped the Db2 instance when the network adapter went down. So no transaction log was created in the old primary.
+    
+     Because of that, the "start hadr on db hadrpace as standby" worked fine in the old primary and no Split Brain happened.
+
+     Another great thing is that qDevice host isn't actually part of cluster. So we can configure that only one qDevice host to be the arbitrator node for N (several) Db2 HADR clusters automated by Pacemaker.
+
+
+# References:
+
+ 
+Automating Db2 HADR with Pacemaker<br>
+https://github.com/fsmegale/Db2-luw/wiki/Automating-Db2-HADR-with-Pacemaker
+
+Quorum devices support on Pacemaker<br>
+https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pacemaker
+
+TAKEOVER HADR command<br>	
+https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr
+
+How a TSAMP cluster gets into Db2 Split-brain<br>
+https://www.ibm.com/support/pages/how-tsamp-cluster-gets-db2-split-brain
+
+    
+       
+  
+
+ 
+
 
 
