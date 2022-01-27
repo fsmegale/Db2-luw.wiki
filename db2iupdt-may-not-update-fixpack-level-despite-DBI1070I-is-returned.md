@@ -30,7 +30,7 @@ But you see in the db2level and db2ilist that the instance wasn't upgraded to th
 
 # Cause
 
-In the situation I saw the problem was a reference to the db2profile in the /etc/profile.
+In the situation I saw, the problem was a reference to the db2profile in the /etc/profile.
 
  So, /etc/profile had the following line:
 
