@@ -7,16 +7,22 @@ This is a situation a saw and I am sharing here. This is not IBM official.
 You run the db2iupdt to upgrade the fixpack level.
 
 Although the db2iupdt returns the following in the prompt:
+<br>
 
 "
 _DBI1070I  Program db2iupdt completed successfully._
 "
 
+<br>
+
 And the db2iupdt log reports:
+<br>
 
 "
 _The instance "db2inst1" has been updated successfully._
 "
+
+<br>
 
 But you see in the db2level and db2ilist that the instance wasn't upgraded to the fixpack you want and it was kept in the old fixpack.
 
