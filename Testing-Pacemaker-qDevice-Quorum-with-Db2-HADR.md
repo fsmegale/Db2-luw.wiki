@@ -751,15 +751,15 @@ MESSAGE : Primary Started.
 
  More information about it:
 
-BY FORCE
+_BY FORCE_
 
-Specifies that the database is not to wait for confirmation that the original HADR primary database is shut down. Unless you are using SUPERASYNC synchronization mode, this option is needed if the HADR pair is not in peer state._
+       _Specifies that the database is not to wait for confirmation that the original HADR primary database is shut down. Unless you are using SUPERASYNC synchronization mode, this option is needed if the HADR pair is not in peer state.__
 	
-PEER WINDOW ONLY
+_PEER WINDOW ONLY_
 
-When this option is specified, no committed transaction loss occurs if the command succeeds and the primary database is brought down before the end of the peer window period. You set the peer window period by assigning a positive integer value to the hadr_peer_window database configuration parameter. Not bringing down the primary database before the peer window expires results in a split brain. If the TAKEOVER BY FORCE PEER WINDOW ONLY command is run when the HADR pair is not in a peer state, or is in a disconnected peer state, an error is returned.
+       _When this option is specified, no committed transaction loss occurs if the command succeeds and the primary database is brought down before the end of the peer window period. You set the peer window period by assigning a positive integer value to the hadr_peer_window database configuration parameter. Not bringing down the primary database before the peer window expires results in a split brain. If the TAKEOVER BY FORCE PEER WINDOW ONLY command is run when the HADR pair is not in a peer state, or is in a disconnected peer state, an error is returned._
 	
-	You cannot use the PEER WINDOW ONLY option when the synchronization mode is set to ASYNC or SUPERASYNC.
+	_You cannot use the PEER WINDOW ONLY option when the synchronization mode is set to ASYNC or SUPERASYNC._
 
 
 <br>	
