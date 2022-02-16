@@ -42,7 +42,7 @@ hostHADR2:/bin # ls -l /usr/bin/ksh
 lrwxrwxrwx 1 root root 29 May 25  2018 /usr/bin/ksh -> /etc/alternatives/usr-bin-ksh
 
 
-hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`<br>
+hostHADR2:~ # ls -l /etc/alternatives/usr-bin-ksh`
 lrwxrwxrwx 1 root root 13 Jan  4 12:46 /etc/alternatives/usr-bin-ksh -> /usr/bin/lksh
 ```
 
@@ -81,10 +81,13 @@ Outputs:
 ```
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # ksh
 # exit
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # ls -l /usr/bin/ksh
 lrwxrwxrwx 1 root root 29 May 25  2018 /usr/bin/ksh -> /etc/alternatives/usr-bin-ksh
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # ls -l /etc/alternatives/usr-bin-ksh
 lrwxrwxrwx 1 root root 13 Feb  7  2022 /etc/alternatives/usr-bin-ksh -> /usr/bin/lksh
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # zypper addrepo https://download.opensuse.org/repositories/shells/openSUSE_Leap_15.3/shells.repo
 Adding repository 'Shell Implementations (openSUSE_Leap_15.3)' .............................................[done]
 Repository 'Shell Implementations (openSUSE_Leap_15.3)' successfully added
