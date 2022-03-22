@@ -99,6 +99,8 @@ Autorefresh : No
 Priority    : 99 (default priority)
 
 Repository priorities are without effect. All enabled repositories share the same priority.
+
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # zypper refresh
 Repository 'sle-module-basesystem' is up to date.
 Repository 'sle-module-desktop-applications' is up to date.
@@ -133,6 +135,9 @@ Do you want to reject the key, trust temporarily, or trust always? [r/t/a/?] (r)
 Retrieving repository 'Shell Implementations (openSUSE_Leap_15.3)' metadata ................................[done]
 Building repository 'Shell Implementations (openSUSE_Leap_15.3)' cache .....................................[done]
 All repositories have been refreshed.
+
+
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec # zypper install ksh
 Loading repository data...
 Reading installed packages...
@@ -157,6 +162,8 @@ update-alternatives: using /bin/ksh93 to provide /bin/ksh (ksh) in auto mode
 
 
 Executing %posttrans scripts ...............................................................................[done]
+
+
 localhost:/tmp/Db2_Installers/V11.5.7.0/server_dec #
 ```
 
