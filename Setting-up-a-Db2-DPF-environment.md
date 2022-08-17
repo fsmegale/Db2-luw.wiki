@@ -2,7 +2,7 @@
 
  This is a fast test Case to implement Db2 DPF
 
-Db2 version: v11.5.7.0
+Db2 version: v11.5.7.0<br>
 Operational System: Suse Linux 15
 
 2 phisical nodes
