@@ -7,7 +7,7 @@ Operational System: Suse Linux 15
 
 2 phisical nodes
 2 logical nodes on each phisical nodes
-	
+
 	Total of 4 nodes
 	
 	
