@@ -162,50 +162,53 @@ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 Do a ssh access to/from each node to make sure it is working.
 	
 <br>
+
 ## 7) Edit the /<db2_isntance_home>/sqllib/db2node.cfg to be according to the DPF nodes you want
 
-	For the example, we will have the following in the db2nodes.cfg:
-	
 
+For the example, we will have the following in the db2nodes.cfg:
+	
+```
 db2dpf@hostHADR1:~/sqllib> cat db2nodes.cfg
 0 hostHADR1.com.br 0
 1 hostHADR1.com.br 1
 2 hostHADR2.com.br 0
 3 hostHADR2.com.br 1
+```
 
 ## 8) Export the DB2INSTANCE on BOTH hosts
 
-
+```
 export DB2INSTANCE=db2dpf  //Como deixar esse export no automático?
-	
+```	
 	
 ## 9) Start the instance from any host:
 
-
+```
 db2dpf@hostHADR1:~> db2start
 08/15/2022 16:02:14     3   0   SQL1063N  DB2START processing was successful.
 08/15/2022 16:02:14     2   0   SQL1063N  DB2START processing was successful.
 08/15/2022 16:02:24     1   0   SQL1063N  DB2START processing was successful.
 08/15/2022 16:02:25     0   0   SQL1063N  DB2START processing was successful.
 SQL1063N  DB2START processing was successful.
+```
 
 
 
-
-# Creating the DPF Database
+# Creating the DPF Database<br>
 
 
 
 
 ## 1) Create the database
 
-	- it was created a local directory in Each Host for "on" and "dbpath on" clauses.
+It was created a local directory in Each Host for "on" and "dbpath on" clauses.
 	
-	**Definitions:**
+**Definitions:**
 	
-	The default location for the database path is defined by the dftdbpath configuration option in the DBM CFG
+The default location for the database path is defined by the dftdbpath configuration option in the DBM CFG
 	
-	The database path needs to be a local file system on each server for a partitioned database
+The database path needs to be a local file system on each server for a partitioned database
 
 
 "
