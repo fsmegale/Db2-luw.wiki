@@ -5,10 +5,10 @@
 Db2 version: v11.5.7.0<br>
 Operational System: Suse Linux 15
 
-2 phisical nodes
+2 phisical nodes<br>
 2 logical nodes on each phisical nodes
 
-	Total of 4 nodes
+	Total of 4 nodes<br>
 	
 	
 	- Hosts:
