@@ -12,10 +12,10 @@ Total of 4 nodes
 
 - Hosts:
 
-Hostnames:
+           Hostnames:
 
-hostHADR1 - 192.168.145.136
-hostHADR2 - 192.168.145.138
+                hostHADR1 - 192.168.145.136
+                hostHADR2 - 192.168.145.138
 
 -Tool used to share the Db2 instance home: NFS
 
