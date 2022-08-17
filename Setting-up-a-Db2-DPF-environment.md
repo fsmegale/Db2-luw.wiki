@@ -103,25 +103,26 @@ The /etc/host got like this:
 ## 5) Share the instance's home directory between the hosts
 
 
-	In the target machine - in this case, hostHADR1, run:
+In the target machine - in this case, hostHADR1, run:
 	
-	
- mount -t nfs 192.168.145.136:/home/db2dpf /home/db2dpf
-
+```
+mount -t nfs 192.168.145.136:/home/db2dpf /home/db2dpf
+```
 
 ## 6) Create a passwordless for the Db2 instance's owner
-
-	It is required that each database partition server must have the authority to perform remote commands on all the other database partitions.
+<br>
+It is required that each database partition server must have the authority to perform remote commands on all the other database partitions.
 
 	
 So, run the following command from on of the hosts with db2dpf user (the Db2 instance's owner):
 
-
-	ssh-keygen -t rsa
-
+```
+ssh-keygen -t rsa
+```
 
 Example:
 
+```
 hostHADR1:~/.ssh # ssh-keygen -t rsa   //just hit ENTER for all options
 Generating public/private rsa key pair.
 Enter file in which to save the key (/root/.ssh/id_rsa):
@@ -148,19 +149,19 @@ hostHADR1:~/.ssh # ls -ltr
 total 8
 -rw-r--r-- 1 root root  568 Jan  7 17:03 id_rsa.pub
 -rw------- 1 root root 2602 Jan  7 17:03 id_rsa
+```
 
-
-	Because the home directory for the instance is on the shared Db2 home file system, only one pair of keys is required for the instance.
+Because the home directory for the instance is on the shared Db2 home file system, only one pair of keys is required for the instance.
 	
-	So, also run:
+So, also run:
 	
-
-	cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```	
 	
+Do a ssh access to/from each node to make sure it is working.
 	
-	Do a ssh access to/from each node to make sure it is working.
-	
-
+<br>
 ## 7) Edit the /<db2_isntance_home>/sqllib/db2node.cfg to be according to the DPF nodes you want
 
 	For the example, we will have the following in the db2nodes.cfg:
