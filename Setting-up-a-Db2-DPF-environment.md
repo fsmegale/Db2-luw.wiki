@@ -229,25 +229,25 @@ _**CREATE DATABASE command**_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=commands-create-database_
 
 <br>
-	The "ON" clause is for the default path to the Containers.
+The "ON" clause is for the default path to the Containers.
 	
 	
-	**This is just a test in a Virtual Machine. This is not counting best practices about the paths or additional clauses to create the database.**
+**This is just a test in a Virtual Machine. This is not counting best practices about the paths or additional clauses to create the database.**
 	
 	
-	So, creating the de database:
+So, creating the de database:
 	
 
-
-	db2 "create db db_dpf on /db_dpf/storage dbpath on /db_dpf/dbpath"
-	
+```
+db2 "create db db_dpf on /db_dpf/storage dbpath on /db_dpf/dbpath"
+```	
 	
 	
 **PS.:**
 
-	The "create database" command hung and I got the following during the created database in the db2diag.log from one of the Nodes:
+The "create database" command hung and I got the following during the created database in the db2diag.log from one of the Nodes:
 	
-
+```
 "
 2022-08-16-15.22.17.651790-180 I1931E403             LEVEL: Warning
 PID     : 11698                TID : 139894944950016 PROC : db2sysc 2
@@ -270,23 +270,24 @@ DATA #1 : Hexdump, 488 bytes
 0x00000002012A4440 : 0000 0000 0000 0000 0000 0000 0000 0000    ................
 0x00000002012A4450 : 0000 0000 0000 0000 0000 0000 0000 0000    ................
 "
+```
 
+To fix that I edited the /etc/services to have same range of ports reservaded to the node partitions from both hosts.
+	
+In both host I made the following in /etc/services:
 
-	To fix that I edited the /etc/services to have same range of ports reservaded to the node partitions from both hosts.
-	
-	In both host I made the following in /etc/services:
-	
+```	
 DB2_db2dpf      20061/tcp
 DB2_db2dpf_END  20064/tcp
 db2c_db2dpf     25014/tcp
-
+```
 	
 	
 
 
 ## 2) Connecting to the database partitions to test:
 
-
+```
 db2dpf@hostHADR2:~> db2_all db2 connect to db_dpf1
 
 
@@ -324,28 +325,28 @@ hostHADR2.com.br: db2 connect to db_dpf1 completed ok
  Local database alias   = DB_DPF1
 
 hostHADR2.com.br: db2 connect to db_dpf1 completed ok
-
+```
 
 ## 3) Creating a Partition Group in all nodes.
 
-
+```
 db2dpf@hostHADR2:~> db2 "CREATE DATABASE PARTITION GROUP group1 ON DBPARTITIONNUMS (0,1,2,3)"
 DB20000I  The SQL command completed successfully.
-
+```
 
 ## 4) Creating a tablespace in that Database Partition
 
-
+```
 db2dpf@hostHADR2:~> db2 "create tablespace allnodests in group1"
 DB20000I  The SQL command completed successfully.
-
+```
 
 ## 5) Creating a partitioned table in that tablespace:
 
-
+```
 db2dpf@hostHADR2:~> db2 "CREATE TABLE allnodestab(a integer, b char(10)) IN allnodests"
 DB20000I  The SQL command completed successfully.
-
+```
 
 	
 		
