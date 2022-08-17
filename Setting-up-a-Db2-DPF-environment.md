@@ -33,9 +33,9 @@ For these hosts I used:
 	
 	
 
-`	groupadd -g 1050 db2adm1`
+`groupadd -g 1050 db2adm1`
 	
-	`useradd -u 1035 -g db2adm1 -m -d /home/db2dpf db2dpf`
+`useradd -u 1035 -g db2adm1 -m -d /home/db2dpf db2dpf`
 	
 
 
