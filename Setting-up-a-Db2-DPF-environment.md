@@ -178,6 +178,8 @@ db2dpf@hostHADR1:~/sqllib> cat db2nodes.cfg
 
 ## 8) Export the DB2INSTANCE on BOTH hosts
 
+This is required if if you have more than one DB2 instance defined on your system
+
 ```
 export DB2INSTANCE=db2dpf
 ```	
