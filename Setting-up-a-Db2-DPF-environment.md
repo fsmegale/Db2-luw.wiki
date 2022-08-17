@@ -55,24 +55,25 @@ Host hostHADR2 was chosen to be the NSF Server.
 `systemctl restart nfsserve`
 
 	
-	If Firewall is enabled:
-	
-firewall-cmd --add-service=nfs --permanent
-
-firewall-cmd --reload
-	
-	
-	Edit the /etc/exports by adding the Instance's Home Directory. This is how the file was let:
+If Firewall is enabled:
 	
 
-hostHADR2:/opt/ibm/db2/V11.5/instance # cat /etc/exports
-# See the exports(5) manpage for a description of the syntax of this file.
-# This file contains a list of all directories that are to be exported to
-# other computers via NFS (Network File System).
-# This file used by rpc.nfsd and rpc.mountd. See their manpages for details
-# on how make changes in this file effective.
+`firewall-cmd --add-service=nfs --permanent`
 
-/home/db2dpf 192.168.145.136/24(rw,sync,root_squash,subtree_check)
+`firewall-cmd --reload`
+	
+	
+Edit the /etc/exports by adding the Instance's Home Directory. This is how the file was let:
+	
+
+ hostHADR2:/opt/ibm/db2/V11.5/instance # cat /etc/exports
+ # See the exports(5) manpage for a description of the syntax of this file.
+ # This file contains a list of all directories that are to be exported to
+ # other computers via NFS (Network File System).
+ # This file used by rpc.nfsd and rpc.mountd. See their manpages for details
+ # on how make changes in this file effective.
+
+ /home/db2dpf 192.168.145.136/24(rw,sync,root_squash,subtree_check)
 
 
 	Update exported directories to NFS.
