@@ -80,9 +80,9 @@ hostHADR2:/opt/ibm/db2/V11.5/instance # cat /etc/exports
 
 Update exported directories to NFS.
 	
-
-`exportfs -ra`
-
+```
+exportfs -ra
+```
 
 ## 3) Edit the /etc/hosts from both hosts to map each host:
 
