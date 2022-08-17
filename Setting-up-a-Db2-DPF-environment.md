@@ -17,10 +17,10 @@ Total of 4 nodes
                 hostHADR1 - 192.168.145.136
                 hostHADR2 - 192.168.145.138
 
--Tool used to share the Db2 instance home: NFS
+-Tool used to share the Db2 instance home: NFS<br>
 
 
-# Creating the DPF Instance
+# Creating the DPF Instance<br><br>
 
 		
 		
