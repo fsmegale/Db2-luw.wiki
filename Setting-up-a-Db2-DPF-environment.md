@@ -28,7 +28,7 @@ Total of 4 nodes
 ## 1) Create user (instance owner) called "db2dpf" with same UID on EACH HOST and in a Group that has the same GID (group id)
 
 
-	For these hosts I used:
+For these hosts I used:
 	
 	
 
