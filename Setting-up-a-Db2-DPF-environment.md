@@ -7,11 +7,16 @@ Operational System: Suse Linux 15
 
 2 phisical nodes<br>
 2 logical nodes on each phisical nodes
+
 Total of 4 nodes
+
 - Hosts:
+
 Hostnames:
+
 hostHADR1 - 192.168.145.136
 hostHADR2 - 192.168.145.138
+
 -Tool used to share the Db2 instance home: NFS
 
 
