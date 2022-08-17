@@ -203,6 +203,7 @@ SQL1063N  DB2START processing was successful.
 ## 1) Create the database
 
 It was created a local directory in Each Host for "on" and "dbpath on" clauses.
+<br>
 	
 **Definitions:**
 	
@@ -214,12 +215,12 @@ The database path needs to be a local file system on each server for a partition
 "<br>
 _The database path is the location where a hierarchical directory structure is created. The structure holds the following files that are needed for the operation of the database:_
 
-_-Buffer pool information_
-_-Table space information_
-_-Storage path information_
-_-Database configuration information_
-_-History file with information about backups, restores, loading of tables, reorganization of tables, altering of table spaces, and other database changes_
-_-Log control files with information about active logs_
+_-Buffer pool information_<br>
+_-Table space information_<br>
+_-Storage path information_<br>
+_-Database configuration information_<br>
+_-History file with information about backups, restores, loading of tables, reorganization of tables, altering of table spaces, and other database changes_<br>
+_-Log control files with information about active logs_<br>
 
 _The DBPATH ON parameter is used to place these files and information in a directory that is separate from the storage paths where the database data is kept._
 <br>
