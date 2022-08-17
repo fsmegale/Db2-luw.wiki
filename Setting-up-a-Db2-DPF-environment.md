@@ -5,7 +5,7 @@
 Db2 version: v11.5.7.0
 Operational System: Suse Linux 15
 
-	2 phisical nodes
+2 phisical nodes
 	2 logical nodes on each phisical nodes
 	
 	Total of 4 nodes
@@ -20,7 +20,6 @@ Operational System: Suse Linux 15
 		
 		
 	- Tool used to share the Db2 instance home: NFS
-
 
 
 # Creating the DPF Instance
