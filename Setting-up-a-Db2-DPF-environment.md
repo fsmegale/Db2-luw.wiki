@@ -211,7 +211,7 @@ The default location for the database path is defined by the dftdbpath configura
 The database path needs to be a local file system on each server for a partitioned database
 
 
-"
+"<br>
 _The database path is the location where a hierarchical directory structure is created. The structure holds the following files that are needed for the operation of the database:
 
 Buffer pool information
@@ -222,10 +222,12 @@ History file with information about backups, restores, loading of tables, reorga
 Log control files with information about active logs
 
 The DBPATH ON parameter is used to place these files and information in a directory that is separate from the storage paths where the database data is kept._
-"
+<br>
+"<br>
 _**CREATE DATABASE command**_
 _https://www.ibm.com/docs/en/db2/11.5?topic=commands-create-database_
 
+<br>
 	The "ON" clause is for the default path to the Containers.
 	
 	
