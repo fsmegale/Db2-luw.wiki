@@ -76,26 +76,28 @@ hostHADR2:/opt/ibm/db2/V11.5/instance # cat /etc/exports
 /home/db2dpf 192.168.145.136/24(rw,sync,root_squash,subtree_check)
 ```
 
-	Update exported directories to NFS.
+
+Update exported directories to NFS.
 	
 
-exportfs -ra
+`exportfs -ra`
 
 
 ## 3) Edit the /etc/hosts from both hosts to map each host:
 
-	The /etc/host got like this:
-	
 
+The /etc/host got like this:
+	
+```
 192.168.145.138         hostHADR1.com.br                hostHADR1
 192.168.145.136         hostHADR2.com.br                hostHADR2
-
+```
 
 ## 4) Normally create the instance in BOTH hosts:
 
-	
-		/opt/ibm/db2/V11.5/instance # ./db2icrt -u db2dpf db2dpf
-
+```	
+/opt/ibm/db2/V11.5/instance # ./db2icrt -u db2dpf db2dpf
+```
 
 ## 5) Share the instance's home directory between the hosts
 
