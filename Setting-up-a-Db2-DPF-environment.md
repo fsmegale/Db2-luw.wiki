@@ -28,29 +28,31 @@ Total of 4 nodes
 ## 1) Create user (instance owner) called "db2dpf" with same UID on EACH HOST and in a Group that has the same GID (group id)
 
 
+
 For these hosts I used:
 	
 	
 
-	groupadd -g 1050 db2adm1
+`	groupadd -g 1050 db2adm1`
 	
-	useradd -u 1035 -g db2adm1 -m -d /home/db2dpf db2dpf
+	`useradd -u 1035 -g db2adm1 -m -d /home/db2dpf db2dpf`
 	
+
 
 ## 2) Setup NFS Server on one of the host
 
 
-	It is required to have the instance's owner Home Directory shared in each hosts.
+It is required to have the instance's owner Home Directory shared in each hosts.
 	
-	Host hostHADR2 was chosen to be the NSF Server.
+Host hostHADR2 was chosen to be the NSF Server.
 	
 	
 	
-zypper -n in nfs-kernel-server
+`zypper -n in nfs-kernel-server`
 
-systemctl enable nfsserver
+`systemctl enable nfsserver`
 
-systemctl restart nfsserve
+`systemctl restart nfsserve`
 
 	
 	If Firewall is enabled:
