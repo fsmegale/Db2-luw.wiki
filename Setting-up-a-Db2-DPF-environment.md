@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 
  This is a fast test Case to implement Db2 DPF
 
@@ -22,14 +22,14 @@ Operational System: Suse Linux 15
 	- Tool used to share the Db2 instance home: NFS
 
 
-=================
 
-Creating the DPF Instance
 
-================		
+# Creating the DPF Instance
+
+		
 		
 	
-1) create user (instance owner) called "db2dpf" with same UID on EACH HOST and in a Group that has the same GID (group id)
+## 1) Create user (instance owner) called "db2dpf" with same UID on EACH HOST and in a Group that has the same GID (group id)
 
 
 	For these hosts I used:
@@ -41,11 +41,12 @@ Creating the DPF Instance
 	useradd -u 1035 -g db2adm1 -m -d /home/db2dpf db2dpf
 	
 
-2) Setup NFS Server on one of the host
+## 2) Setup NFS Server on one of the host
+
 
 	It is required to have the instance's owner Home Directory shared in each hosts.
 	
-	Host hostHADR2 was choosen to be the NSF Server.
+	Host hostHADR2 was chosen to be the NSF Server.
 	
 	
 	
@@ -82,7 +83,7 @@ hostHADR2:/opt/ibm/db2/V11.5/instance # cat /etc/exports
 exportfs -ra
 
 
-3) Edit the /etc/hosts from both hosts to map each host:
+## 3) Edit the /etc/hosts from both hosts to map each host:
 
 	The /etc/host got like this:
 	
@@ -91,22 +92,22 @@ exportfs -ra
 192.168.145.136         hostHADR2.com.br                hostHADR2
 
 
-4) Normally create the instance in BOTH hosts:
+## 4) Normally create the instance in BOTH hosts:
 
 	
 		/opt/ibm/db2/V11.5/instance # ./db2icrt -u db2dpf db2dpf
 
 
-5) Share the instance's home directory between the hosts
+## 5) Share the instance's home directory between the hosts
 
 
 	In the target machine - in this case, hostHADR1, run:
 	
 	
- mount -t nfs 192.168.145.136:/home/db2dpf /home/db2dpf		//Como deixar isso automático??
+ mount -t nfs 192.168.145.136:/home/db2dpf /home/db2dpf
 
 
-6) Create a passwordless for the Db2 instance's owner
+## 6) Create a passwordless for the Db2 instance's owner
 
 	It is required that each database partition server must have the authority to perform remote commands on all the other database partitions.
 
@@ -158,7 +159,7 @@ total 8
 	Do a ssh access to/from each node to make sure it is working.
 	
 
-7) Edit the /<db2_isntance_home>/sqllib/db2node.cfg to be according to the DPF nodes you want
+## 7) Edit the /<db2_isntance_home>/sqllib/db2node.cfg to be according to the DPF nodes you want
 
 	For the example, we will have the following in the db2nodes.cfg:
 	
@@ -169,13 +170,13 @@ db2dpf@hostHADR1:~/sqllib> cat db2nodes.cfg
 2 hostHADR2.com.br 0
 3 hostHADR2.com.br 1
 
-9) Export the DB2INSTANCE on BOTH hosts
+## 8) Export the DB2INSTANCE on BOTH hosts
 
 
 export DB2INSTANCE=db2dpf  //Como deixar esse export no automático?
 	
 	
-10) Start the instance from any host:
+## 9) Start the instance from any host:
 
 
 db2dpf@hostHADR1:~> db2start
@@ -186,18 +187,18 @@ db2dpf@hostHADR1:~> db2start
 SQL1063N  DB2START processing was successful.
 
 
-=================
-
-Creating the DPF Database
-
-================	
 
 
-1) Create the database
+# Creating the DPF Database
+
+
+
+
+## 1) Create the database
 
 	- it was created a local directory in Each Host for "on" and "dbpath on" clauses.
 	
-	Definitions:
+	**Definitions:**
 	
 	The default location for the database path is defined by the dftdbpath configuration option in the DBM CFG
 	
@@ -205,16 +206,16 @@ Creating the DPF Database
 
 
 "
-	The database path is the location where a hierarchical directory structure is created. The structure holds the following files that are needed for the operation of the database:
+	_The database path is the location where a hierarchical directory structure is created. The structure holds the following files that are needed for the operation of the database:_
 
-Buffer pool information
-Table space information
-Storage path information
-Database configuration information
-History file with information about backups, restores, loading of tables, reorganization of tables, altering of table spaces, and other database changes
-Log control files with information about active logs
+_Buffer pool information_
+_Table space information_
+_Storage path information_
+_Database configuration information_
+_History file with information about backups, restores, loading of tables, reorganization of tables, altering of table spaces, and other database changes_
+_Log control files with information about active logs_
 
-	The DBPATH ON parameter is used to place these files and information in a directory that is separate from the storage paths where the database data is kept.
+	_The DBPATH ON parameter is used to place these files and information in a directory that is separate from the storage paths where the database data is kept._
 "
 CREATE DATABASE command
 https://www.ibm.com/docs/en/db2/11.5?topic=commands-create-database
@@ -222,7 +223,7 @@ https://www.ibm.com/docs/en/db2/11.5?topic=commands-create-database
 	The "ON" clause is for the default path to the Containers.
 	
 	
-	***This is just a test in a Virtual Machine. This is not counting best practices about the paths or additional clauses to create the database.
+	**This is just a test in a Virtual Machine. This is not counting best practices about the paths or additional clauses to create the database.**
 	
 	
 	So, creating the de database:
@@ -233,7 +234,7 @@ https://www.ibm.com/docs/en/db2/11.5?topic=commands-create-database
 	
 	
 	
-PS.:
+**PS.:**
 
 	The "create database" command hung and I got the following during the created database in the db2diag.log from one of the Nodes:
 	
@@ -274,7 +275,7 @@ db2c_db2dpf     25014/tcp
 	
 
 
-2) Connecting to the database partitions to test:
+## 2) Connecting to the database partitions to test:
 
 
 db2dpf@hostHADR2:~> db2_all db2 connect to db_dpf1
@@ -316,21 +317,21 @@ hostHADR2.com.br: db2 connect to db_dpf1 completed ok
 hostHADR2.com.br: db2 connect to db_dpf1 completed ok
 
 
-3) Creating a Partition Group in all nodes.
+## 3) Creating a Partition Group in all nodes.
 
 
 db2dpf@hostHADR2:~> db2 "CREATE DATABASE PARTITION GROUP group1 ON DBPARTITIONNUMS (0,1,2,3)"
 DB20000I  The SQL command completed successfully.
 
 
-4) Creating a tablespace in that Database Partition
+## 4) Creating a tablespace in that Database Partition
 
 
 db2dpf@hostHADR2:~> db2 "create tablespace allnodests in group1"
 DB20000I  The SQL command completed successfully.
 
 
-5) Creating a partitioned table in that tablespace:
+## 5) Creating a partitioned table in that tablespace:
 
 
 db2dpf@hostHADR2:~> db2 "CREATE TABLE allnodestab(a integer, b char(10)) IN allnodests"
