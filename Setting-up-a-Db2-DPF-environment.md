@@ -58,11 +58,11 @@ systemctl restart nfsserve
 	
 If Firewall is enabled:
 	
+```
+firewall-cmd --add-service=nfs --permanent
 
-`firewall-cmd --add-service=nfs --permanent`
-
-`firewall-cmd --reload`
-	
+firewall-cmd --reload`
+```	
 	
 Edit the /etc/exports by adding the Instance's Home Directory. This is how the file was let:
 	
