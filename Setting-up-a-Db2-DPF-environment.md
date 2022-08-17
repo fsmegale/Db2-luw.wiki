@@ -179,7 +179,7 @@ db2dpf@hostHADR1:~/sqllib> cat db2nodes.cfg
 ## 8) Export the DB2INSTANCE on BOTH hosts
 
 ```
-export DB2INSTANCE=db2dpf  //Como deixar esse export no automático?
+export DB2INSTANCE=db2dpf
 ```	
 	
 ## 9) Start the instance from any host:
