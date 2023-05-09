@@ -24,7 +24,7 @@ standby: suse15-machine2
 
 <br>
 - lssam output (with VIP configuration):
-
+<br>
 ```
 db2tsa1@suse15-machine1:/etc> lssam
 Online IBM.ResourceGroup:db2_db2tsa1_db2tsa1_TSADB-rg Nominal=Online
@@ -54,7 +54,7 @@ Online IBM.Equivalency:db2_public_network_0
 
 <br>
 - db2pd -hadr output  (PEER and CONNECTED states):
-
+<br>
 ```
 db2tsa1@suse15-machine2:~> db2pd -d tsadb -hadr
 
@@ -108,7 +108,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 
 <br>
 - lssrc (AVN and IVN are matching)
-
+<br>
 ```
 db2tsa1@suse15-machine1:/new/tmp> lssrc -ls IBM.RecoveryRM |grep VN
    Our IVN              : 4.1.0.7
@@ -118,7 +118,7 @@ db2tsa1@suse15-machine1:/new/tmp> lssrc -ls IBM.RecoveryRM |grep VN
 
 <br>
 - lsrpdomain (no MixedVerions)
-
+<br>
 ```
 suse15-machine2:~ # lsrpdomain
 Name            OpState RSCTActiveVersion MixedVersions TSPort GSPort
