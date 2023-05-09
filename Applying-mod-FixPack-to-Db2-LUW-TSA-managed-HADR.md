@@ -297,9 +297,10 @@ DBT3507E  The db2prereqcheck utility failed to find the following package or fil
 DBT3507E  The db2prereqcheck utility failed to find the following package or file: "gcc".
 ```
 
+<br>
 Just PureScale features aren't match. This is a Stand Alone environment so that's ok.
 
-
+<br>
 
 - installing FixPack at /new/Db2/v11.5.8.0/
 
@@ -332,5 +333,49 @@ For more information see the DB2 installation log at
 "/tmp/db2_install.log.7690".
 ```
 
+<br>
+The log shows:
 
+<br>
+
+
+_"_
+_WARNING: DBI20105E  An error occurred while installing the following file set:_
+_"PCMK". Because these files were not successfully installed, functionality that_
+_depends on these files might not work as expected._
+
+_(...)_
+
+_WARNING: DBI20187W  The Pacemaker watchdog cannot be setup because the watchdog_
+_configuration file "/dev/watchdog" already exist._
+
+_Enabling the Pacemaker watchdog :.......Failure_
+_DBI1514I  The DB2 High Availability (HA) scripts for the IBM Tivoli_
+      _System Automation for Multiplatforms (SA MP) were successfully_
+      _installed._
+_"_
+
+<br>
+	Those are Pacemaker related.
+
+	This environment is configured with TSA instead. So, that's ok.
+
+
+<br>
+
+Additionally:
+
+<br>
+
+_"_
+_Installing or updating Db2 resource agent scripts for Pacemaker :.......Success_
+_Executing control tasks :.......Success_
+_Updating global registry :.......Success_
+_Starting DB2 Fault Monitor :.......Success_
+_Updating the db2ls and db2greg link :.......Success_
+_Registering DB2 licenses :.......Success_
+_Setting default global profile registry variables :.......Success_
+_Initializing instance list :.......Success_
+_Updating global profile registry :.......Success_
+_"_
 
