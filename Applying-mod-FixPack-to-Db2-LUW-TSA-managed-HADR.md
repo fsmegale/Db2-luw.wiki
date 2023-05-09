@@ -383,4 +383,32 @@ _Updating global profile registry :.......Success_<br>
 <br>
 "
 
+```
+suse15-machine2:/new/Db2/v11.5.8.0/instance # ./db2iupdt db2tsa1
+DBI1446I  The db2iupdt command is running.
+(...)
+```
+
+```
+db2tsa1@suse15-machine2:~> db2level
+DB21085I  This instance or install (instance name, where applicable: "db2tsa1")
+uses "64" bits and DB2 code release "SQL11058" with level identifier
+"0609010F".
+Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
+and Fix Pack "0".
+Product is installed at "/new/Db2/v11.5.8.0".
+```
+
+"<br>
+4 - On the primary node, run the startrpnode <standby node> command as root.
+<br>"
+
+```
+suse15-machine1:~ # id
+uid=0(root) gid=0(root) groups=0(root)
+suse15-machine1:~ # startrpnode suse15-machine2
+```
+
+
+
 
