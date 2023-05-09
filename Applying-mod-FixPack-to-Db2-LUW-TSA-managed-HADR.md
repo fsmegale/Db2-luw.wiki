@@ -423,11 +423,12 @@ Verify that the HADR pair has established PEER state via the db2pd -hadr db <dat
 db2tsa1@suse15-machine2:~> db2start
 05/08/2023 14:13:20     0   0   SQL1063N  DB2START processing was successful.
 SQL1063N  DB2START processing was successful.
-<br>
+
+
 db2tsa1@suse15-machine2:~> db2 activate db tsadb
 DB20000I  The ACTIVATE DATABASE command completed successfully.
 
-<br>
+
 db2tsa1@suse15-machine2:~> db2pd -d tsadb -hadr
 
 Database Member 0 -- Database TSADB -- Standby -- Up 0 days 00:00:37 -- Date 2023-05-08-14.14.14.216686
@@ -492,8 +493,8 @@ Old primary disconnects because new primary is on a higher fix pack level.
 ```
 db2tsa1@suse15-machine2:~> db2 takeover hadr on db tsadb
 DB20000I  The TAKEOVER HADR ON DATABASE command completed successfully.
-<br>
-<br>
+
+
 
 db2tsa1@suse15-machine2:~> db2pd -d tsadb -hadr
 
@@ -539,6 +540,197 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 ```
 
 <br>
+
+"<br>
+7 - On the old primary node, repeat steps 1-5 to apply the fix pack.
+<br>"
+<br>
+
+```
+db2tsa1@suse15-machine1:~> db2 list active databases
+SQL1611W  No data was returned by Database System Monitor.
+```
+
+anyway..
+
+<br>
+
+```
+db2tsa1@suse15-machine1:~> db2 deactivate db tsadb
+DB20000I  The DEACTIVATE DATABASE command completed successfully.
+
+
+db2tsa1@suse15-machine1:~> db2stop
+05/08/2023 14:23:13     0   0   SQL1064N  DB2STOP processing was successful.
+SQL1064N  DB2STOP processing was successful.
+
+
+suse15-machine1:~ # id
+uid=0(root) gid=0(root) groups=0(root)
+suse15-machine1:~ # stoprpnode -f suse15-machine1
+suse15-machine1:~ #
+
+
+suse15-machine1:/new/tmp/v11.5.8.0/universal # ./db2prereqcheck -s -v 11.5.8.0
+DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequisites were met.
+
+Requirement not matched for DB2 database "Server" with pureScale feature . Version: "11.5.8.0".
+Summary of prerequisites that are not met on the current system: DBT3507E  The db2prereqcheck utility failed to find the following package or file: "kernel-default-devel".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "libelf-devel".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "patch".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "kernel-source".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "gcc-c++".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "gcc".
+
+
+
+
+
+
+
+
+suse15-machine1:/new/tmp/v11.5.8.0/universal # ./db2_install -b /new/Db2/v11.5.8.0/ -p SERVER
+Read the license agreement file in the db2/license directory.
+
+***********************************************************
+To accept those terms, enter "yes". Otherwise, enter "no" to cancel the install process. [yes/no]
+yes
+***********************************************************
+Do you want to install the DB2 pureScale Feature? [yes/no]
+no
+DB2 installation is being initialized.
+
+(...)
+
+
+
+
+
+
+
+
+suse15-machine1:/new/Db2/v11.5.8.0/instance # ./db2iupdt db2tsa1
+DBI1446I  The db2iupdt command is running.
+
+
+DB2 installation is being initialized.
+
+ Total number of tasks to be performed: 4
+Total estimated time for all tasks to be performed: 309 second(s)
+
+Task #1 start
+Description: Setting default global profile registry variables
+Estimated time 1 second(s)
+Task #1 end
+
+Task #2 start
+Description: Initializing instance list
+Estimated time 5 second(s)
+Task #2 end
+
+Task #3 start
+Description: Configuring DB2 instances
+Estimated time 300 second(s)
+Task #3 end
+
+Task #4 start
+Description: Updating global profile registry
+Estimated time 3 second(s)
+Task #4 end
+
+The execution completed successfully.
+
+For more information see the DB2 installation log at "/tmp/db2iupdt.log.28330".
+DBI1070I  Program db2iupdt completed successfully.
+
+
+
+suse15-machine1:/new/Db2/v11.5.8.0/instance # su - db2tsa1
+db2tsa1@suse15-machine1:~> db2level
+DB21085I  This instance or install (instance name, where applicable: "db2tsa1")
+uses "64" bits and DB2 code release "SQL11058" with level identifier
+"0609010F".
+Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
+and Fix Pack "0".
+Product is installed at "/new/Db2/v11.5.8.0".
+
+
+
+
+suse15-machine2:/new/Db2/v11.5.8.0/instance # startrpnode suse15-machine1
+suse15-machine2:/new/Db2/v11.5.8.0/instance #
+
+
+
+
+db2tsa1@suse15-machine1:~> db2start
+05/08/2023 14:40:59     0   0   SQL1063N  DB2START processing was successful.
+SQL1063N  DB2START processing was successful.
+
+
+
+db2tsa1@suse15-machine1:~> db2 activate db tsadb
+DB20000I  The ACTIVATE DATABASE command completed successfully.
+
+
+db2tsa1@suse15-machine1:~> db2pd -d tsadb -hadr
+
+Database Member 0 -- Database TSADB -- Standby -- Up 0 days 00:00:31 -- Date 2023-05-08-15.04.30.071900
+
+                            HADR_ROLE = STANDBY
+                          REPLAY_TYPE = PHYSICAL
+                        HADR_SYNCMODE = NEARSYNC
+                           STANDBY_ID = 0
+                        LOG_STREAM_ID = 0
+                           HADR_STATE = PEER
+                           HADR_FLAGS = TCP_PROTOCOL
+                  PRIMARY_MEMBER_HOST = 192.168.42.130
+                     PRIMARY_INSTANCE = db2tsa1
+                       PRIMARY_MEMBER = 0
+                  STANDBY_MEMBER_HOST = 192.168.42.129
+                     STANDBY_INSTANCE = db2tsa1
+                       STANDBY_MEMBER = 0
+                  HADR_CONNECT_STATUS = CONNECTED
+             HADR_CONNECT_STATUS_TIME = 05/08/2023 15:03:59.900893 (1683569039)
+          HEARTBEAT_INTERVAL(seconds) = 1
+                     HEARTBEAT_MISSED = 0
+                   HEARTBEAT_EXPECTED = 30
+                HADR_TIMEOUT(seconds) = 3
+        TIME_SINCE_LAST_RECV(seconds) = 1
+             PEER_WAIT_LIMIT(seconds) = 0
+           LOG_HADR_WAIT_CUR(seconds) = 0.000
+    LOG_HADR_WAIT_RECENT_AVG(seconds) = 0.000000
+   LOG_HADR_WAIT_ACCUMULATED(seconds) = 0.000
+                  LOG_HADR_WAIT_COUNT = 0
+SOCK_SEND_BUF_REQUESTED,ACTUAL(bytes) = 0, 87040
+SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
+            PRIMARY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+            STANDBY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+                  HADR_LOG_GAP(bytes) = 0
+     STANDBY_REPLAY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+       STANDBY_RECV_REPLAY_GAP(bytes) = 0
+                     PRIMARY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+                     STANDBY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+              STANDBY_REPLAY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+         STANDBY_RECV_BUF_SIZE(pages) = 4298
+             STANDBY_RECV_BUF_PERCENT = 0
+           STANDBY_SPOOL_LIMIT(pages) = 25600
+                STANDBY_SPOOL_PERCENT = 0
+                   STANDBY_ERROR_TIME = NULL
+                 PEER_WINDOW(seconds) = 120
+                      PEER_WINDOW_END = 05/08/2023 15:06:29.000000 (1683569189)
+             READS_ON_STANDBY_ENABLED = N
+              HADR_LAST_TAKEOVER_TIME = NULL
+```
+
+<br>
+
+
 
 
 
