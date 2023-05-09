@@ -299,7 +299,7 @@ DBT3507E  The db2prereqcheck utility failed to find the following package or fil
 
 <br>
 Just PureScale features aren't match. This is a Stand Alone environment so that's ok.
-
+<br>
 <br>
 
 - installing FixPack at /new/Db2/v11.5.8.0/
@@ -335,11 +335,11 @@ For more information see the DB2 installation log at
 
 <br>
 The log shows:
-
+<br>
 <br>
 
 
-_"_
+
 _WARNING: DBI20105E  An error occurred while installing the following file set:_
 _"PCMK". Because these files were not successfully installed, functionality that_
 _depends on these files might not work as expected._
@@ -353,7 +353,7 @@ _Enabling the Pacemaker watchdog :.......Failure_
 _DBI1514I  The DB2 High Availability (HA) scripts for the IBM Tivoli_
       _System Automation for Multiplatforms (SA MP) were successfully_
       _installed._
-_"_
+
 
 <br>
 	Those are Pacemaker related.
