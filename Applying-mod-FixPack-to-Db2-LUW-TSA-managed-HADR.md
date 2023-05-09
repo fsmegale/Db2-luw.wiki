@@ -130,6 +130,7 @@ tsa-hadr-domain Online  3.2.6.2           No            12347  12348
 ```
 
 <br>
+
 # Commands Summary
 
 
@@ -137,17 +138,19 @@ tsa-hadr-domain Online  3.2.6.2           No            12347  12348
 
 Check states:
 
+```
 - lssam (check if everything is ok)
 - db2pd -d tsadb -hadr (check if it's PEER and CONNECTED)
 - lssrc -ls IBM.RecoveryRM |grep VN (check if AVN and IVN are matching)
 - lsrpdomain (check if there are no MixedVerions)
 - db2prereqcheck -s -v 11.5.8.0   //check if it has no errors
-
+```
 
 ## Steps
 
 -- on the Stand By host:
 
+```
 db2 deactivate db <db_name>
 db2stop
 stoprpnode -f <standby_node> //as root
@@ -156,25 +159,27 @@ stoprpnode -f <standby_node> //as root
 ./db2_install -b <path_to_install_binaries> -p SERVER
 ./db2iupdt <instance_name>
 db2level  //check if it shows v11.5.8.0
-
+```
 
 -- on the Primary host:
 
+```
 startrpnode <standby node>  //as root
-
+```
 
 -- on the Stand By host:
 
-
+```
 db2start
 db2 activate db <db_name>
 db2pd -d <db_name> -hadr  //check if its PEER and CONNECTED
 db2 takeover hadr on db tsadb
 db2pd -d tsadb -hadr   //check if its DISCONNECTED
-
+```
 
 -- on the OLD PRIMARY
 
+```
 db2 deactivate db <db_name>
 db2stop
 stoprpnode -f <old_primary_host>  //as root
@@ -182,34 +187,41 @@ stoprpnode -f <old_primary_host>  //as root
 ./db2_install -b <path_to_install_binaries> -p SERVER
 ./db2iupdt <instance_name>
 db2level  //check if it shows v11.5.8.0
-
+```
 
 -- on OLD STAND BY
 
+```
 startrpnode <old_primary>
-
+```
 
 -- on OLD PRIMARY
 
+```
 db2start
 db2 activate db <db_name>
 db2pd -d tsadb -hadr //check if it's PEER and CONNECTED
 db2 takeover hadr on db <db_name>
+```
 
 Now, the host has there original holes (primary and stand by)
 
 
 -- on the Primary
 
+```
 db2 connect to <db_name>
 db2 terminate
 db2updv115 -d <db_name>
 lssrc -ls IBM.RecoveryRM |grep VN  //check if IVN and AVN matches
 lsrpdomain //check if there are no mixed versions
 lssam //check if verything is ok
+```
+
 
 bind files:
 
+```
 db2 connect to <db_name>
 db2 "BIND <path>/sqllib/bnd/db2schema.bnd BLOCKING ALL GRANT PUBLIC SQLERROR CONTINUE" 
 db2 "BIND <path>/sqllib/bnd/@db2ubind.lst BLOCKING ALL GRANT PUBLIC ACTION ADD" 
@@ -219,7 +231,7 @@ db2 "bind <path>/sqllib/bnd/@applycs.lst isolation cs blocking all grant public"
 db2 "bind <path>/sqllib/bnd/@applyur.lst isolation ur blocking all grant public"
 db2 "bind <path>/sqllib/bnd/db2dsproc.bnd blocking all grant public" 
 db2 "bind <path>/sqllib/bnd/db2stats.bnd blocking all grant public" 
-
+```
 
 <br>
 
