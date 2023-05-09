@@ -922,16 +922,16 @@ Done!
 _Applying rolling updates to a TSA-managed Db2 high availability disaster recovery (HADR) environment_
 _https://www.ibm.com/docs/en/db2/11.5?topic=pm-applying-rolling-updates-tsa-managed-hadr-db2-instance_
 
-_After installing a fix pack_
+_After installing a fix pack_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=environments-after-installing-fix-pack_
 
-_Post-installation tasks for fix packs (Linux and UNIX)_
+_Post-installation tasks for fix packs (Linux and UNIX)_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=pack-post-installation-tasks-linux-unix_
 
-_Binding bind files after installing fix packs_
+_Binding bind files after installing fix packs_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=pack-binding-bind-files-after-installing-fix-packs_
 
-_Optional: Binding the Apply program packages (Linux, UNIX, Windows)_
+_Optional: Binding the Apply program packages (Linux, UNIX, Windows)_<br>
 _https://www.ibm.com/docs/en/idr/11.4.0?topic=surpluw-optional-binding-apply-program-packages-linux-unix-windows_
 
 
