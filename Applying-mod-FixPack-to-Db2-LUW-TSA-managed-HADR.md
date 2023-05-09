@@ -895,6 +895,46 @@ Online IBM.Equivalency:db2_public_network_0
 <br>
 
 
+Now, let's go tho the post FixPack installation that is running the binds.
+
+Check the documentation in the Reference (in the end of this documentation) for details and see the binds necessary for your environment.
+
+<br>
+
+```
+db2 connect to tsadb
+db2 "BIND /new/home/db2tsa1/sqllib/bnd/db2schema.bnd BLOCKING ALL GRANT PUBLIC SQLERROR CONTINUE" 
+db2 "BIND /new/home/db2tsa1/sqllib/bnd/@db2ubind.lst BLOCKING ALL GRANT PUBLIC ACTION ADD" 
+db2 "BIND /new/home/db2tsa1/sqllib/bnd/@db2cli.lst BLOCKING ALL GRANT PUBLIC ACTION ADD"
+db2 "BIND /new/home/db2tsa1/sqllib/bnd/@ddcsmvs.lst BLOCKING ALL SQLERROR CONTINUE GRANT PUBLIC ACTION ADD"
+db2 "bind /new/home/db2tsa1/sqllib/bnd/@applycs.lst isolation cs blocking all grant public"
+db2 "bind /new/home/db2tsa1/sqllib/bnd/@applyur.lst isolation ur blocking all grant public"
+db2 "bind /new/home/db2tsa1/sqllib/bnd/db2dsproc.bnd blocking all grant public" 
+db2 "bind /new/home/db2tsa1/sqllib/bnd/db2stats.bnd blocking all grant public" 
+```
+
+<br>
+
+Done!
+
+# Reference:
+
+_Applying rolling updates to a TSA-managed Db2 high availability disaster recovery (HADR) environment_
+_https://www.ibm.com/docs/en/db2/11.5?topic=pm-applying-rolling-updates-tsa-managed-hadr-db2-instance_
+
+_After installing a fix pack_
+_https://www.ibm.com/docs/en/db2/11.5?topic=environments-after-installing-fix-pack_
+
+_Post-installation tasks for fix packs (Linux and UNIX)_
+_https://www.ibm.com/docs/en/db2/11.5?topic=pack-post-installation-tasks-linux-unix_
+
+_Binding bind files after installing fix packs_
+_https://www.ibm.com/docs/en/db2/11.5?topic=pack-binding-bind-files-after-installing-fix-packs_
+
+_Optional: Binding the Apply program packages (Linux, UNIX, Windows)_
+_https://www.ibm.com/docs/en/idr/11.4.0?topic=surpluw-optional-binding-apply-program-packages-linux-unix-windows_
+
+
 
 
 
