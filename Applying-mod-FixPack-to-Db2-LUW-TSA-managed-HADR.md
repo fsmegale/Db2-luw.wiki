@@ -813,6 +813,90 @@ db2updv115 completed successfully for database 'tsadb'.
 
 <br>
 
+"<br>
+9 - TSA domain migration is only required if the new Db2 fix pack includes a new TSA version. It is not always the case that the new Db2 fix pack includes a new TSA version.
+
+
+TSA domain migration is required if the active version number (AVN) does not match the installed version number (IVN). These values can be listed by running the lssrc -ls IBM.RecoveryRM |grep VN command.
+
+To migrate TSA domain, issue the following command as root:
+
+export CT_MANAGEMENT_SCOPE=2
+runact -c IBM.PeerDomain CompleteMigration Options=0
+samctrl -m	# Type 'Y' to confirm migration
+
+<br>"
+<br>
+
+- checking if AVN and IVN matches:
+<br>
+<br>
+
+```
+db2tsa1@suse15-machine1:~> lssrc -ls IBM.RecoveryRM |grep VN
+   Our IVN              : 4.1.0.7
+   Our AVN              : 4.1.0.7
+   Our CVN              : 0000003bb22c9dc5 (0000003b)
+```
+
+<br>
+
+Those match.
+
+<br>
+
+"<br>
+10 - Verify that MixedVersions is set to No for the cluster manager by running the lsrpdomain command.
+<br>"
+<br>
+
+```
+db2tsa1@suse15-machine1:~> lsrpdomain
+Name            OpState RSCTActiveVersion MixedVersions TSPort GSPort
+tsa-hadr-domain Online  3.2.6.2           No            12347  12348
+```
+
+<br>
+
+No MixedVersions.
+
+<br>
+
+
+- Checking if everything is ok at the lssam:
+<br>
+
+```
+db2tsa1@suse15-machine1:~> lssam
+Online IBM.ResourceGroup:db2_db2tsa1_db2tsa1_TSADB-rg Nominal=Online
+        |- Online IBM.Application:db2_db2tsa1_db2tsa1_TSADB-rs
+                |- Online IBM.Application:db2_db2tsa1_db2tsa1_TSADB-rs:suse15-machine1
+                '- Offline IBM.Application:db2_db2tsa1_db2tsa1_TSADB-rs:suse15-machine2
+        '- Online IBM.ServiceIP:db2ip_192_168_42_131-rs
+                |- Online IBM.ServiceIP:db2ip_192_168_42_131-rs:suse15-machine1
+                '- Offline IBM.ServiceIP:db2ip_192_168_42_131-rs:suse15-machine2
+Online IBM.ResourceGroup:db2_db2tsa1_suse15-machine1_0-rg Nominal=Online
+        '- Online IBM.Application:db2_db2tsa1_suse15-machine1_0-rs
+                '- Online IBM.Application:db2_db2tsa1_suse15-machine1_0-rs:suse15-machine1
+Online IBM.ResourceGroup:db2_db2tsa1_suse15-machine2_0-rg Nominal=Online
+        '- Online IBM.Application:db2_db2tsa1_suse15-machine2_0-rs
+                '- Online IBM.Application:db2_db2tsa1_suse15-machine2_0-rs:suse15-machine2
+Online IBM.Equivalency:db2_db2tsa1_db2tsa1_TSADB-rg_group-equ
+        |- Online IBM.PeerNode:suse15-machine1:suse15-machine1
+        '- Online IBM.PeerNode:suse15-machine2:suse15-machine2
+Online IBM.Equivalency:db2_db2tsa1_suse15-machine1_0-rg_group-equ
+        '- Online IBM.PeerNode:suse15-machine1:suse15-machine1
+Online IBM.Equivalency:db2_db2tsa1_suse15-machine2_0-rg_group-equ
+        '- Online IBM.PeerNode:suse15-machine2:suse15-machine2
+Online IBM.Equivalency:db2_public_network_0
+        |- Online IBM.NetworkInterface:eth0:suse15-machine1
+        '- Online IBM.NetworkInterface:eth0:suse15-machine2
+```
+
+<br>
+
+
+
 
 
 
