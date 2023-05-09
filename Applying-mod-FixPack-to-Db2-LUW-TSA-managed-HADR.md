@@ -367,7 +367,7 @@ Additionally:
 
 <br>
 
-"
+
 _Installing or updating Db2 resource agent scripts for Pacemaker :.......Success_
 _Executing control tasks :.......Success_
 _Updating global registry :.......Success_
@@ -377,5 +377,5 @@ _Registering DB2 licenses :.......Success_
 _Setting default global profile registry variables :.......Success_
 _Initializing instance list :.......Success_
 _Updating global profile registry :.......Success_
-"
+
 
