@@ -6,8 +6,7 @@ If any doubt, you can check the Reference in the end of this document.
 
 # Environment:
 
-<br>
-Both hosts are:
+<br>Both hosts are:
 
 Suse 15 SP3
 Db2 v11.5.5.1
