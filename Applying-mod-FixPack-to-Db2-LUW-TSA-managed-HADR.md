@@ -6,7 +6,8 @@ If any doubt, you can check the Reference in the end of this document.
 
 # Environment:
 
-	Both hosts are:
+<br>
+Both hosts are:
 
 Suse 15 SP3
 Db2 v11.5.5.1
@@ -14,7 +15,7 @@ instance name: db2tsa1
 database: tsadb
 
 
-	Hostnames:
+Hostnames:
 
 primary: suse15-machine1
 standby: suse15-machine2
@@ -22,7 +23,7 @@ standby: suse15-machine2
 
 # Pre upgrade state
 
-
+<br>
 - lssam output (with VIP configuration):
 
 ```
@@ -52,7 +53,7 @@ Online IBM.Equivalency:db2_public_network_0
         '- Online IBM.NetworkInterface:eth0:suse15-machine2
 ```
 
-
+<br>
 - db2pd -hadr output  (PEER and CONNECTED states):
 
 ```
@@ -106,7 +107,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
               HADR_LAST_TAKEOVER_TIME = NULL
 ```
 
-
+<br>
 - lssrc (AVN and IVN are matching)
 
 ```
@@ -116,7 +117,7 @@ db2tsa1@suse15-machine1:/new/tmp> lssrc -ls IBM.RecoveryRM |grep VN
    Our CVN              : 00000021b22c8519 (00000021)
 ```
 
-
+<br>
 - lsrpdomain (no MixedVerions)
 
 ```
@@ -124,4 +125,4 @@ suse15-machine2:~ # lsrpdomain
 Name            OpState RSCTActiveVersion MixedVersions TSPort GSPort
 tsa-hadr-domain Online  3.2.6.2           No            12347  12348
 ```
-
+<br>
