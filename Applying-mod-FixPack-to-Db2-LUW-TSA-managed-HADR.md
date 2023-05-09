@@ -357,9 +357,9 @@ _DBI1514I  The DB2 High Availability (HA) scripts for the IBM Tivoli_
 <br>"
 
 <br>
-	Those are Pacemaker related.
-
-	This environment is configured with TSA instead. So, that's ok.
+Those are Pacemaker related.
+<br>
+This environment is configured with TSA instead. So, that's ok.
 
 
 <br>
