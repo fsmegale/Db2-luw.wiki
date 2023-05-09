@@ -748,6 +748,7 @@ DB20000I  The TAKEOVER HADR ON DATABASE command completed successfully.
 <br>
 Checking the Db version and if connect is working:
 <br>
+<br>
 
 ```
 db2tsa1@suse15-machine1:~> db2 connect to tsadb
