@@ -261,4 +261,21 @@ SQL1064N  DB2STOP processing was successful.
 
 <br>
 
+"<br>
+2 Run the stoprpnode -f <standby node> command as root.
+<br>"
+
+```
+suse15-machine2:~ # id
+uid=0(root) gid=0(root) groups=0(root)
+suse15-machine2:~ # stoprpnode -f suse15-machine2
+suse15-machine2:~ #
+```
+
+"<br>
+3 - Apply Fix Pack
+<br>"
+
+
+
 
