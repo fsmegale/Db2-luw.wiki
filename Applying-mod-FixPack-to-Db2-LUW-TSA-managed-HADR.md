@@ -409,6 +409,75 @@ uid=0(root) gid=0(root) groups=0(root)
 suse15-machine1:~ # startrpnode suse15-machine2
 ```
 
+"<br>
+5 - On the standby node, start all Db2 processes:
+db2start.
+activate db <database-name>. This command resumes HADR but retains the role.
+Verify that the HADR pair has established PEER state via the db2pd -hadr db <database-name> command.
+<br>"
+
+
+```
+db2tsa1@suse15-machine2:~> db2start
+05/08/2023 14:13:20     0   0   SQL1063N  DB2START processing was successful.
+SQL1063N  DB2START processing was successful.
+
+db2tsa1@suse15-machine2:~> db2 activate db tsadb
+DB20000I  The ACTIVATE DATABASE command completed successfully.
+
+
+db2tsa1@suse15-machine2:~> db2pd -d tsadb -hadr
+
+Database Member 0 -- Database TSADB -- Standby -- Up 0 days 00:00:37 -- Date 2023-05-08-14.14.14.216686
+
+                            HADR_ROLE = STANDBY
+                          REPLAY_TYPE = PHYSICAL
+                        HADR_SYNCMODE = NEARSYNC
+                           STANDBY_ID = 0
+                        LOG_STREAM_ID = 0
+                           HADR_STATE = PEER
+                           HADR_FLAGS = TCP_PROTOCOL
+                  PRIMARY_MEMBER_HOST = 192.168.42.129
+                     PRIMARY_INSTANCE = db2tsa1
+                       PRIMARY_MEMBER = 0
+                  STANDBY_MEMBER_HOST = 192.168.42.130
+                     STANDBY_INSTANCE = db2tsa1
+                       STANDBY_MEMBER = 0
+                  HADR_CONNECT_STATUS = CONNECTED
+             HADR_CONNECT_STATUS_TIME = 05/08/2023 14:13:37.775452 (1683566017)
+          HEARTBEAT_INTERVAL(seconds) = 1
+                     HEARTBEAT_MISSED = 0
+                   HEARTBEAT_EXPECTED = 36
+                HADR_TIMEOUT(seconds) = 3
+        TIME_SINCE_LAST_RECV(seconds) = 0
+             PEER_WAIT_LIMIT(seconds) = 0
+           LOG_HADR_WAIT_CUR(seconds) = 0.000
+    LOG_HADR_WAIT_RECENT_AVG(seconds) = 0.001806
+   LOG_HADR_WAIT_ACCUMULATED(seconds) = 0.004
+                  LOG_HADR_WAIT_COUNT = 2
+SOCK_SEND_BUF_REQUESTED,ACTUAL(bytes) = 0, 87040
+SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
+            PRIMARY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+            STANDBY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+                  HADR_LOG_GAP(bytes) = 0
+     STANDBY_REPLAY_LOG_FILE,PAGE,POS = S0000008.LOG, 45, 78410292
+       STANDBY_RECV_REPLAY_GAP(bytes) = 0
+                     PRIMARY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+                     STANDBY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+              STANDBY_REPLAY_LOG_TIME = 05/08/2023 13:03:47.000000 (1683561827)
+         STANDBY_RECV_BUF_SIZE(pages) = 4298
+             STANDBY_RECV_BUF_PERCENT = 0
+           STANDBY_SPOOL_LIMIT(pages) = 25600
+                STANDBY_SPOOL_PERCENT = 0
+                   STANDBY_ERROR_TIME = NULL
+                 PEER_WINDOW(seconds) = 120
+                      PEER_WINDOW_END = 05/08/2023 14:16:14.000000 (1683566174)
+             READS_ON_STANDBY_ENABLED = N
+              HADR_LAST_TAKEOVER_TIME = NULL
+```
+
+
+
 
 
 
