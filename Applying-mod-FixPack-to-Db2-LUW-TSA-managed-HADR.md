@@ -367,15 +367,18 @@ Additionally:
 
 <br>
 
-
-_Installing or updating Db2 resource agent scripts for Pacemaker :.......Success_
-_Executing control tasks :.......Success_
-_Updating global registry :.......Success_
-_Starting DB2 Fault Monitor :.......Success_
-_Updating the db2ls and db2greg link :.......Success_
-_Registering DB2 licenses :.......Success_
-_Setting default global profile registry variables :.......Success_
-_Initializing instance list :.......Success_
-_Updating global profile registry :.......Success_
+"
+<br>
+_Installing or updating Db2 resource agent scripts for Pacemaker :.......Success_<br>
+_Executing control tasks :.......Success_<br>
+_Updating global registry :.......Success_<br>
+_Starting DB2 Fault Monitor :.......Success_<br>
+_Updating the db2ls and db2greg link :.......Success_<br>
+_Registering DB2 licenses :.......Success_<br>
+_Setting default global profile registry variables :.......Success_<br>
+_Initializing instance list :.......Success_<br>
+_Updating global profile registry :.......Success_<br>
+<br>
+"
 
 
