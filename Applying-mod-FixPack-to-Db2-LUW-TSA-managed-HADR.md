@@ -238,16 +238,16 @@ db2 "bind <path>/sqllib/bnd/db2stats.bnd blocking all grant public"
 # Detailed Procedure
 
 
-	Following the steps from the documentation:
+Following the steps from the documentation:
 
-"
+"<br>
 _1 - On the standby node, stop all Db2 processes:_
 
 
 _deactivate db <database-name>. This command stops HADR, but retains the role._
 
 _db2stop force._
-"
+<br>"
 
 ```
 db2tsa1@suse15-machine2:/new/Db2> db2 deactivate db tsadb
