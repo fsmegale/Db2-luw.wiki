@@ -917,7 +917,7 @@ db2 "bind /new/home/db2tsa1/sqllib/bnd/db2stats.bnd blocking all grant public"
 
 Done!
 
-# Reference:
+# Reference
 
 _Applying rolling updates to a TSA-managed Db2 high availability disaster recovery (HADR) environment_
 _https://www.ibm.com/docs/en/db2/11.5?topic=pm-applying-rolling-updates-tsa-managed-hadr-db2-instance_
