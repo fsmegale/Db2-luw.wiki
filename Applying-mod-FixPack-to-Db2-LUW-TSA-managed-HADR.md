@@ -339,7 +339,7 @@ The log shows:
 <br>
 
 
-
+"
 _WARNING: DBI20105E  An error occurred while installing the following file set:_
 _"PCMK". Because these files were not successfully installed, functionality that_
 _depends on these files might not work as expected._
@@ -353,7 +353,7 @@ _Enabling the Pacemaker watchdog :.......Failure_
 _DBI1514I  The DB2 High Availability (HA) scripts for the IBM Tivoli_
       _System Automation for Multiplatforms (SA MP) were successfully_
       _installed._
-
+"
 
 <br>
 	Those are Pacemaker related.
@@ -367,7 +367,7 @@ Additionally:
 
 <br>
 
-_"_
+"
 _Installing or updating Db2 resource agent scripts for Pacemaker :.......Success_
 _Executing control tasks :.......Success_
 _Updating global registry :.......Success_
@@ -377,5 +377,5 @@ _Registering DB2 licenses :.......Success_
 _Setting default global profile registry variables :.......Success_
 _Initializing instance list :.......Success_
 _Updating global profile registry :.......Success_
-_"_
+"
 
