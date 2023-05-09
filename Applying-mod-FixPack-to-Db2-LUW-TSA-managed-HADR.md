@@ -824,7 +824,6 @@ To migrate TSA domain, issue the following command as root:
 export CT_MANAGEMENT_SCOPE=2
 runact -c IBM.PeerDomain CompleteMigration Options=0
 samctrl -m	# Type 'Y' to confirm migration
-
 <br>"
 <br>
 
