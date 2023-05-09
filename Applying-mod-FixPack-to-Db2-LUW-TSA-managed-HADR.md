@@ -730,6 +730,89 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
 
 <br>
 
+"<br>
+8 - Perform a failback to locate the HADR roles back to their original state.
+
+On the standby (old primary) node issue the db2 takeover hadr on db <database-name> command.
+
+Prior to starting the fix pack installation process, verify that the original primary node is the PRIMARY and verify that the HADR pair is still in PEER state via the db2pd -hadr db <database-name> command.
+<br>"
+<br>
+
+
+```
+db2tsa1@suse15-machine1:~> db2 takeover hadr on db tsadb
+DB20000I  The TAKEOVER HADR ON DATABASE command completed successfully.
+```
+
+<br>
+Checking the Db version and if connect is working:
+<br>
+
+```
+db2tsa1@suse15-machine1:~> db2 connect to tsadb
+
+   Database Connection Information
+
+ Database server        = DB2/LINUXX8664 11.5.8.0
+ SQL authorization ID   = DB2TSA1
+ Local database alias   = TSADB
+
+
+
+db2tsa1@suse15-machine1:~> db2 "select * from sysibm.SYSVERSIONS"
+
+VERSIONNUMBER VERSION_TIMESTAMP          AUTHID                                                                                                                           VERSIONBUILDLEVEL
+------------- -------------------------- -------------------------------------------------------------------------------------------------------------------------------- ------------------------------
+     11050501 2023-05-05-16.21.28.992821 DB2TSA1                                                                                                                          s2103171200
+
+  1 record(s) selected.
+```
+
+<br>
+
+The database itself remains in v 11.5.5.1.
+
+To upgrade the database/catalog, the db2updv command must be run.
+
+<br>
+
+- running db2updv from the primary node:
+
+```
+db2tsa1@suse15-machine1:~> db2 terminate
+DB20000I  The TERMINATE command completed successfully.
+
+
+
+
+db2tsa1@suse15-machine1:~> db2updv115 -d tsadb
+
+
+_________________________________________________________________________
+
+                    _____   DB2 Service Tools   _____
+
+                            I      B      M
+
+                               db2updv115
+
+   This tool is a service utility designed to update a DB2 Version 11.5
+   database to the current fix pack level.
+
+_________________________________________________________________________
+
+
+DB2 Universal Database Version 11.5, 5622-044 (c) Copyright IBM Corp. 2019
+Licensed Material - Program Property of IBM
+IBM DATABASE 2 Database update to current fix pack tool
+
+db2updv115 completed successfully for database 'tsadb'.
+```
+
+<br>
+
+
 
 
 
