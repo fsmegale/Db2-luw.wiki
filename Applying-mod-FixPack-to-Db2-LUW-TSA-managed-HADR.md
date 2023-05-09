@@ -277,5 +277,60 @@ suse15-machine2:~ #
 <br>"
 
 
+- Prerequcheck:
+
+```
+suse15-machine2:/new/tmp/v11.5.8.0/universal # ./db2prereqcheck -s -v 11.5.8.0
+DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequisites were met.
+
+Requirement not matched for DB2 database "Server" with pureScale feature . Version: "11.5.8.0".
+Summary of prerequisites that are not met on the current system: DBT3507E  The db2prereqcheck utility failed to find the following package or file: "kernel-default-devel".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "libelf-devel".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "patch".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "kernel-source".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "gcc-c++".
+
+DBT3507E  The db2prereqcheck utility failed to find the following package or file: "gcc".
+```
+
+Just PureScale features aren't match. This is a Stand Alone environment so that's ok.
+
+
+
+- installing FixPack at /new/Db2/v11.5.8.0/
+
+
+```
+suse15-machine2:/new/tmp/v11.5.8.0/universal # ./db2_install -b /new/Db2/v11.5.8.0/ -p SERVER
+Read the license agreement file in the db2/license directory.
+
+***********************************************************
+To accept those terms, enter "yes". Otherwise, enter "no" to cancel the install process. [yes/no]
+yes
+***********************************************************
+Do you want to install the DB2 pureScale Feature? [yes/no]
+no
+DB2 installation is being initialized.
+
+
+(...)
+
+
+
+Task #59 start
+Description: Updating global profile registry
+Estimated time 3 second(s)
+Task #59 end
+
+The execution completed with warnings.
+
+For more information see the DB2 installation log at
+"/tmp/db2_install.log.7690".
+```
+
 
 
