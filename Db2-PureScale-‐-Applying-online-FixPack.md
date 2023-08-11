@@ -326,6 +326,21 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
+The behavior was just like the it was in the previous host.
+
+
+Committing the online fix pack update
+
+“<br>
+_6 Commit the online fix pack update so that your Db2 pureScale instance is updated to the new fix pack level_
+“
+<br>
+
+So, from encrypts1 host (just because I decided to use that one):
+
+```
+./installFixPack -commit_level -I db2inst1 -l Db2commitCSB.log -t Db2commitCSB.trace
+```
 
 
 
