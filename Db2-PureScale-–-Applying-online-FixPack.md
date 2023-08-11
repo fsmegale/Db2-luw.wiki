@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 
 	This is a Test Case to update the Db2 PureScale v11.5.8.0 to the last CSB (Cumulative Special Build) available at this time.
 
@@ -10,7 +10,7 @@ Note:
 Check the Reference in the end of this document
 
 
-Environment
+# Environment
 
 Db2 v11.5.8.0             ->        Db2 v11.5.8.0   last CSB
 Red Hat 8.6 x86_84 (Virtual Machines)
