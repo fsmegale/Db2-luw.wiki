@@ -264,5 +264,28 @@ For more information see the DB2 installation log at "Db2installCSB.log".
 
 <br>
 
+Got no problem from that phase.
+
+It took 30 minutes.
+
+The selects from the other member were keep working during all the installation process.
+
+The connect to the database from the update host worked fine:
+
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/192a9799-58b4-4097-a240-da13b925c38d)
+
+```
+[db2inst1@encrypts2 ~]$ db2level
+DB21085I  This instance or install (instance name, where applicable:
+"db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
+identifier "0609010F".
+Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
+and Fix Pack "0".
+Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
+```
+<br>
+# Running the InstallFixpack on host Encrypts2
+
+
 
 
