@@ -54,7 +54,7 @@ REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
 ```
 
 # Pre Installation
-
+<br>
 Checking if Online Update is supported:
 
 ```
