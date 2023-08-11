@@ -53,6 +53,37 @@ REDHAT_SUPPORT_PRODUCT="Red Hat Enterprise Linux"
 REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
 ```
 
+# Pre Installation
+
+	Checking if Online Update is supported:
+
+```
+[root@encrypts1 server_dec]# ./installFixPack -show_level_info
+Code level         =  Version:11 Release:5 Modification:8 Fixpack:0 Interim:0 Special Build:33071
+Architecture level =  Version:11 Release:5 Modification:8 Fixpack:0
+Section level      =  Version:11 Release:5 Modification:8 Fixpack:0
+
+Supports online update = Yes
+
+Minimum committed code level required for online install =
+   Version:11 Release:5 Modification:6 Fixpack:0
+
+The execution completed successfully.
+
+For more information see the DB2 installation log at "/tmp/installFixPack.log.391576".
+DBI1070I  Program installFixPack completed successfully.
+```
+
+	According to the documentation:
+
+
+“
+_You must update all members and CFs before you can commit the changes and update the Db2 pureScale instance. _
+
+_If the members and CFs are located on the same host, you must apply the fix pack update only once per host._
+“
+
+
 
 
 
