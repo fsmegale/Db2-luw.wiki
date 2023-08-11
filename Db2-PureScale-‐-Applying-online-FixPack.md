@@ -472,8 +472,17 @@ encrypts2.fyre.ibm.com: db2pd -ruStatus -localhost ... completed ok
 
 <br>
 
+_db2instance -list_ also shows everything is fine:
+
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/0a09af1d-b0f0-446d-af44-ded78fe3c1d4)
 
 
+“
+_8 If you want to use capabilities specific to the fix pack, update the system catalog objects in your databases:_
+
+	_a) Log on as the instance owner._
+	_b) For each database in the instance, issue the db2updv115 command_
+“
 
 
 
