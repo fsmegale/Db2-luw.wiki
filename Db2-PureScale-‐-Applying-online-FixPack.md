@@ -134,6 +134,19 @@ The configuration mentioned in the Note below is my case. So, that’s why I wil
 <br>
 
 
+# Running the InstallFixpack on host Encrypts2
+
+<br>
+```
+./installFixPack -p /opt/ibm/db2/V11.5_CSB-33071 -I db2inst1 -online -l Db2installCSB.log -t Db2installCSB.trace
+```
+<br>
+
+During the installation:
+
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/98a42148-efcb-4e7f-ab73-2a024bc7c242)
+
+<br>
 
 
 
