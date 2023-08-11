@@ -55,8 +55,7 @@ REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
 
 # Pre Installation
 
-	Checking if Online Update is supported:
-<br>
+Checking if Online Update is supported:
 
 ```
 [root@encrypts1 server_dec]# ./installFixPack -show_level_info
