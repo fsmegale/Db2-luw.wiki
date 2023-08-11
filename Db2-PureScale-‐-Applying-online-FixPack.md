@@ -87,6 +87,7 @@ _If the members and CFs are located on the same host, you must apply the fix pac
 In this case, CF and Member are in the same host for both the nodes.
 
 <br>
+
 ## Placing the Installer
 
 <br>
