@@ -304,6 +304,7 @@ Now I will keep 2 connections from host encrypts2 (the one that was just updated
 Issuing the  installFixPack command just like it was done the previous host:
 
 <br>
+
 ```
 [root@encrypts1 server_dec]# ./installFixPack -p /opt/ibm/db2/V11.5_CSB-33071 -I db2inst1 -online -l Db2installCSB.log -t Db2installCSB.trace
 ```
