@@ -137,9 +137,11 @@ The configuration mentioned in the Note below is my case. So, that’s why I wil
 # Running the InstallFixpack on host Encrypts2
 
 <br>
+
 ```
 ./installFixPack -p /opt/ibm/db2/V11.5_CSB-33071 -I db2inst1 -online -l Db2installCSB.log -t Db2installCSB.trace
 ```
+
 <br>
 
 During the installation:
