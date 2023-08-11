@@ -55,7 +55,8 @@ REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
 
 # Pre Installation
 
-	Checking if Online Update is supported:<br>
+	Checking if Online Update is supported:
+<br>
 
 ```
 [root@encrypts1 server_dec]# ./installFixPack -show_level_info
@@ -74,7 +75,7 @@ For more information see the DB2 installation log at "/tmp/installFixPack.log.39
 DBI1070I  Program installFixPack completed successfully.
 ```
 <br>
-	According to the documentation:
+	According to the documentation:<br>
 
 
 “<br>
