@@ -134,7 +134,7 @@ The configuration mentioned in the Note below is my case. So, that’s why I wil
 <br>
 
 
-#Running the InstallFixpack on host Encrypts2
+# Running the InstallFixpack on host Encrypts2
 
 <br>
 
@@ -284,6 +284,7 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 <br>
+
 #Running the InstallFixpack on host Encrypts2
 <br>
 
