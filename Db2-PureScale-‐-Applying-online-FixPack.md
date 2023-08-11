@@ -529,7 +529,7 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID    VERSIONBUILDLEVEL
 
 # Reference
 
-_Installing online fix pack updates to a higher code level on a Db2 pureScale instance_
+_Installing online fix pack updates to a higher code level on a Db2 pureScale instance_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=afpidpe-installing-online-fix-pack-updates-higher-code-level-db2-purescale-instance_
 
 
