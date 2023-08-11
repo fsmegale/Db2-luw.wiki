@@ -152,14 +152,15 @@ During the installation:
 
 2 logs were created in /tmp directory from the Remote host:
 
-installFixPack.trc.391576
+installFixPack.trc.391576<br>
 installFixPack.log.391576
 
 Other logs were created in the /tmp from the Local host.
+
 <br>
 The logs below (pointed in the InstallFixPack command) were into: /root/db2.tmp.2168383
 
-Db2installCSB.trace
+Db2installCSB.trace<br>
 Db2installCSB.log
 
 The information from the screen:
