@@ -333,7 +333,8 @@ Committing the online fix pack update
 
 “<br>
 _6 Commit the online fix pack update so that your Db2 pureScale instance is updated to the new fix pack level_
-“
+<br>“
+
 <br>
 
 So, from encrypts1 host (just because I decided to use that one):
