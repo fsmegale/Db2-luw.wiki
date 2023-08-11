@@ -1,10 +1,10 @@
 # Introduction
 
-	This is a Test Case to update the Db2 PureScale v11.5.8.0 to the last CSB (Cumulative Special Build) available at this time.
+This is a Test Case to update the Db2 PureScale v11.5.8.0 to the last CSB (Cumulative Special Build) available at this time.
 
-	The environment from this Test Case has 2 host with a CF and a Member on each one.
+The environment from this Test Case has 2 host with a CF and a Member on each one.
 
-	The update has some differences when CF and Member are in different hosts.
+The update has some differences when CF and Member are in different hosts.
 
 Note:
 Check the Reference in the end of this document
