@@ -124,6 +124,16 @@ I will keep 2 connections from host encrypts1 (the screen from the left below) t
 The documentation says:
 
 
+“<br>
+_2. Apply the fix pack online to each of the members, one at a time._
+
+_Note: If a CF is also located on the same host as the member, you can skip this step for the host, since it will be updated in Step 3 or 4._
+<br>“
+
+The configuration mentioned in the Note below is my case. So, that’s why I will start updating from the secondary CF (encrypts2)
+<br>
+
+
 
 
 
