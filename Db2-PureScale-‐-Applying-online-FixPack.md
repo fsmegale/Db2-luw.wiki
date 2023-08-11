@@ -284,7 +284,19 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 <br>
-# Running the InstallFixpack on host Encrypts2
+#Running the InstallFixpack on host Encrypts2
+<br>
+
+“
+_4 Apply the fix pack online on the primary CF:_
+
+_a) Ensure that the secondary CF of your Db2 pureScale instance is in PEER state by issuing the following command as the instance owner:_
+“
+<br>
+
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/7edda7c3-23b9-44bb-8b7a-3404deb5577a)
+
+
 
 
 
