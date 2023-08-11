@@ -22,7 +22,7 @@ Red Hat 8.6 x86_84 (Virtual Machines)
 
 
  
-
+```
 [db2inst1@encrypts1 ~]$ db2level
 DB21085I  This instance or install (instance name, where applicable:
 "db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
@@ -30,7 +30,10 @@ identifier "0609010F".
 Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
 and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5".
+```
+<br>
 
+```
 [db2inst1@encrypts1 ~]$ cat /etc/os-release
 NAME="Red Hat Enterprise Linux"
 VERSION="8.6 (Ootpa)"
@@ -48,7 +51,7 @@ REDHAT_BUGZILLA_PRODUCT="Red Hat Enterprise Linux 8"
 REDHAT_BUGZILLA_PRODUCT_VERSION=8.6
 REDHAT_SUPPORT_PRODUCT="Red Hat Enterprise Linux"
 REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
-
+```
 
 
 
