@@ -1,0 +1,55 @@
+Introduction
+
+	This is a Test Case to update the Db2 PureScale v11.5.8.0 to the last CSB (Cumulative Special Build) available at this time.
+
+	The environment from this Test Case has 2 host with a CF and a Member on each one.
+
+	The update has some differences when CF and Member are in different hosts.
+
+Note:
+Check the Reference in the end of this document
+
+
+Environment
+
+Db2 v11.5.8.0             ->        Db2 v11.5.8.0   last CSB
+Red Hat 8.6 x86_84 (Virtual Machines)
+
+ 2 hosts where each host is a CF AND Member.
+
+
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/998904fc-195f-4d4f-a507-7a2c882cae6f)
+
+
+ 
+
+[db2inst1@encrypts1 ~]$ db2level
+DB21085I  This instance or install (instance name, where applicable:
+"db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
+identifier "0609010F".
+Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
+and Fix Pack "0".
+Product is installed at "/opt/ibm/db2/V11.5".
+
+[db2inst1@encrypts1 ~]$ cat /etc/os-release
+NAME="Red Hat Enterprise Linux"
+VERSION="8.6 (Ootpa)"
+ID="rhel"
+ID_LIKE="fedora"
+VERSION_ID="8.6"
+PLATFORM_ID="platform:el8"
+PRETTY_NAME="Red Hat Enterprise Linux 8.6 (Ootpa)"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:redhat:enterprise_linux:8::baseos"
+HOME_URL=https://www.redhat.com/
+DOCUMENTATION_URL=https://access.redhat.com/documentation/red_hat_enterprise_linux/8/
+BUG_REPORT_URL=https://bugzilla.redhat.com/
+REDHAT_BUGZILLA_PRODUCT="Red Hat Enterprise Linux 8"
+REDHAT_BUGZILLA_PRODUCT_VERSION=8.6
+REDHAT_SUPPORT_PRODUCT="Red Hat Enterprise Linux"
+REDHAT_SUPPORT_PRODUCT_VERSION="8.6"
+
+
+
+
+
