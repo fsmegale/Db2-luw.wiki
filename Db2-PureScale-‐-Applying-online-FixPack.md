@@ -343,6 +343,25 @@ So, from encrypts1 host (just because I decided to use that one):
 ./installFixPack -commit_level -I db2inst1 -l Db2commitCSB.log -t Db2commitCSB.trace
 ```
 
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/441775ab-a5af-478c-80b9-2e11cd9b549c)
+
+It took around 5 minutes.
+
+<br>
+
+```
+[db2inst1@encrypts1 ~]$ db2level
+DB21085I  This instance or install (instance name, where applicable:
+"db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
+identifier "0609010F".
+Informational tokens are "DB2 v11.5.8.0", "special_33071",
+"DYN2308030521AMD64_33071", and Fix Pack "0".
+Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
+```
+
+
+
+
 
 
 
