@@ -86,10 +86,10 @@ _If the members and CFs are located on the same host, you must apply the fix pac
 
 In this case, CF and Member are in the same host for both the nodes.
 
-
+<br>
 ## Placing the Installer
 
-
+<br>
 The documentation says:
 
 “
@@ -104,6 +104,21 @@ _1.	Extract the fix pack or special build image to a directory that is accessibl
  The directory structure where you place the installer MUST have access (Read/Execute) permission for ROOT and Db2 Instance Owner.
 
  For example, if you place the installer inside /tmp/Db2_Installer/, both /tmp and ./Db2_Installer/ must Read/Execute permission for ROOT and Db2 Instance Owner.
+
+<br>
+
+# Procedure
+<br>
+
+I will keep 2 connections from host encrypts1 (the screen from the left below) to keep that member online and one of those connections will keep selecting from tables while updating host encrypts2 (the screen from the right below):
+
+ 
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/a3000c97-5420-48ea-910f-2c147e21e0ff)
+
+
+
+The documentation says:
+
 
 
 
