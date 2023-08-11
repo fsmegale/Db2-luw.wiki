@@ -516,6 +516,23 @@ db2updv115 completed successfully for database 'sample'.
 
 Checking the database version:
 
+```
+[db2inst1@encrypts1 ~]$ db2 "select * from sysibm.sysversions"              
+                                                                            
+VERSIONNUMBER VERSION_TIMESTAMP          AUTHID    VERSIONBUILDLEVEL        
+------------- -------------------------- --------- -------------------------
+     11050800 2023-06-07-11.39.18.883634 DB2INST1  special_33071            
+                                                                            
+  1 record(s) selected.
+```              
+
+
+# Reference
+
+_Installing online fix pack updates to a higher code level on a Db2 pureScale instance_
+_https://www.ibm.com/docs/en/db2/11.5?topic=afpidpe-installing-online-fix-pack-updates-higher-code-level-db2-purescale-instance_
+
+
 
 
 
