@@ -311,5 +311,23 @@ Issuing the  installFixPack command just like it was done the previous host:
 
 <br>
 
+![image](https://github.com/fsmegale/Db2-luw/assets/58230849/492d913f-2b69-446a-b46c-82e750f6ae59)
+
+
+<br>
+
+```
+[db2inst1@encrypts1 ~]$ db2level
+DB21085I  This instance or install (instance name, where applicable:
+"db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
+identifier "0609010F".
+Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
+and Fix Pack "0".
+Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
+```
+
+
+
+
 
 
