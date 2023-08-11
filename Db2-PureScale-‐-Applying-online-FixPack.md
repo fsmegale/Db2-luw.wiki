@@ -285,7 +285,7 @@ Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 <br>
 
-# Running the InstallFixpack on host Encrypts2
+# Running the InstallFixpack on host Encrypts1
 <br>
 
 “
@@ -298,7 +298,17 @@ _a) Ensure that the secondary CF of your Db2 pureScale instance is in PEER state
 ![image](https://github.com/fsmegale/Db2-luw/assets/58230849/7edda7c3-23b9-44bb-8b7a-3404deb5577a)
 
 
+Now I will keep 2 connections from host encrypts2 (the one that was just updated) to keep that member online and one of those connections will keep selecting from tables while updating host encrypts1.
 
+
+Issuing the  installFixPack command just like it was done the previous host:
+
+<br>
+```
+[root@encrypts1 server_dec]# ./installFixPack -p /opt/ibm/db2/V11.5_CSB-33071 -I db2inst1 -online -l Db2installCSB.log -t Db2installCSB.trace
+```
+
+<br>
 
 
 
