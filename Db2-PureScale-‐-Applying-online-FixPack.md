@@ -95,18 +95,19 @@ The documentation says:
 <br>
 <br>
 
-“
+“<br>
 _1.	Extract the fix pack or special build image to a directory that is accessible to all members and CF hosts._
-“
+<br>“
 <br>
- That makes to think that the installer should be in a shared directory between the host. The installer should actually be in a local directory from each host.
+
+That makes to think that the installer should be in a shared directory between the host. The installer should actually be in a local directory from each host.
 
  
 **Note:**
 
- The directory structure where you place the installer MUST have access (Read/Execute) permission for ROOT and Db2 Instance Owner.
+The directory structure where you place the installer MUST have access (Read/Execute) permission for ROOT and Db2 Instance Owner.
 
- For example, if you place the installer inside /tmp/Db2_Installer/, both /tmp and ./Db2_Installer/ must Read/Execute permission for ROOT and Db2 Instance Owner.
+For example, if you place the installer inside /tmp/Db2_Installer/, both /tmp and ./Db2_Installer/ must Read/Execute permission for ROOT and Db2 Instance Owner.
 
 <br>
 
