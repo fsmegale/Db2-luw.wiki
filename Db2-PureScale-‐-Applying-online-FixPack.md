@@ -477,13 +477,44 @@ _db2instance -list_ also shows everything is fine:
 ![image](https://github.com/fsmegale/Db2-luw/assets/58230849/0a09af1d-b0f0-446d-af44-ded78fe3c1d4)
 
 
-“
+“<br>
 _8 If you want to use capabilities specific to the fix pack, update the system catalog objects in your databases:_
 
-	_a) Log on as the instance owner._
-	_b) For each database in the instance, issue the db2updv115 command_
-“
+_a) Log on as the instance owner._
+_b) For each database in the instance, issue the db2updv115 command_
+<br>“
 
+So, from encrypts1 while there were connections querying the database from encrypts2:
+
+
+```
+[db2inst1@encrypts1 ~]$ db2updv115 -d sample
+
+_________________________________________________________________________
+
+                    _____   DB2 Service Tools   _____
+
+                            I      B      M
+
+                               db2updv115
+
+   This tool is a service utility designed to update a DB2 Version 11.5
+   database to the current fix pack level.
+
+_________________________________________________________________________
+
+
+DB2 Universal Database Version 11.5, 5622-044 (c) Copyright IBM Corp. 2019
+Licensed Material - Program Property of IBM
+IBM DATABASE 2 Database update to current fix pack tool
+
+MESSAGE: Soft Error sqlcode -204 dropping module object SYSIBMADM.DBMS_LOCK_RELEASE is ignored.
+Statement:
+ALTER MODULE SYSIBMADM.DBMS_LOCK DROP SPECIFIC FUNCTION DBMS_LOCK_RELEASE
+db2updv115 completed successfully for database 'sample'.
+```
+
+Checking the database version:
 
 
 
