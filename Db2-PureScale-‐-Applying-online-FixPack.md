@@ -368,7 +368,7 @@ Informational tokens are "DB2 v11.5.8.0", "special_33071",
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
-Note that now we have "special_33071" from the db2level.
+Note that now we have "_special_33071_" from the db2level.
 
 
 
