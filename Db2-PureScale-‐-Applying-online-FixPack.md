@@ -84,6 +84,26 @@ _If the members and CFs are located on the same host, you must apply the fix pac
 “
 <br>
 
+In this case, CF and Member are in the same host for both the nodes.
+
+
+## Placing the Installer
+
+
+The documentation says:
+
+“
+_1.	Extract the fix pack or special build image to a directory that is accessible to all members and CF hosts._
+“
+
+ That makes to think that the installer should be in a shared directory between the host. The installer should actually be in a local directory from each host.
+
+ 
+**Note:**
+
+ The directory structure where you place the installer MUST have access (Read/Execute) permission for ROOT and Db2 Instance Owner.
+
+ For example, if you place the installer inside /tmp/Db2_Installer/, both /tmp and ./Db2_Installer/ must Read/Execute permission for ROOT and Db2 Instance Owner.
 
 
 
