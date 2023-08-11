@@ -150,5 +150,116 @@ During the installation:
 
 <br>
 
+2 logs were created in /tmp directory from the Remote host:
+
+installFixPack.trc.391576
+installFixPack.log.391576
+
+Other logs were created in the /tmp from the Local host.
+<br>
+The logs below (pointed in the InstallFixPack command) were into: /root/db2.tmp.2168383
+
+Db2installCSB.trace
+Db2installCSB.log
+
+The information from the screen:
+
+```
+[root@encrypts2 server_dec]# ./installFixPack -p /opt/ibm/db2/V11.5_CSB-33071 -I db2inst1 -online -l Db2installCSB.log -t Db2installCSB.trace
+Read the license agreement file in the db2/license directory.
+***********************************************************
+To accept those terms, enter "yes". Otherwise, enter "no" to cancel the install process. [yes/no]
+yes
+
+DB2 installation is being initialized.
+
+DB2 pureScale online update evaluation:
+=======================================
+Hostname:encrypts2.fyre.ibm.com
+Instance name:db2inst1
+Target Installation path:/opt/ibm/db2/V11.5_CSB-33071
+Target Code level         =  Version:11 Release:5 Modification:8 Fixpack:0 Interim:0 Special Build:33071
+Target Architecture level =  Version:11 Release:5 Modification:8 Fixpack:0
+
+TSA version installed on this host : 4.1.0.7
+TSA version present on the media : 4.1.0.7
+TSA version after update : 4.1.0.7
+
+GPFS version installed on the host: 5.1.2.5.2
+GPFS version present on the media : 5.1.2.7
+GPFS version after update : 5.1.2.7
+
+Total number of tasks to be performed: 11
+Total estimated time for all tasks to be performed: 2636 second(s)
+
+Task #1 start
+Description: Installing DB2 database product binaries
+Estimated time 1485 second(s)
+Task #1 end
+
+Task #2 start
+Description: Stopping the DB2 member on the local host
+Estimated time 10 second(s)
+Task #2 end
+
+Task #3 start
+Description: Stopping the cluster caching facility (CF) on the local host
+Estimated time 10 second(s)
+Task #3 end
+
+Task #4 start
+Description: Stopping the instance on the local host
+Estimated time 10 second(s)
+Task #4 end
+
+Task #5 start
+Description: Entering cluster file system into maintenance mode
+Estimated time 6 second(s)
+Task #5 end
+
+Task #6 start
+Description: Updating cluster software TSA and GPFS
+Estimated time 650 second(s)
+Task #6 end
+
+Task #7 start
+Description: Exiting cluster management software out of maintenance mode
+Estimated time 6 second(s)
+Task #7 end
+
+Task #8 start
+Description: Exiting cluster file system out of  maintenance mode
+Estimated time 6 second(s)
+Task #8 end
+
+Task #9 start
+Description: Updating the DB2 database manager instance configuration
+Estimated time 429 second(s)
+Task #9 end
+
+Task #10 start
+Description: Starting the instance on the local host
+Estimated time 10 second(s)
+Task #10 end
+
+Task #11 start
+Description: Starting the DB2 member on the local host
+Estimated time 10 second(s)
+Task #11 end
+
+Task #12 start
+Description: Starting the cluster caching facility on the local host
+Estimated time 10 second(s)
+Task #12 end
+
+The execution completed successfully.
+
+For more information see the DB2 installation log at "Db2installCSB.log".
+
+[root@encrypts2 server_dec]#
+```
+
+<br>
+
 
 
