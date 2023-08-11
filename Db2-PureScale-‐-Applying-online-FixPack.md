@@ -287,7 +287,7 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
-Note that now we have the product installed under /opt/ibm/db2/V11.5_CSB-33071.
+Note that now we have the product installed under _/opt/ibm/db2/V11.5_CSB-33071_.
 
 <br>
 
@@ -332,7 +332,7 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
-Note that now we have the product installed under /opt/ibm/db2/V11.5_CSB-33071
+Note that now we have the product installed under _/opt/ibm/db2/V11.5_CSB-33071_
 
 
 The behavior was just like the it was in the previous host.
@@ -369,6 +369,26 @@ Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
 Note that now we have "_special_33071_" from the db2level.
+
+
+From the other host we can see the CSB was committed as well:
+
+```
+[db2inst1@encrypts2 ~]$ db2level
+DB21085I  This instance or install (instance name, where applicable:
+"db2inst1") uses "64" bits and DB2 code release "SQL11058" with level
+identifier "0609010F".
+Informational tokens are "DB2 v11.5.8.0", "special_33071",
+"DYN2308030521AMD64_33071", and Fix Pack "0".
+Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
+```
+
+
+“<br>
+7  Verify that your instance and databases show the new committed fix pack level by issuing the following command as an instance user
+<br>“
+
+
 
 
 
