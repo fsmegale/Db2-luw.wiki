@@ -92,11 +92,13 @@ In this case, CF and Member are in the same host for both the nodes.
 
 <br>
 The documentation says:
+<br>
+<br>
 
 “
 _1.	Extract the fix pack or special build image to a directory that is accessible to all members and CF hosts._
 “
-
+<br>
  That makes to think that the installer should be in a shared directory between the host. The installer should actually be in a local directory from each host.
 
  
