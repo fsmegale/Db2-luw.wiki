@@ -162,7 +162,7 @@ The logs below (pointed in the InstallFixPack command) were into: /root/db2.tmp.
 
 <br>
 
-Db2installCSB.trace<br>
+<br>Db2installCSB.trace<br>
 Db2installCSB.log
 
 The information from the screen:
