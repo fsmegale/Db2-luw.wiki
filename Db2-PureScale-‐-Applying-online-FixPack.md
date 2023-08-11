@@ -78,8 +78,7 @@ DBI1070I  Program installFixPack completed successfully.
 
 
 “<br>
-
-_You must update all members and CFs before you can commit the changes and update the Db2 pureScale instance. _
+_You must update all members and CFs before you can commit the changes and update the Db2 pureScale instance._
 
 _If the members and CFs are located on the same host, you must apply the fix pack update only once per host._
 “
