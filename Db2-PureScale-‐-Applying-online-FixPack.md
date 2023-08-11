@@ -31,6 +31,9 @@ Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
 and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5".
 ```
+
+Note that the product is installed under /V11.5.
+
 <br>
 
 ```
@@ -283,6 +286,9 @@ Informational tokens are "DB2 v11.5.8.0", "s2209201700", "DYN2209201700AMD64",
 and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
+
+Note that now we have the product installed under /opt/ibm/db2/V11.5_CSB-33071.
+
 <br>
 
 # Running the InstallFixpack on host Encrypts1
@@ -326,6 +332,9 @@ and Fix Pack "0".
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
+Note that now we have the product installed under /opt/ibm/db2/V11.5_CSB-33071
+
+
 The behavior was just like the it was in the previous host.
 
 
@@ -359,7 +368,7 @@ Informational tokens are "DB2 v11.5.8.0", "special_33071",
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
-
+Note that now we have "special_33071" from the db2level.
 
 
 
