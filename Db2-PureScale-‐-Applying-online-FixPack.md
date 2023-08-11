@@ -383,10 +383,96 @@ Informational tokens are "DB2 v11.5.8.0", "special_33071",
 Product is installed at "/opt/ibm/db2/V11.5_CSB-33071".
 ```
 
+<br>
 
 “<br>
 7  Verify that your instance and databases show the new committed fix pack level by issuing the following command as an instance user
 <br>“
+<br>
+
+```
+[db2inst1@encrypts1 ~]$ db2pd -ruStatus
+
+ROLLING UPDATE STATUS:  Disk Value                                         Memory Value
+
+   Record Type        = INSTANCE
+   ID                 = 0
+   Code Level         = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) Not Applicable
+   Architecture Level = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     Not Applicable
+   State              = [NONE]
+   Last updated       = 2023/08/10:11:05:02
+
+
+*****************************************************************************************
+*  Systems must only be used for conducting IBMs business.                              *
+*  IBM may exercise rights to manage and enforce security, monitor use,                 *
+*  remove access or block traffic to and from this system, as well as                   *
+*  any other rights listed in ITSS.                                                     *
+*                                                                                       *
+*  Users must comply with DevIT service terms of use, IBM policies,                     *
+*  directives and corporate instructions including, import/export of data,              *
+*  BCGs, Corporate Instructions, Standards, Addenda as well as all other                *
+*  responsibilities listed in ITSS                                                      *
+*****************************************************************************************
+   Record Type        = MEMBER
+   ID                 = 0
+   Code Level         = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00)
+   CECL               = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00)
+   Architecture Level = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   CEAL               = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   Section Level      = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   Target Code Level  = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000000000) Not Applicable
+   State              = [NONE]
+   Last updated       = 2023/08/10:10:44:49
+
+encrypts1.fyre.ibm.com: db2pd -ruStatus -localhost ... completed ok
+
+*****************************************************************************************
+*  Systems must only be used for conducting IBMs business.                              *
+*  IBM may exercise rights to manage and enforce security, monitor use,                 *
+*  remove access or block traffic to and from this system, as well as                   *
+*  any other rights listed in ITSS.                                                     *
+*                                                                                       *
+*  Users must comply with DevIT service terms of use, IBM policies,                     *
+*  directives and corporate instructions including, import/export of data,              *
+*  BCGs, Corporate Instructions, Standards, Addenda as well as all other                *
+*  responsibilities listed in ITSS                                                      *
+*****************************************************************************************
+   Record Type        = MEMBER
+   ID                 = 1
+   Code Level         = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00)
+   CECL               = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00)
+   Architecture Level = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   CEAL               = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   Section Level      = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)
+   Target Code Level  = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000000000) Not Applicable
+   State              = [NONE]
+   Last updated       = 2023/08/10:09:08:57
+
+encrypts2.fyre.ibm.com: db2pd -ruStatus -localhost ... completed ok
+
+   Record Type        = CF
+   ID                 = 128
+   Code Level         = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) Not Applicable
+   Architecture Level = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     Not Applicable
+   Target Code Level  = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000000000) Not Applicable
+   State              = [NONE]
+   Last updated       = 2023/08/10:10:44:50
+
+   Record Type        = CF
+   ID                 = 129
+   Code Level         = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000812F00) Not Applicable
+   Architecture Level = V:11 R:5 M:8 F:0 I:0 SB:0 (0x0B05080000000000)     Not Applicable
+   Target Code Level  = V:11 R:5 M:8 F:0 I:0 SB:33071 (0x0B05080000000000) Not Applicable
+   State              = [NONE]
+   Last updated       = 2023/08/10:09:08:58
+
+[db2inst1@encrypts1 ~]$
+```
+
+<br>
+
+
 
 
 
