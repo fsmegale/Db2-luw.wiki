@@ -224,7 +224,7 @@ runact -c IBM.PeerDomain CompleteMigration Options=0
 samctrl -m	// Type 'Y' to confirm migration
 "
 
-And finnally:
+after that:
 
 lssam //check if everything is ok
 ```
