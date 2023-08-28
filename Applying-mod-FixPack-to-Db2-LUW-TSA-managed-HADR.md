@@ -218,15 +218,15 @@ lsrpdomain //check if there are no mixed versions
 
 //if you get "Mixed Versions" and/or IVN/AVN doesn't match from the command above, do this:
 
-export CT_MANAGEMENT_SCOPE=2 <br>
+"
+export CT_MANAGEMENT_SCOPE=2
 runact -c IBM.PeerDomain CompleteMigration Options=0<br>
 samctrl -m	// Type 'Y' to confirm migration<br>
-<br>"
-<br>
+"
 
 And finnally:
 
-lssam //check if verything is ok
+lssam //check if everything is ok
 ```
 
 
