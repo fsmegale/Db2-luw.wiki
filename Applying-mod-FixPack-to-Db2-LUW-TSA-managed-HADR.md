@@ -8,16 +8,16 @@ If any doubt, you can check the Reference in the end of this document.
 
 <br>Both hosts are:
 
-Suse 15 SP3
-Db2 v11.5.5.1
-instance name: db2tsa1
-database: tsadb
+Suse 15 SP3 <br>
+Db2 v11.5.5.1 <br>
+instance name: db2tsa1 <br>
+database: tsadb <br>
 
 
 Hostnames:
 
-primary: suse15-machine1
-standby: suse15-machine2
+primary: suse15-machine1 <br>
+standby: suse15-machine2 <br>
 
 
 # Pre upgrade state
