@@ -215,6 +215,17 @@ db2 terminate
 db2updv115 -d <db_name>
 lssrc -ls IBM.RecoveryRM |grep VN  //check if IVN and AVN matches
 lsrpdomain //check if there are no mixed versions
+
+//if you get "Mixed Versions" and/or IVN/AVN doesn't match from the command above, do this:
+
+export CT_MANAGEMENT_SCOPE=2 <br>
+runact -c IBM.PeerDomain CompleteMigration Options=0<br>
+samctrl -m	// Type 'Y' to confirm migration<br>
+<br>"
+<br>
+
+And finnally:
+
 lssam //check if verything is ok
 ```
 
@@ -823,7 +834,7 @@ To migrate TSA domain, issue the following command as root:
 
 export CT_MANAGEMENT_SCOPE=2 <br>
 runact -c IBM.PeerDomain CompleteMigration Options=0<br>
-samctrl -m	# Type 'Y' to confirm migration<br>
+samctrl -m	// Type 'Y' to confirm migration<br>
 <br>"
 <br>
 
