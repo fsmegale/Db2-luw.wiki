@@ -220,8 +220,8 @@ lsrpdomain //check if there are no mixed versions
 
 "
 export CT_MANAGEMENT_SCOPE=2
-runact -c IBM.PeerDomain CompleteMigration Options=0<br>
-samctrl -m	// Type 'Y' to confirm migration<br>
+runact -c IBM.PeerDomain CompleteMigration Options=0
+samctrl -m	// Type 'Y' to confirm migration
 "
 
 And finnally:
