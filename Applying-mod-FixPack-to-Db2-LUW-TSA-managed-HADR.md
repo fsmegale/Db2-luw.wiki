@@ -204,7 +204,7 @@ db2pd -d tsadb -hadr //check if it's PEER and CONNECTED
 db2 takeover hadr on db <db_name>
 ```
 
-Now, the host has there original holes (primary and stand by)
+Now, the host has their original holes (primary and stand by)
 
 
 -- on the Primary
