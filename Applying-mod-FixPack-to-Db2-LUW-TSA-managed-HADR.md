@@ -143,7 +143,7 @@ Check states:
 - db2pd -d tsadb -hadr (check if it's PEER and CONNECTED)
 - lssrc -ls IBM.RecoveryRM |grep VN (check if AVN and IVN are matching)
 - lsrpdomain (check if there are no MixedVerions)
-- db2prereqcheck -s -v 11.5.8.0   //check if it has no errors
+- db2prereqcheck -v 11.5.8.0   //check if it has no errors for NON PureScale installation
 ```
 
 ## Steps
