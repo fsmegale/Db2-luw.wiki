@@ -155,7 +155,7 @@ db2 deactivate db <db_name>
 db2stop
 stoprpnode -f <standby_node> //as root
 -install fixpack
-./db2prereqcheck -s -v 11.5.8.0   //check if it has no errors again
+./db2prereqcheck -v 11.5.8.0   //check if it has no errors again
 ./db2_install -b <path_to_install_binaries> -p SERVER
 ./db2iupdt <instance_name>
 db2level  //check if it shows v11.5.8.0
