@@ -1362,15 +1362,15 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
   - at this point, to make sure some transactional log could be created, we created a table in the database
 
   
-  - after the network adapter from hostHADR2 was reestablished:
-            - Pacemaker started the Db2 instance in hostHAHDR2
-            - HADR got DISCONNECTED status
-            - the database kept in "deactivated" status in hostHADR2
-            - the "HADR Role" (get db cfg) was showed as PRIMARY in both HADR hosts
-            - the "activate database" command failed with SQL1776N RC=6 in the old Primary (hostHADR2)
-            - then the "start hadr on db hadrpace as standby" was executed with Success in the old Primary (hostHADR2)
-            - HADR then got CONNECCTED and PEER status. Working proporly.
-            - No Split Brain has occurred
+  - after the network adapter from hostHADR2 was reestablished:<br>
+            - Pacemaker started the Db2 instance in hostHAHDR2<br>
+            - HADR got DISCONNECTED status<br>
+            - the database kept in "deactivated" status in hostHADR2<br>
+            - the "HADR Role" (get db cfg) was showed as PRIMARY in both HADR hosts<br>
+            - the "activate database" command failed with SQL1776N RC=6 in the old Primary (hostHADR2)<br>
+            - then the "start hadr on db hadrpace as standby" was executed with Success in the old Primary (hostHADR2)<br>
+            - HADR then got CONNECCTED and PEER status. Working proporly.<br>
+            - No Split Brain has occurred<br>
 
 
 ### Highlight
