@@ -763,7 +763,8 @@ _When this option is specified, no committed transaction loss occurs if the comm
 _You cannot use the PEER WINDOW ONLY option when the synchronization mode is set to ASYNC or SUPERASYNC._<br>
 "
 
-<br>	
+<br>
+	
 _TAKEOVER HADR command_<br>	
 _https://www.ibm.com/docs/en/db2/11.5?topic=commands-takeover-hadr_
 
