@@ -13,7 +13,7 @@ Check the Reference in the end of this document
 # Environment
 
 Db2 v11.5.8.0             ->        Db2 v11.5.8.0   last CSB<br>
-Red Hat 8.6 x86_84 (Virtual Machines)
+Red Hat 8.6 x86_64 (Virtual Machines)
 
  2 hosts where each host is a CF AND Member.
 
