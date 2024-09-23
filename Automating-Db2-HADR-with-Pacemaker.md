@@ -51,7 +51,7 @@ _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-
 
 - To avoid the user of passwordless for the root
 
-_How to run db2cm without a root passwordless ssh setup_
+_How to run db2cm without a root passwordless ssh setup_<br>
 _https://www.ibm.com/support/pages/node/6841049_
 
 
@@ -64,7 +64,7 @@ _https://www.ibm.com/support/pages/node/6841049_
 ./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> –instance <instance_name>
 "
 
-_Creating an HADR Db2 instance on a Pacemaker-managed Linux cluster_
+_Creating an HADR Db2 instance on a Pacemaker-managed Linux cluster_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=option-creating-pacemaker-managed-hadr-db2-instance_
 
 <br>
