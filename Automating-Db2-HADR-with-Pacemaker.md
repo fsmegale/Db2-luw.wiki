@@ -49,7 +49,8 @@ _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-
 
 # Additional documentation - not part of this Test Case (doc. added here on set/2024)<br><br>
 
-- To avoid the use of passwordless for the root  <br><br>
+- To avoid the use of passwordless for the root  
+<br><br>
 
 _How to run db2cm without a root passwordless ssh setup_<br>
 _https://www.ibm.com/support/pages/node/6841049_<br><br>
