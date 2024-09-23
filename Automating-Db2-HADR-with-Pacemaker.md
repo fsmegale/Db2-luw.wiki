@@ -58,7 +58,7 @@ _https://www.ibm.com/support/pages/node/6841049_
 - To use VIP:
 <br>
 
-"<br<
+"<br>
 _6. Optional: Create the VIP resources for the newly created database._
  
 _./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> –instance <instance_name>_<br>
