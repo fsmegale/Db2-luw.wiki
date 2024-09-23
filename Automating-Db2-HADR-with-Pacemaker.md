@@ -47,8 +47,8 @@ _Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
 <br>
 
-# Additional documentation - not part of this Test Case (doc. added here on set/2024)
-<br>
+# Additional documentation - not part of this Test Case (doc. added here on set/2024)<br><br>
+
 - To avoid the use of passwordless for the root  <br><br>
 
 _How to run db2cm without a root passwordless ssh setup_<br>
