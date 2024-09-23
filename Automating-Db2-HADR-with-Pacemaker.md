@@ -52,7 +52,7 @@ _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-
 - To avoid the use of passwordless for the root  <br><br>
 
 _How to run db2cm without a root passwordless ssh setup_<br>
-_https://www.ibm.com/support/pages/node/6841049_<br>
+_https://www.ibm.com/support/pages/node/6841049_<br><br>
 
 
 - To use VIP:
