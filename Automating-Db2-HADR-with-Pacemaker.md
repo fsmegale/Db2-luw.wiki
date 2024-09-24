@@ -80,9 +80,9 @@ _https://www.ibm.com/docs/en/db2/11.5?topic=option-creating-pacemaker-managed-ha
 
 Hostnames and IPs:
 
-hostHADR1    - 192.168.145.134
-hostHADR2    - 192.168.145.136
-qDevicehost  - 192.168.145.137
+hostHADR1    - 192.168.145.134<br>
+hostHADR2    - 192.168.145.136<br>
+qDevicehost  - 192.168.145.137<br>
 
 Database Name: hadrpace
 
