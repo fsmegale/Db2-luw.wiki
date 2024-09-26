@@ -154,7 +154,7 @@ default via 192.168.145.2 dev eth0 proto dhcp
 
 ## Editing the /etc/hosts
 
- Added the following to the /etc/hosts from both HADR machines and then reboot to apply the change:
+ 
 
 ```
 ## Máquinas do HADR
@@ -228,7 +228,7 @@ ssh-copy-id <user>@<target_machine_IP>
 
 # Installing and Configuring Pacemaker
 
- Is is required to use the Pacemaker and Corosync provided by IBM to configure the Db2 HADR automation.
+ It is required to use the Pacemaker and Corosync provided by IBM to configure the Db2 HADR automation.
 
  From version v11.5.7.0, Pacemaker is supposed to be installed when Db2 is installed.
 
@@ -699,7 +699,7 @@ Database Member 0 -- Database HADRPACE -- Active -- Up 0 days 02:58:15 -- Date 2
 192.168.145.137           qDeviceHost.com.br      qDevicehost
 ```
 
- The qDevicehost host was rebooted to reflect its hostname change.
+
 
 
 ## Configuring Passwordless
