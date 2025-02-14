@@ -19,8 +19,8 @@ Both databases are in the same host:
 
 - Instances:
 
-&nbsp;&nbsp;&nbsp;&nbsp;db2inst2 (primary) <br>
-&nbsp;&nbsp;&nbsp;&nbsp;db2inst3 (single standby)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db2inst2 (primary) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;db2inst3 (single standby)
 
 
 - Database: SAMPLE
