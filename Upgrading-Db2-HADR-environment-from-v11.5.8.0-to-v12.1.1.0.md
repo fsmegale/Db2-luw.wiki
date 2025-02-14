@@ -50,12 +50,12 @@ For this Test Cat it was chosen: "Upgrading Db2 servers in HADR environments wit
 
 - Check what are all your MQTs, because those will need to be refreshed after the upgrade:
 
-"
-	Refresh the data in existing materialized query tables by using the REFRESH TABLE statement.
-Materialized query tables (MQT) on unicode databases using language aware collation, where the MQT definition involves a LIKE predicate or substring function involved in a basic predicate, need to be refreshed.
-"
-Post-upgrade tasks for Db2 servers
-https://www.ibm.com/docs/en/db2/12.1?topic=servers-post-upgrade-tasks
+"<br>
+_Refresh the data in existing materialized query tables by using the REFRESH TABLE statement._
+_Materialized query tables (MQT) on unicode databases using language aware collation, where the MQT definition involves a LIKE predicate or substring function involved in a basic predicate, need to be refreshed._
+"<br>
+_**Post-upgrade tasks for Db2 servers**_<br>
+_https://www.ibm.com/docs/en/db2/12.1?topic=servers-post-upgrade-tasks_
 
 
 Query:
