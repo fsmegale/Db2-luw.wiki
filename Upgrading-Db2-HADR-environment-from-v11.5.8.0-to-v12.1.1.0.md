@@ -117,9 +117,8 @@ db2prereqPCMK
 ## Steps
 
 
-1) for this single host (for a topology with more hosts run it on All the hosts):
+1) install Db2 v12.1 for this single host (for a topology with more hosts run it on All the hosts):
 
-- install Db2 v12.1
 
 ```
 /tmp/v12.1/universal/db2/linux390/install/db2_install -b /opt/ibm/db2/V12.1.1.0 -p SERVER -y
