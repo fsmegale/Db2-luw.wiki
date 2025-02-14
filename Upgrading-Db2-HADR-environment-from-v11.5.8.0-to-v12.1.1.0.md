@@ -1,4 +1,4 @@
-	Introduction
+# Introduction
 
 This is a test case to upgrade from v11.5.8.0 CSB (Cumulative Special Build) 32821 to v12.1.1.0 on TSA-managed HADR environment.
 
@@ -7,7 +7,7 @@ If any doubt, you can check the "References" in the end of this document.
 This documentation doesn't envolve Automated environment (TSA or Pacemaker) once the steps to upgrade on that case requires the automation to be deleted before the upgrade and recreated after the upgrade (check the "References").
 
 
-	Environment:
+# Environment:
 
 Both databases are in the same host:
 
@@ -39,7 +39,7 @@ Ps.: The fact that the databases are in the same host doesn't change the method 
 
 
 
-	Pre upgrade
+# Pre upgrade
 
 
 - All the System Requirements and Pre Upgrades steps MUST be checked. Those information are all described in the oficial documentation from the "References" section.
@@ -77,10 +77,10 @@ db2look -d <db_name> -e -t <schema.tab> -o <output_file>
 
 
 
------	Commands Summary
+# Commands Summary
 
 
-Pre-req.
+## Pre-req.
 
 Check states:
 
@@ -92,7 +92,7 @@ Check states:
 - db2prereqPCMK //check if it has no errors for pacemaker
 
 
-Steps
+## Steps
 
 
 --for this single host (for a topology with more hosts run it on All the hosts):
@@ -165,7 +165,7 @@ db2 runstats ... //"this is strictly optional. If the current performance and ac
 
 ===================================
 
-Detailed Procedure
+# Detailed Procedure
 
 
 
@@ -654,7 +654,7 @@ db2exmig -d dbname -e explain_schema
 ======================================
 
 
-References:
+# References:
 
 
 Upgrade Db2 High Availability Disaster Recovery (HADR) environments
