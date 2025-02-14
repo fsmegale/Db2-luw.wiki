@@ -85,7 +85,7 @@ db2look -d <db_name> -e -t <schema.tab> -o <output_file>
 Check states:
 
 
-- db2 get db cfg for sample |grep -i logindexbuild //on both Primary and Standby
+```db2 get db cfg for sample |grep -i logindexbuild``` //check if it is "ON" on both Primary and Standby
 - db2 get db cfg for sample |grep -i hadr_replay_delay  //on standby check if it's 0 (zero)
 - db2pd -d sample -hadr (check if it's PEER and CONNECTED)
 - db2prereqcheck -v 12.1.1.0  //check if it has no errors for NON PureScale installation
