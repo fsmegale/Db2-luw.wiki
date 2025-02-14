@@ -31,7 +31,7 @@ Ps.: The fact that the databases are in the same host doesn't change the method 
 
 
 
-	Upgrade Method
+# Upgrade Method
 
 	There are some methods in the official documentation for upgrading.
 
