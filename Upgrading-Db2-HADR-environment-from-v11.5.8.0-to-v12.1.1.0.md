@@ -58,22 +58,22 @@ Post-upgrade tasks for Db2 servers
 https://www.ibm.com/docs/en/db2/12.1?topic=servers-post-upgrade-tasks
 
 
-	Query:
+Query:
 
-
+```
 db2 "SELECT TABSCHEMA, TABNAME, DEFINER, REMARKS
 FROM SYSCAT.TABLES
 WHERE TYPE = 'S'
 ORDER BY TABSCHEMA, TABNAME"
+```
 
+Db2look to check those condititions:
 
-	Db2look to check those condititions:
-
-
+```
 db2look -d <db_name> -e -t <schema.tab> -o <output_file>
+```
 
-
-	"Cat" the output file to check if there is any "like" or "sub" string in the predicate.
+"Cat" the output file to check if there is any "like" or "sub" string in the predicate.
 
 
 
@@ -95,19 +95,20 @@ Check states:
 ## Steps
 
 
---for this single host (for a topology with more hosts run it on All the hosts):
+1) for this single host (for a topology with more hosts run it on All the hosts):
 
 - install Db2 v12.1
 
+```
 /tmp/v12.1/universal/db2/linux390/install/db2_install -b /opt/ibm/db2/V12.1.1.0 -p SERVER -y
+```
+
+2) on the Primary
 
 
--- on the Primary
 
-- running db2ckupgrade  (this is also automatically run by the db2iupgrade. If db2iupgrade  fails, db2ckupgrade  does not run)
-
-
-db2 deactivate db <db_name>  //otherwise it will fail with DBT5549N
+```
+db2 deactivate db <db_name>  //otherwise db2ckupgrade will fail with DBT5549N
 
 db2ckupgrade <db_name> -allChecks -l <output_file> -u <instance_owner> -p <instance_owner_password>
 
@@ -115,43 +116,42 @@ db2 deactivate db <db_name> //if it's now already deactivated
 
 db2stop
 
-
 db2iupgrade -u <fenced_ID> <instance_name> //with root from the DB2 v12.1 that was installed
+```
 
 
+2) on the Standby
 
--- on the Standby
-
-
+```
 db2 deactivate db <db_name>
 
 db2stop
 
 db2iupgrade -u <fenced_ID> <instance_name> //with root from the DB2 v12.1 that was installed
 
-
 db2start
 
 db2 upgrade database <db_name>
 
-if needed, monitor the upgrade with:
+// if needed, monitor the upgrade with:
 
 db2pd -d <db_name> -hadr
 
 db2licm -a <license_file>
+```
 
+4) on the Primary
 
--- on the Primary
-
+```
 db2start
 
 db2 upgrade database <db_name>
 
-if needed, monitor the upgrade with:
+//if needed, monitor the upgrade with:
 
-db2pd -d <db_name> -hadr
+- db2pd -d <db_name> -hadr
 
-db2 activate db <db_name>
+- db2 activate db <db_name>
 
 db2licm -a <license_file>
 
@@ -162,11 +162,10 @@ db2 refresh table <table_name> ... // If needed:  "MQT definition involves a LIK
 db2exmig -d <db_name> -e <explain_schema>
 
 db2 runstats ... //"this is strictly optional. If the current performance and access plans meet your needs, you can skip this step."
+```
 
-===================================
 
 # Detailed Procedure
-
 
 
 - checking if LOGINDEXBUILD is ON on both databases (PRIMARY and STANDBY):
