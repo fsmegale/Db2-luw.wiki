@@ -117,7 +117,7 @@ db2prereqPCMK
 ## Steps
 
 
-1) install Db2 v12.1 for this single host (for a topology with more hosts run it on All the hosts):
+1) install Db2 v12.1 from the installer package you downloaded. The command below is for this single host (for a topology with more hosts run it on All the hosts):
 
 
 ```
