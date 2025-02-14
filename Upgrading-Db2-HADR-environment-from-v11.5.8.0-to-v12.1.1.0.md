@@ -102,13 +102,13 @@ db2 get db cfg for <db_name> |grep -i hadr_replay_delay
 db2pd -d <db_name> -hadr
 ```
 
-- check if it has no errors for NON PureScale installation: 
+- check if db2prereqcheck has no errors for NON PureScale installation: 
 
 ```
 db2prereqcheck -v 12.1.1.0
 ```
 
-- check if it has no errors for pacemaker:
+- check if Pacemaker pre requirements has no errors:
 
 ```
 db2prereqPCMK
