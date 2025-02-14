@@ -19,7 +19,7 @@ Both databases are in the same host:
 
 - Instances:
 
-db2inst2 (primary)
+db2inst2 (primary) <br>
 db2inst3 (single standby)
 
 
