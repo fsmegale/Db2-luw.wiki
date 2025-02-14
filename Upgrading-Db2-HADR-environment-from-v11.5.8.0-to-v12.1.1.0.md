@@ -84,13 +84,35 @@ db2look -d <db_name> -e -t <schema.tab> -o <output_file>
 
 Check states:
 
+- check if it is "_ON_" on both Primary and Standby
 
-```db2 get db cfg for sample |grep -i logindexbuild``` //check if it is "ON" on both Primary and Standby
-- db2 get db cfg for sample |grep -i hadr_replay_delay  //on standby check if it's 0 (zero)
-- db2pd -d sample -hadr (check if it's PEER and CONNECTED)
-- db2prereqcheck -v 12.1.1.0  //check if it has no errors for NON PureScale installation
-- db2prereqPCMK //check if it has no errors for pacemaker
+```
+db2 get db cfg for sample |grep -i logindexbuild
+```
 
+- on standby check if _hadr_replay_delay_ is s 0 (zero)
+
+```
+db2 get db cfg for <db_name> |grep -i hadr_replay_delay
+```
+
+- check if HADR is in PEER and CONNECTED states:
+
+```
+db2pd -d <db_name> -hadr
+```
+
+- check if it has no errors for NON PureScale installation: 
+
+```
+db2prereqcheck -v 12.1.1.0
+```
+
+- check if it has no errors for pacemaker:
+
+```
+db2prereqPCMK
+```
 
 ## Steps
 
