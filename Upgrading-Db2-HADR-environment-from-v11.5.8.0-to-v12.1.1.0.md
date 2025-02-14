@@ -33,9 +33,9 @@ Ps.: The fact that the databases are in the same host doesn't change the method 
 
 # Upgrade Method
 
-	There are some methods in the official documentation for upgrading.
+There are some methods in the official documentation for upgrading.
 
-	For this Test Cat it was chosen: "Upgrading Db2 servers in HADR environments without standby reinitialization"
+For this Test Cat it was chosen: "Upgrading Db2 servers in HADR environments without standby reinitialization"
 
 
 
