@@ -678,40 +678,40 @@ db2exmig -d dbname -e explain_schema
 # References:
 
 
-Upgrade Db2 High Availability Disaster Recovery (HADR) environments
+Upgrade Db2 High Availability Disaster Recovery (HADR) environments<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=udssc-upgrade-db2-high-availability-disaster-recovery-hadr-environments
 
-Upgrading Db2 servers in HADR single standby environments without standby reinitialization
+Upgrading Db2 servers in HADR single standby environments without standby reinitialization<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=udsihewsr-upgrading-db2-servers-in-hadr-single-standby-environments-without-standby-reinitialization
 
-Upgrading Db2 servers in a TSA automated HADR environment from a previous Db2 Version on AIX
+Upgrading Db2 servers in a TSA automated HADR environment from a previous Db2 Version on AIX<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=udhadrhe-upgrading-db2-servers-in-tsa-automated-hadr-environment-fr
 
-db2ckupgrade - Check database for upgrade command
+db2ckupgrade - Check database for upgrade command<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=commands-db2ckupgrade-check-database-upgrade
 
-db2iupgrade - Upgrade instance command
+db2iupgrade - Upgrade instance command<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=commands-db2iupgrade-upgrade-instance
 
-UPGRADE DATABASE command
+UPGRADE DATABASE command<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=commands-upgrade-database
 
-Post-upgrade tasks for Db2 servers
+Post-upgrade tasks for Db2 servers<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=servers-post-upgrade-tasks
 
-Rebinding packages in upgraded databases
+Rebinding packages in upgraded databases<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=tasks-rebinding-packages-in-upgraded-databases
 
-REFRESH TABLE statement
+REFRESH TABLE statement<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=statements-refresh-table
 
-Verifying upgrade of Db2 servers
+Verifying upgrade of Db2 servers<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=tasks-verifying-upgrade-db2-servers
 
-Discontinued functionality in Db2 12.1
+Discontinued functionality in Db2 12.1<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality
 
-Upgrading explain tables
+Upgrading explain tables<br>
 https://www.ibm.com/docs/en/db2/12.1?topic=tasks-upgrading-explain-tables
 
 
