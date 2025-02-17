@@ -441,7 +441,7 @@ DBT5508I  The db2ckupgrade utility completed successfully. The database or datab
 
  You can see details of a Test Case here:
 
-_Removing TSA Automation from HADR_
+_Removing TSA Automation from HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Removing-TSA-Automation-from-HADR_
 
  The commands are:
@@ -790,7 +790,7 @@ _https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality_
 _Upgrading explain tables<br>_
 _https://www.ibm.com/docs/en/db2/12.1?topic=tasks-upgrading-explain-tables_
 
-_Removing TSA Automation from HADR_
+_Removing TSA Automation from HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Removing-TSA-Automation-from-HADR_
 
 
