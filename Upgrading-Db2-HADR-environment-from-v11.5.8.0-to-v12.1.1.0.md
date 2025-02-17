@@ -330,13 +330,12 @@ For more information, check /tmp/db2prereqPCMK.log.1009212
 [root@malafifi1 pcmk]# cat /tmp/db2prereqPCMK.log.1009212
 The db2prereqPCMK utility found that python3-dnf-plugin-versionlock package is not installed on the system.
 ```
-<br>
 
-		If any package is missing for the prereq, you **MUST** install it.
+If any package is missing for the prereq, you **MUST** install it.
 
-		In this case I won't automate with Pacemaker. The db2prereqPCMK was run just for demonstration.
+In this case I won't automate with Pacemaker. The db2prereqPCMK was run just for demonstration.
 
-		So I will skip that package installation. Once again, If any package is missing for the prereq, you MUST install it.
+So I will skip that package installation. Once again, If any package is missing for the prereq, you MUST install it.
 
 
 	- TSA
