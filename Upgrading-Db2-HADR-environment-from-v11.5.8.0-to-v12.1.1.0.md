@@ -337,8 +337,7 @@ In this case I won't automate with Pacemaker. The db2prereqPCMK was run just for
 
 So I will skip that package installation. Once again, If any package is missing for the prereq, you MUST install it.
 
-
-	- TSA
+- TSA
 
 		The TSA for Linux was discontinued. 
 
