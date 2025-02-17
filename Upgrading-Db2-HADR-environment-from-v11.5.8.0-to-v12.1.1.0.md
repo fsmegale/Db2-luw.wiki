@@ -733,6 +733,16 @@ Just a example once I didn't create the explain tables before the upgrade:
 db2exmig -d dbname -e explain_schema
 ```
 
+11.8) Runstat
+
+ From the documentation:
+
+"this is strictly optional. If the current performance and access plans meet your needs, you can skip this step."
+
+```
+db2 runstats ...
+```
+  
 ======================================
 
 
