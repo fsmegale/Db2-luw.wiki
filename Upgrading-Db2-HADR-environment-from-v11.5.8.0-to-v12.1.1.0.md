@@ -346,8 +346,8 @@ It's available for AIX, only.
 For AIX, there is a _prereqSAM_. Run it and install any missing package.
 
 
-Discontinued functionality in Db2 12.1<br>
-https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality
+**_Discontinued functionality in Db2 12.1_**<br>
+_https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality_
 
 
 
