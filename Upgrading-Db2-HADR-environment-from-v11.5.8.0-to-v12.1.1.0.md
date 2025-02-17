@@ -75,7 +75,7 @@ db2look -d <db_name> -e -t <schema.tab> -o <output_file>
 
 "Cat" the output file to check if there is any "like" or "sub" string in the predicate.
 
-
+- Remember you will need to remove the TSA Automation before upgrading.
 
 # Commands Summary
 
@@ -114,6 +114,7 @@ db2prereqcheck -v 12.1.1.0
 db2prereqPCMK
 ```
 
+
 ## Steps
 
 
@@ -133,6 +134,26 @@ db2 deactivate db <db_name>  //otherwise db2ckupgrade will fail with DBT5549N
 
 db2ckupgrade <db_name> -allChecks -l <output_file> -u <instance_owner> -p <instance_owner_password>
 
+db2haicu -delete
+
+lssam
+
+lsrpdomain
+```
+
+3) on the Standby
+
+```
+db2haicu -delete
+
+lssam
+
+lsrpdomain
+```
+
+4) on Primary
+
+```
 db2 deactivate db <db_name> //if it's now already deactivated
 
 db2stop
@@ -141,7 +162,7 @@ db2iupgrade -u <fenced_ID> <instance_name> //with root from the DB2 v12.1 that w
 ```
 
 
-3) on the Standby
+5) on the Standby
 
 ```
 db2 deactivate db <db_name>
@@ -161,7 +182,7 @@ db2pd -d <db_name> -hadr
 db2licm -a <license_file>
 ```
 
-4) on the Primary
+6) on the Primary
 
 ```
 db2start
