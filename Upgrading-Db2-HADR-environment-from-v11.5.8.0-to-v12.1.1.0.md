@@ -141,7 +141,7 @@ db2iupgrade -u <fenced_ID> <instance_name> //with root from the DB2 v12.1 that w
 ```
 
 
-2) on the Standby
+3) on the Standby
 
 ```
 db2 deactivate db <db_name>
@@ -189,7 +189,7 @@ db2 runstats ... //"this is strictly optional. If the current performance and ac
 # Detailed Procedure
 
 
-- checking if LOGINDEXBUILD is ON on both databases (PRIMARY and STANDBY):
+1) checking if LOGINDEXBUILD is ON on both databases (PRIMARY and STANDBY):
 
 ```
 [db2inst2@malafifi1 ~]$ db2 get db cfg for sample |grep -i logindexbuild
@@ -199,14 +199,14 @@ db2 runstats ... //"this is strictly optional. If the current performance and ac
  Log pages during index build            (LOGINDEXBUILD) = ON
 ```
 
-- checking if HADR_REPLAY_DELAY is 0 on the STANDBY database:
+2) checking if HADR_REPLAY_DELAY is 0 on the STANDBY database:
 
 ```
 [db2inst3@malafifi1 ~]$ db2 get db cfg for sample |grep -i hadr_replay_delay
  HADR log replay delay (seconds)     (HADR_REPLAY_DELAY) = 0
 ```
 
-- db2pd -hadr output (PEER and CONNECTED states):
+3) db2pd -hadr output (PEER and CONNECTED states):
 
 ```
 db2[db2inst2@malafifi1 ~]$ db2pd -d sample -hadr
@@ -259,7 +259,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
               HADR_LAST_TAKEOVER_TIME = NULL
 ```
 
-- db2prereqcheck. Checking if pre requirements match for Db2 itself:
+4) db2prereqcheck. Checking if pre requirements match for Db2 itself:
 
 
 	From the installation package:
@@ -314,7 +314,7 @@ DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequ
 ```
 
 
-- In case of automation
+5) In case of automation
 
 	- Pacemaker
 
@@ -351,7 +351,7 @@ _https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality_
 
 
 
-- Install Db2 v12.1:
+6) Install Db2 v12.1:
 
 ```
 [root@malafifi1 install]# /tmp/v12.1/universal/db2/linux390/install/db2_install -b /opt/ibm/db2/V12.1.1.0 -p SERVER -y
@@ -362,10 +362,13 @@ DB2 installation is being initialized.
 (...)
 ```
 
--- on the Primary
+7) on the Primary
 
-- running db2ckupgrade  (this is also automatically run by the db2iupgrade. If db2iupgrade  fails, db2ckupgrade  does not run)
+7.1)  db2ckupgrade 
 
+This is also automatically run by the db2iupgrade. If db2iupgrade  fails, db2ckupgrade  does not run.
+
+```
 [db2inst2@malafifi1 ~]$ db2ckupgrade  sample -l /tmp/db2ckupgrade.out
 DBT5546W  The db2ckupgrade utility completed successfully, however on some databases exclusive access database checks could not be completed.
 
@@ -378,12 +381,12 @@ Database: "SAMPLE"
 DBT5550W  The db2ckupgrade utility failed to complete checks requiring exclusive database access.
 
 DBT5546W  The db2ckupgrade utility completed successfully, however on some databases exclusive access database checks could not be completed.
+```
 
 
+Because of DBT5546W from the db2ckupgrade output, it was:
 
-	Because of DBT5546W from the db2ckupgrade output, it was:
-
-
+```
 [db2inst2@malafifi1 ~]$ db2ckupgrade sample -allChecks -l /tmp/db2ckupgrade1.out -u db2inst2 -p db2inst2
 DBT5529N  The db2ckupgrade utility did not complete successfully. The database cannot be upgraded. The output log file is named "/tmp/db2ckupgrade1.out".
 
@@ -396,41 +399,42 @@ Database: "SAMPLE"
 DBT5549N  No upgrade verification tests were performed because the db2ckupgrade utility failed to get an exclusive database connection.
 
 DBT5529N  The db2ckupgrade utility did not complete successfully. The database cannot be upgraded. The output log file is named "/tmp/db2ckupgrade1.out".
+```
 
 
 
+Because of DBT5549N from the db2ckupgrade output, it was as the following and finally the output allows the upgrade:
 
-	Because of DBT5549N from the db2ckupgrade output, it was as the following and finally the output allows the upgrade:
-
-
+```
 [db2inst2@malafifi1 ~]$ db2 deactivate db sample
 DB20000I  The DEACTIVATE DATABASE command completed successfully.
 
 
 [db2inst2@malafifi1 ~]$ db2ckupgrade sample -allChecks -l /tmp/db2ckupgrade2.out -u db2inst2 -p db2inst2
 DBT5508I  The db2ckupgrade utility completed successfully. The database or databases can be upgraded.
+```
 
 
+7.2) Deactivate the database (if it's now already deactivated)
 
-- deactivate the database (if it's now already deactivated)
-
-
+```
 [db2inst2@malafifi1 ~]$ db2 deactivate db sample
 DB20000I  The DEACTIVATE DATABASE command completed successfully.
+```
 
+7.3) Stop Instance
 
-- Stop Instance
-
+```
 [db2inst2@malafifi1 ~]$ db2stop
 02/14/2025 04:57:30     0   0   SQL1064N  DB2STOP processing was successful.
 SQL1064N  DB2STOP processing was successful.
+```
 
+7.4) Upgrade the instance
 
-- Upgrade the instance
+With root from the DB2 v12.1 that was installed:
 
-	With root from the DB2 v12.1 that was installed:
-
-
+```
 [root@malafifi1 instance]# /opt/ibm/db2/V12.1.1.0/instance/db2iupgrade -u db2fenc2 db2inst2
 DBI1446I  The db2iupgrade command is running.
 
@@ -465,29 +469,31 @@ The execution completed successfully.
 For more information see the DB2 installation log at
 "/tmp/db2iupgrade.log.1160378".
 DBI1070I  Program db2iupgrade completed successfully.
+```
 
 
+8) on the Standby
 
--- on the Standby
 
+8.1) Deactivate the database
 
-- deactivate the database
-
+```
 [db2inst3@malafifi1 ~]$ db2 deactivate db sample
 DB20000I  The DEACTIVATE DATABASE command completed successfully.
+```
 
+8.2) Stop the instance
 
-- stop the instance
-
+```
 [db2inst3@malafifi1 ~]$ db2stop
 02/14/2025 05:17:21     0   0   SQL1064N  DB2STOP processing was successful.
 SQL1064N  DB2STOP processing was successful.
+```
 
 
+8.3) Upgrade the instance as root from the DB2 v12.1 that was installed
 
-- upgrade the instance as root from the DB2 v12.1 that was installed
-
-
+```
 [root@malafifi1 ~]# /opt/ibm/db2/V12.1.1.0/instance/db2iupgrade -u db2fenc3 db2inst3
 DBI1446I  The db2iupgrade command is running.
 
@@ -522,10 +528,11 @@ The execution completed successfully.
 For more information see the DB2 installation log at
 "/tmp/db2iupgrade.log.1186807".
 DBI1070I  Program db2iupgrade completed successfully.
+```
 
+8.4) Start de instance
 
-- start de instance
-
+```
 [db2inst3@malafifi1 ~]$ db2start
 SQL8007W  There are "89" day(s) left in the evaluation period for the product
 "DB2 Advanced Enterprise Server Edition". For evaluation license terms and
@@ -536,36 +543,38 @@ license by using the db2licm command line utility. The license key can be
 obtained from your licensed product CD.
 02/14/2025 05:34:31     0   0   SQL1063N  DB2START processing was successful.
 SQL1063N  DB2START processing was successful.
+```
 
+8.5) Upgrade the database
 
-- upgrade the database
+As instance owner:
 
-	As instance owner:
-
-
+```
 [db2inst3@malafifi1 ~]$ db2 upgrade database sample
 SQL1103W  The UPGRADE DATABASE command was completed successfully.
+```
 
 if needed, monitor the upgrade with:
 
+```
 db2pd -d <db_name> -hadr
+```
 
+8.6) Apply the license
 
-- apply the license
-
-
+```
 [db2inst3@malafifi1 v12.1]$ db2licm -a db2####.lic
 
 LIC1402I  License added successfully.
+```
 
 
-
--- on the Primary
-
-
-- start de instance
+9) on the Primary
 
 
+9.1) Start de instance
+
+```
 [db2inst2@malafifi1 ~]$ db2start
 SQL8007W  There are "89" day(s) left in the evaluation period for the product
 "DB2 Advanced Enterprise Server Edition". For evaluation license terms and
@@ -576,41 +585,42 @@ license by using the db2licm command line utility. The license key can be
 obtained from your licensed product CD.
 02/14/2025 05:41:27     0   0   SQL1063N  DB2START processing was successful.
 SQL1063N  DB2START processing was successful.
+```
 
 
+9.2) Upgrade the database
 
-- upgrade the database
+As instance owner:
 
-	As instance owner:
-
-
+```
 [db2inst2@malafifi1 ~]$ db2 upgrade database sample
 DB20000I  The UPGRADE DATABASE command completed successfully.
+```
+
+monitor the upgrade checking:
 
 
-	monitor the upgrade checking:
+ - db2diag.log
+
+ - db2pd -d <db_name> -hadr
 
 
-db2diag.log
+9.3) Activate the database
 
-db2pd -d <db_name> -hadr
-
-
-- Activate the database
-
+```
 [db2inst2@malafifi1 ~]$ db2 activate db sample
 DB20000I  The ACTIVATE DATABASE command completed successfully.
+```
 
+9.4) Apply the license
 
-- apply the license
-
-
+```
 [db2inst2@malafifi1 v12.1]$ db2licm -a db2#####.lic
 
 LIC1402I  License added successfully.
+```
 
-
-- rebind packages
+9.5) Rebind packages
 
 [db2inst2@malafifi1 v12.1]$ db2rbind sample  -l /tmp/primary_rebind.out
 
