@@ -4,7 +4,9 @@ This is a test case to upgrade from v11.5.8.0 CSB (Cumulative Special Build) 328
 
 If any doubt, you can check the "References" in the end of this document.
 
-This documentation doesn't envolve Automated environment (TSA or Pacemaker) once the steps to upgrade on that case requires the automation to be deleted before the upgrade and recreated after the upgrade (check the "References").
+This documentation doesn't envolve Automating the environment (Pacemaker) after the upgrade.
+
+The upgrade requires the automation to be deleted before upgrading. The automation need to be recreated after the upgrade with Pacemaker (on Linux environment. For AIX, TSA is supported instead). Check the "References".
 
 
 # Environment:
