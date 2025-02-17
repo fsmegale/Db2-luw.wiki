@@ -330,6 +330,7 @@ For more information, check /tmp/db2prereqPCMK.log.1009212
 [root@malafifi1 pcmk]# cat /tmp/db2prereqPCMK.log.1009212
 The db2prereqPCMK utility found that python3-dnf-plugin-versionlock package is not installed on the system.
 ```
+<br>
 
 		If any package is missing for the prereq, you **MUST** install it.
 
