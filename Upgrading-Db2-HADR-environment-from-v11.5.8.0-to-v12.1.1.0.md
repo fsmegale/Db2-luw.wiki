@@ -191,22 +191,24 @@ db2 runstats ... //"this is strictly optional. If the current performance and ac
 
 - checking if LOGINDEXBUILD is ON on both databases (PRIMARY and STANDBY):
 
+```
 [db2inst2@malafifi1 ~]$ db2 get db cfg for sample |grep -i logindexbuild
  Log pages during index build            (LOGINDEXBUILD) = ON
 
 [db2inst3@malafifi1 ~]$ db2 get db cfg for sample |grep -i logindexbuild
  Log pages during index build            (LOGINDEXBUILD) = ON
-
+```
 
 - checking if HADR_REPLAY_DELAY is 0 on the STANDBY database:
 
-
+```
 [db2inst3@malafifi1 ~]$ db2 get db cfg for sample |grep -i hadr_replay_delay
  HADR log replay delay (seconds)     (HADR_REPLAY_DELAY) = 0
-
+```
 
 - db2pd -hadr output (PEER and CONNECTED states):
 
+```
 db2[db2inst2@malafifi1 ~]$ db2pd -d sample -hadr
 
 Database Member 0 -- Database SAMPLE -- Active -- Up 0 days 15:44:37 -- Date 2025-02-13-06.22.23.862623
@@ -255,14 +257,14 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
                       PEER_WINDOW_END = 02/13/2025 06:24:23.000000 (1739456663)
              READS_ON_STANDBY_ENABLED = N
               HADR_LAST_TAKEOVER_TIME = NULL
-
+```
 
 - db2prereqcheck. Checking if pre requirements match for Db2 itself:
 
 
 	From the installation package:
 
-
+```
 [root@malafifi1 universal]# /tmp/v12.1/universal/db2prereqcheck -v 12.1.1.0
 
 ==========================================================================
@@ -309,7 +311,7 @@ Validating "perl-Net-Ping" ...
    Package (or file) found: "perl-Net-Ping"
    Requirement matched.
 DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequisites were met.
-
+```
 
 
 - In case of automation
@@ -317,19 +319,19 @@ DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequ
 	- Pacemaker
 
 		If you will automate with Pacemaker after the upgrade, run:
-
+```
 [root@malafifi1 pcmk]# /tmp/v12.1/universal/db2/linux390/pcmk/db2prereqPCMK
 Prerequisite checking for the Pacemaker installation failed.
 For more information, check /tmp/db2prereqPCMK.log.1009212
+```
 
-
-		On this case, I am missing a package for Pacemaker:
-
+		On this case, it is missing a package for Pacemaker:
+```
 [root@malafifi1 pcmk]# cat /tmp/db2prereqPCMK.log.1009212
 The db2prereqPCMK utility found that python3-dnf-plugin-versionlock package is not installed on the system.
+```
 
-
-		If any package is missing for the prereq, you MUST install it.
+		If any package is missing for the prereq, you **MUST** install it.
 
 		In this case I won't automate with Pacemaker. The db2prereqPCMK was run just for demonstration.
 
@@ -352,14 +354,14 @@ https://www.ibm.com/docs/en/db2/12.1?topic=121-discontinued-functionality
 
 - Install Db2 v12.1:
 
-
+```
 [root@malafifi1 install]# /tmp/v12.1/universal/db2/linux390/install/db2_install -b /opt/ibm/db2/V12.1.1.0 -p SERVER -y
 ***********************************************************
 Do you want to install the DB2 pureScale Feature? [yes/no]
 no
 DB2 installation is being initialized.
 (...)
-
+```
 
 -- on the Primary
 
