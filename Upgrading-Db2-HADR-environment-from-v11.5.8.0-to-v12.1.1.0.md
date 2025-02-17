@@ -335,11 +335,11 @@ DBT3533I  The db2prereqcheck utility has confirmed that all installation prerequ
 ```
 
 
-5) In case of automation
+5) In case of automation needed:
 
 	- Pacemaker
 
-		If you will automate with Pacemaker after the upgrade, run:
+		If you will automate with Pacemaker after the upgrade, run the db2prereqPCMK:
 ```
 [root@malafifi1 pcmk]# /tmp/v12.1/universal/db2/linux390/pcmk/db2prereqPCMK
 Prerequisite checking for the Pacemaker installation failed.
@@ -435,15 +435,44 @@ DB20000I  The DEACTIVATE DATABASE command completed successfully.
 DBT5508I  The db2ckupgrade utility completed successfully. The database or databases can be upgraded.
 ```
 
+8) Remove TSA Automation
 
-7.2) Deactivate the database (if it's now already deactivated)
+ This was done as example from another Host. I will paste a link Reference here later. 
+
+ The commands were:
+
+- on Primary:
+
+```
+db2haicu -delete
+```
+
+- on standby:
+
+```
+db2haicu -delete
+```
+
+- on both hosts:
+
+Check is the TSA automation was removed:
+
+```
+lssam
+
+lsrpdomain
+```
+
+9) on Primary
+
+9.1) Deactivate the database (if it's now already deactivated)
 
 ```
 [db2inst2@malafifi1 ~]$ db2 deactivate db sample
 DB20000I  The DEACTIVATE DATABASE command completed successfully.
 ```
 
-7.3) Stop Instance
+9.2) Stop Instance
 
 ```
 [db2inst2@malafifi1 ~]$ db2stop
@@ -451,7 +480,7 @@ DB20000I  The DEACTIVATE DATABASE command completed successfully.
 SQL1064N  DB2STOP processing was successful.
 ```
 
-7.4) Upgrade the instance
+9.3) Upgrade the instance
 
 With root from the DB2 v12.1 that was installed:
 
@@ -493,17 +522,17 @@ DBI1070I  Program db2iupgrade completed successfully.
 ```
 
 
-8) on the Standby
+10) on the Standby
 
 
-8.1) Deactivate the database
+10.1) Deactivate the database
 
 ```
 [db2inst3@malafifi1 ~]$ db2 deactivate db sample
 DB20000I  The DEACTIVATE DATABASE command completed successfully.
 ```
 
-8.2) Stop the instance
+10.2) Stop the instance
 
 ```
 [db2inst3@malafifi1 ~]$ db2stop
@@ -512,7 +541,7 @@ SQL1064N  DB2STOP processing was successful.
 ```
 
 
-8.3) Upgrade the instance as root from the DB2 v12.1 that was installed
+10.3) Upgrade the instance as root from the DB2 v12.1 that was installed
 
 ```
 [root@malafifi1 ~]# /opt/ibm/db2/V12.1.1.0/instance/db2iupgrade -u db2fenc3 db2inst3
@@ -551,7 +580,7 @@ For more information see the DB2 installation log at
 DBI1070I  Program db2iupgrade completed successfully.
 ```
 
-8.4) Start de instance
+10.4) Start de instance
 
 ```
 [db2inst3@malafifi1 ~]$ db2start
@@ -566,7 +595,7 @@ obtained from your licensed product CD.
 SQL1063N  DB2START processing was successful.
 ```
 
-8.5) Upgrade the database
+10.5) Upgrade the database
 
 As instance owner:
 
@@ -581,7 +610,7 @@ if needed, monitor the upgrade with:
 db2pd -d <db_name> -hadr
 ```
 
-8.6) Apply the license
+10.6) Apply the license
 
 ```
 [db2inst3@malafifi1 v12.1]$ db2licm -a db2####.lic
@@ -590,10 +619,10 @@ LIC1402I  License added successfully.
 ```
 
 
-9) on the Primary
+11) on the Primary
 
 
-9.1) Start de instance
+11.1) Start de instance
 
 ```
 [db2inst2@malafifi1 ~]$ db2start
@@ -609,7 +638,7 @@ SQL1063N  DB2START processing was successful.
 ```
 
 
-9.2) Upgrade the database
+11.2) Upgrade the database
 
 As instance owner:
 
@@ -626,14 +655,14 @@ monitor the upgrade checking:
  - db2pd -d <db_name> -hadr
 
 
-9.3) Activate the database
+11.3) Activate the database
 
 ```
 [db2inst2@malafifi1 ~]$ db2 activate db sample
 DB20000I  The ACTIVATE DATABASE command completed successfully.
 ```
 
-9.4) Apply the license
+11.4) Apply the license
 
 ```
 [db2inst2@malafifi1 v12.1]$ db2licm -a db2#####.lic
@@ -641,7 +670,7 @@ DB20000I  The ACTIVATE DATABASE command completed successfully.
 LIC1402I  License added successfully.
 ```
 
-9.5) Rebind packages
+11.5) Rebind packages
 
 [db2inst2@malafifi1 v12.1]$ db2rbind sample  -l /tmp/primary_rebind.out
 
