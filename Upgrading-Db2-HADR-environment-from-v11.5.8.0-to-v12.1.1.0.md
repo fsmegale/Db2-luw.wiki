@@ -672,6 +672,7 @@ LIC1402I  License added successfully.
 
 11.5) Rebind packages
 
+```
 [db2inst2@malafifi1 v12.1]$ db2rbind sample  -l /tmp/primary_rebind.out
 
  Rebind done successfully for database 'SAMPLE'.
@@ -686,51 +687,51 @@ LIC1402I  License added successfully.
  Failed to rebind                                 =  0 (or more)
 
  Ending time .... Fri Feb 14 06:34:31 2025
+```
 
 
+11.6) Refresh MQTs if needed
 
-- Refresh MQTs if needed
-
-	For the MQTs:  "MQT definition involves a LIKE predicate or substring function involved in a basic predicate, need to be refreshed." - view "Post-upgrade tasks" in the References
-
-	
-
-	Took a db2look of the MQT to check if it has any Substring or LIKE in predicate:
+For the MQTs:  "MQT definition involves a LIKE predicate or substring function involved in a basic predicate, need to be refreshed." - view "Post-upgrade tasks" in the References
 
 
+Took a db2look of the MQT to check if it has any Substring or LIKE in predicate:
+
+```
 [db2inst2@malafifi1 tmp]$ db2look -d sample -e -t ADEFUSR -o ADEFUSR.db2look.out
 -- No userid was specified, db2look tries to use Environment variable USER
 -- USER is: DB2INST2
 -- The db2look utility will consider only the specified tables
 -- Creating DDL for table(s)
 -- Output is sent to file: ADEFUSR.db2look.out
+```
 
 
+Checked for those conditions:
 
-	Checked for those conditions:
-
-
+```
 [db2inst2@malafifi1 tmp]$ cat ADEFUSR.db2look.out |grep -i like
 [db2inst2@malafifi1 tmp]$ cat ADEFUSR.db2look.out |grep -i sub
 
-	
+```	
 
-	Those conditions were not matched. So, refresh is not required.
+Those conditions were not matched. So, refresh is not required.
 
-	Refreshed the MQT just as an example:
+Refreshed the MQT just as an example:
 
-
+```
 [db2inst2@malafifi1 v12.1]$ db2 refresh table ADEFUSR
 DB20000I  The SQL command completed successfully.
+```
 
 
+11.7) Upgrade Explain tables
 
-- Upgrade Explain tables
+Just a example once I didn't create the explain tables before the upgrade:
 
-	Just a example once I didn't create the explain tables before the upgrade:
-
+```
 db2exmig -d dbname -e explain_schema
-
+```
 
 ======================================
 
