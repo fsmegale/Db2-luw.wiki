@@ -339,11 +339,11 @@ So I will skip that package installation. Once again, If any package is missing 
 
 - TSA
 
-		The TSA for Linux was discontinued. 
+The TSA for Linux was discontinued. 
 
-		It's available for AIX, only.
+It's available for AIX, only.
 
-		For AIX, there is a prereqSAM. Run it and install any missing package.
+For AIX, there is a prereqSAM. Run it and install any missing package.
 
 
 Discontinued functionality in Db2 12.1
