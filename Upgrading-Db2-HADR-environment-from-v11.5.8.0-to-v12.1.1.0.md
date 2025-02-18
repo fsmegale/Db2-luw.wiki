@@ -755,6 +755,11 @@ db2 runstats ...
 
 # References:
 
+_Db2 11.5 system requirements<br>_
+_https://www.ibm.com/docs/en/db2/11.5?topic=database-system-requirements_
+
+_Db2 12.1 system requirements<br>_
+_https://www.ibm.com/docs/en/db2/12.1?topic=database-system-requirements_
 
 _Upgrade Db2 High Availability Disaster Recovery (HADR) environments<br>_
 _https://www.ibm.com/docs/en/db2/12.1?topic=udssc-upgrade-db2-high-availability-disaster-recovery-hadr-environments_
