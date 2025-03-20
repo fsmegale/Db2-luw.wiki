@@ -358,13 +358,14 @@ Full List of Resources:
 
 You may receive the following error during cluster creation depending on the version you are using:
 
+```
 [root@pacmk1 instance]# /opt/ibm/db2/V11.5/bin/db2cm -create -cluster -domain HadrPaceDomain -host pacmk1 -publicEthernet eth0 -host pacmk2 -publicEthernet eth0
 Line: 1328 Error running command:
 crm configure property stonith-enabled=false
 
 [root@pacmk1 instance]# crm status
 ERROR: Can not create ssh session from pacmk1 to pacmk1.
-
+```
 
 That is due to the following known crmsh issue:
 
