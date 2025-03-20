@@ -354,6 +354,45 @@ Full List of Resources:
   * db2_hostHADR2_eth0  (ocf::heartbeat:db2ethmon):      Started hostHADR2
 ```
 
+## Another Possible Issue during Cluster Creation
+
+You may receive the following error during cluster creation depending on the version you are using:
+
+[root@pacmk1 instance]# /opt/ibm/db2/V11.5/bin/db2cm -create -cluster -domain HadrPaceDomain -host pacmk1 -publicEthernet eth0 -host pacmk2 -publicEthernet eth0
+Line: 1328 Error running command:
+crm configure property stonith-enabled=false
+
+[root@pacmk1 instance]# crm status
+ERROR: Can not create ssh session from pacmk1 to pacmk1.
+
+
+That is due to the following known crmsh issue:
+
+_Fix: upgradeutil: support the change of path of upgrade_seq in crmsh-4.5_<br>
+_https://github.com/ClusterLabs/crmsh/pull/1212_
+
+
+The workaround for it is to execute the following in both servers:
+
+
+```
+mkdir -p /var/lib/crmsh
+echo '1.0' > /var/lib/crmsh/upgrade_seq
+```
+
+Check crm status by
+
+```
+crm -d status
+```
+
+Then delete the cluster and recreate it.
+
+```
+db2cm -delete -cluster
+db2cm -create -cluster ....
+```
+
 
 ## Creating the Instance resource
 
