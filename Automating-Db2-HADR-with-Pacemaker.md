@@ -373,7 +373,7 @@ _Fix: upgradeutil: support the change of path of upgrade_seq in crmsh-4.5_<br>
 _https://github.com/ClusterLabs/crmsh/pull/1212_
 
 
-The workaround for it is to execute the following in both servers:
+The workaround for it is to execute the following on both servers:
 
 
 ```
