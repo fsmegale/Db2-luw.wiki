@@ -800,10 +800,11 @@ _https://www.ibm.com/docs/en/db2/12.1?topic=tasks-upgrading-explain-tables_
 _Removing TSA Automation from HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Removing-TSA-Automation-from-HADR_
 
-_Unicode Collation Algorithm-based collations_
+_Unicode Collation Algorithm-based collations_<br>
 _https://www.ibm.com/docs/en/db2/12.1.0?topic=collation-unicode-algorithm-based-collations_
 
+_Upgrading databases that use unsupported UCA-based collations_<br>
 _https://www.ibm.com/docs/en/db2/12.1.0?topic=ucabc-upgrading-databases-that-use-unsupported-uca-based-collations_
-_Upgrading databases that use unsupported UCA-based collations_
+
 
 
