@@ -65,7 +65,7 @@ _Best practices for using a Unicode Collation Algorithm (UCA)-collated database<
 _https://www.ibm.com/docs/en/db2/12.1.0?topic=collations-best-practices-using-uca-collated-databases_
 
 
-- Check what are all your MQTs, because those will need to be refreshed after the upgrade:
+- Check what all your MQTs are, because those will need to be refreshed after the upgrade:
 
 "<br>
 _Refresh the data in existing materialized query tables by using the REFRESH TABLE statement._
