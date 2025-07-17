@@ -49,6 +49,17 @@ For this Test Cat it was chosen: "Upgrading Db2 servers in HADR environments wit
 
 - Ensure that applications do not connect so that no new log data is generated and the log replay position on the standby database eventually matches the log shipping position on the primary database.
 
+- Make sure you have no discontinued Collation in you database.
+
+ To check that, compare the '_Database collating sequence_' from '_db2 get db cfg_' with the ones mentioned in the following documentation.
+
+ If needed, follow the documentation steps. 
+
+Unicode Collation Algorithm-based collations
+https://www.ibm.com/docs/en/db2/12.1.0?topic=collation-unicode-algorithm-based-collations
+
+Upgrading databases that use unsupported UCA-based collations
+https://www.ibm.com/docs/en/db2/12.1.0?topic=ucabc-upgrading-databases-that-use-unsupported-uca-based-collations
 
 - Check what are all your MQTs, because those will need to be refreshed after the upgrade:
 
