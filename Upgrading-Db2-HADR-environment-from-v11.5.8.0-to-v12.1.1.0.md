@@ -55,10 +55,10 @@ For this Test Cat it was chosen: "Upgrading Db2 servers in HADR environments wit
 
  If needed, follow the documentation steps. 
 
-Unicode Collation Algorithm-based collations
+Unicode Collation Algorithm-based collations<br>
 https://www.ibm.com/docs/en/db2/12.1.0?topic=collation-unicode-algorithm-based-collations
 
-Upgrading databases that use unsupported UCA-based collations
+Upgrading databases that use unsupported UCA-based collations<br>
 https://www.ibm.com/docs/en/db2/12.1.0?topic=ucabc-upgrading-databases-that-use-unsupported-uca-based-collations
 
 - Check what are all your MQTs, because those will need to be refreshed after the upgrade:
