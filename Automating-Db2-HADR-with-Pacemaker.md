@@ -63,7 +63,7 @@ _https://www.ibm.com/support/pages/node/6841049_<br><br>
 "<br>
 _6. Optional: Create the VIP resources for the newly created database._
  
-_./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> –instance <instance_name>_<br>
+_./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
 "
 
 _Creating an HADR Db2 instance on a Pacemaker-managed Linux cluster_<br>
