@@ -66,10 +66,46 @@ _6. Optional: Create the VIP resources for the newly created database._
 _./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
 "
 
+You can also create a VIP for the Standby in case you use ROS (Reads on Stanby):
+
+_./sqllib/bin/db2cm -create -standbyVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
+
 _Creating an HADR Db2 instance on a Pacemaker-managed Linux cluster_<br>
 _https://www.ibm.com/docs/en/db2/11.5?topic=option-creating-pacemaker-managed-hadr-db2-instance_
 
+Note1:
+
+ Do NOT use an IP for the private communication of HADR with the same subnet as the host.
+
+Example:
+
+192.168.13.x (public)  - subnet 13
+192.168.14.x (private - for the HADR settings: HADR_LOCAL_HOST and HADR_REMOTE_HOST) - subnet 14
+
+In that way (with differen subnets) Pacemaker will work properly. Otherwise, you may face the following error in /var/log/pacemaker/pacemaker/log:
+
+`Dec 18 11:07:00 IPaddr2(db2_db2inst1_db2inst1_HAPACEDB-primary-VIP)[108310]: ERROR: More than 1 routes match 192.168.13.135/24. Unable to decide which route to use.`
+
+And the following from crm status (v11.5)/db2cm -status (v12.1):
+
+` * db2_db2inst1_db2inst1_HAPACEDB-primary-VIP  (ocf:heartbeat:IPaddr2):         FAILED sles-15-sp7-host1`
+  `* db2_db2inst1_db2inst1_HAPACEDB-standby-VIP  (ocf:heartbeat:IPaddr2):         FAILED sles-15-sp7-host2`
+
+`Failed Resource Actions:`
+  `* db2_db2inst1_db2inst1_HAPACEDB-standby-VIP start on sles-15-sp7-host2 returned 'error' ([findif] failed) at Thu Dec 18 09:48:22 2025 after 97ms`
+  `* db2_db2inst1_db2inst1_HAPACEDB-primary-VIP start on sles-15-sp7-host1 returned 'error' ([findif] failed) at Thu Dec 18 09:48:22 2025 after 99ms`
+
+
+Note2:
+
+ You do not need another Network Interface (eth) for the VIP.
+ Pacemaker will make the PrimaryVIP to be set in the same eth as the host IP (public IP).
+
+
 <br>
+
+
+
 
 # Environment used for the Test Case
 
@@ -335,6 +371,13 @@ Cluster created successfully.
 ```
 
 - Checking the Cluster was created:
+
+NOTE (update):
+
+crm status: for v11.5 only
+db2cm -status: for v12.1 and later
+
+_crm commands are part of crmsh that were discontinued since v12.1. _
 
 ```
 hostHADR1:/home/db2inst1/sqllib/bin # crm status
