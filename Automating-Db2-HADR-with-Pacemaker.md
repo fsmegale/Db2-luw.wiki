@@ -68,7 +68,7 @@ _./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> -instan
 
 <br>
 You can also create a VIP for the Standby in case you use ROS (Reads on Stanby):
-
+<br>
 _./sqllib/bin/db2cm -create -standbyVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
 
 _Creating an HADR Db2 instance on a Pacemaker-managed Linux cluster_<br>
