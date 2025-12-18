@@ -66,6 +66,7 @@ _6. Optional: Create the VIP resources for the newly created database._
 _./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
 "
 
+<br>
 You can also create a VIP for the Standby in case you use ROS (Reads on Stanby):
 
 _./sqllib/bin/db2cm -create -standbyVIP <IP_address> -db <database_name> -instance <instance_name>_<br>
@@ -79,7 +80,7 @@ Note1:
 
 Example:
 
-192.168.13.x (public)  - subnet 13
+192.168.13.x (public)  - subnet 13 <br>
 192.168.14.x (private - for the HADR settings: HADR_LOCAL_HOST and HADR_REMOTE_HOST) - subnet 14
 
 In that way (with differen subnets) Pacemaker will work properly. Otherwise, you may face the following error in /var/log/pacemaker/pacemaker/log:
