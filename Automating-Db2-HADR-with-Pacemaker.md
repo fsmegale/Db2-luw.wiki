@@ -67,7 +67,7 @@ _./sqllib/bin/db2cm -create -primaryVIP <IP_address> -db <database_name> -instan
 "
 
 <br>
-You can also create a VIP for the Standby in case you use ROS (Reads on Stanby):
+You can also create a VIP for the Standby in case you use ROS (Reads on Stanby):<br>
 
 <br>
 
