@@ -42,6 +42,9 @@ https://www.ibm.com/docs/en/db2/11.5?topic=component-quorum-devices-support-pace
 
 _Install and configure a QDevice quorum_<br>
 _https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum_
+***
+
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=option-install-configure-qdevice-quorum_
 
 _Testing Pacemaker qDevice Quorum with Db2 HADR_<br>
 _https://github.com/fsmegale/Db2-luw/wiki/Testing-Pacemaker-qDevice-Quorum-with-Db2-HADR_
