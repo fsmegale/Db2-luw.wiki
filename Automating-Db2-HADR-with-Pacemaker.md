@@ -821,7 +821,8 @@ ssh-copy-id root@<IP>
  The documentation followed:
 
    _Install and configure a QDevice quorum_<br>
-  _https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum_
+  _~~https://www.ibm.com/docs/hr/db2/11.5?topic=utility-install-configure-qdevice-quorum~~_
+  _https://www.ibm.com/docs/en/db2/11.5.x?topic=option-install-configure-qdevice-quorum_
 
 
  It is required to check if the Corosync is installed in the HADR nodes.
