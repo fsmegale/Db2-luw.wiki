@@ -1336,7 +1336,7 @@ SOCK_RECV_BUF_REQUESTED,ACTUAL(bytes) = 0, 131072
   - hostHADR1 has the **Standby Database** and the **lowest Pacemaker ID** (ID 1).
   - hostHADR2 has the **Primary Database** and the **highest Pacemaker ID** (ID 2).
 
- And now let's see the Conclusion of the tests
+ And now let's see the Conclusion of the tests:
  
 
 ##  Test Scope 1 Conclusion
