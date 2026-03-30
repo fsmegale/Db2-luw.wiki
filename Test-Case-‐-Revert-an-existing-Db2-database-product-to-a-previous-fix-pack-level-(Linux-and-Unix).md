@@ -13,6 +13,7 @@ host: sles-15-sp7-host1
 
 # Upgrading the instance:
 
+```
 sles-15-sp7-host1:/opt/ibm/db2/v11.5.9.CSB69673/instance # ./db2iupdt db2inst4
 DBI1446I  The db2iupdt command is running.
 
@@ -46,11 +47,12 @@ The execution completed successfully.
 
 For more information see the DB2 installation log at "/tmp/db2iupdt.log.82096".
 DBI1070I  Program db2iupdt completed successfully.
+```
 
 
 # Upgrading the database
 
-
+```
 db2inst4@sles-15-sp7-host1:~> db2updv115 -d updb
 
 
@@ -73,13 +75,14 @@ Licensed Material - Program Property of IBM
 IBM DATABASE 2 Database update to current fix pack tool
 
 db2updv115 completed successfully for database 'updb'.
-
+```
 
 
 # Rolling back the upgrade
 
 ## Checking the status
 
+```
 db2inst4@sles-15-sp7-host1:~> db2 connect to updb
 
    Database Connection Information
@@ -106,13 +109,14 @@ db2sDB20000I  The TERMINATE command completed successfully.
 db2inst4@sles-15-sp7-host1:~> db2stop
 03/30/2026 09:22:18     0   0   SQL1064N  DB2STOP processing was successful.
 SQL1064N  DB2STOP processing was successful.
-
+```
 
 ## Downgrading
 
 
 PS.: optionally it can be used the "-d" flag for debug mode (before -f).
 
+```
 sles-15-sp7-host1:/opt/ibm/db2/v11.5.9.GA/instance # ./db2iupdt -f level -u db2fenc4 db2inst4
 DBI1446I  The db2iupdt command is running.
 
@@ -146,7 +150,7 @@ The execution completed successfully.
 
 For more information see the DB2 installation log at "/tmp/db2iupdt.log.5996".
 DBI1070I  Program db2iupdt completed successfully.
-
+```
 
 
 
@@ -160,6 +164,7 @@ https://web.archive.org/web/20200813005324/https://www.ibm.com/support/pages/nod
 
  Running db2updv:
 
+```
 db2inst4@sles-15-sp7-host1:~> db2updv115 -d updb
 
 
@@ -205,7 +210,7 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID
                    s2310270807                                                                     
                                                                                                    
   1 record(s) selected.                                                                            
-                                                                                                   
+```                                                                                                   
 
 
 	We can see that the VERSION_TIMESTAMP doesn't change but the VERSIONBUILDLEVEL.
@@ -214,13 +219,13 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID
 
 
 
-References:
+# References
 
-Revert an existing Db2 database product to a previous fix pack level (Linux and Unix)
+_Revert an existing Db2 database product to a previous fix pack level (Linux and Unix)_<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=ifplu-revert-existing-db2-database-product-previous-fix-pack-level
 
-db2updv115 - Update database to version 11.5 mod pack or fix pack command
+_db2updv115 - Update database to version 11.5 mod pack or fix pack comman_<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=sc-db2updv115-update-database-version-115-mod-pack-fix-pack-command
 
-db2iupdt - Update instances command
+_db2iupdt - Update instances command_<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=commands-db2iupdt-update-instances
