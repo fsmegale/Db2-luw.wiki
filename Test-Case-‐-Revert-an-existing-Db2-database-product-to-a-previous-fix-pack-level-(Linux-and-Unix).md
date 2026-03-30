@@ -213,9 +213,9 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID
 ```                                                                                                   
 <br>
 
-	We can see that the VERSION_TIMESTAMP doesn't change but the VERSIONBUILDLEVEL.
+We can see that the VERSION_TIMESTAMP doesn't change but the VERSIONBUILDLEVEL.
 
-	The VERSIONBUILDLEVEL was special_69673 and after the revert it is s2310270807.
+The VERSIONBUILDLEVEL was special_69673 and after the revert it is s2310270807.
 
 
 
