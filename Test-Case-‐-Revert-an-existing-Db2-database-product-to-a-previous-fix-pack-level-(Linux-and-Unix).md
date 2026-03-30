@@ -211,7 +211,7 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID
                                                                                                    
   1 record(s) selected.                                                                            
 ```                                                                                                   
-
+<br>
 
 	We can see that the VERSION_TIMESTAMP doesn't change but the VERSIONBUILDLEVEL.
 
