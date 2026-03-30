@@ -159,7 +159,7 @@ DBI1070I  Program db2iupdt completed successfully.
 
   The documentation doesn't mention but it is needed to run the db2updv in the instance where the database resides now, otherwise future problem can happen like SQL0444N and crashes as reported in this old technote:
 
-75 ways to demystify DB2: #21: Techtip: Getting SQL0444N with Reason code: "6"
+_75 ways to demystify DB2: #21: Techtip: Getting SQL0444N with Reason code: "6"_<br>
 https://web.archive.org/web/20200813005324/https://www.ibm.com/support/pages/node/1141168?lang=en
 
  Running db2updv:
