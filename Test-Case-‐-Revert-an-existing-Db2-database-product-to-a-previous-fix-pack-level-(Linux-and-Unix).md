@@ -2,7 +2,7 @@ This is a quick and simple test case to revert the fix/mod pack level from a jus
 
 This isn't IBM oficial documentation despite the official documentation is followed.
 
-Environment:
+# Environment:
 
 Operation System: Linux Suse 15 SP7
 Db2 v11.5.9.0 GA (upgrade and downgrade to/from) Db2 v11.5.9.0 CSB69673
@@ -11,7 +11,7 @@ database: updb
 host: sles-15-sp7-host1
 
 
-Upgrading the instance:
+# Upgrading the instance:
 
 sles-15-sp7-host1:/opt/ibm/db2/v11.5.9.CSB69673/instance # ./db2iupdt db2inst4
 DBI1446I  The db2iupdt command is running.
@@ -48,9 +48,7 @@ For more information see the DB2 installation log at "/tmp/db2iupdt.log.82096".
 DBI1070I  Program db2iupdt completed successfully.
 
 
-
----------------------------------------------------------------
-Upgrade the database:
+# Upgrading the database
 
 
 db2inst4@sles-15-sp7-host1:~> db2updv115 -d updb
@@ -77,10 +75,10 @@ IBM DATABASE 2 Database update to current fix pack tool
 db2updv115 completed successfully for database 'updb'.
 
 
------------------------------------------------------
------------------------------------------------------
 
-Rollback:
+# Rolling back the upgrade
+
+## Checking the status
 
 db2inst4@sles-15-sp7-host1:~> db2 connect to updb
 
@@ -110,7 +108,7 @@ db2inst4@sles-15-sp7-host1:~> db2stop
 SQL1064N  DB2STOP processing was successful.
 
 
-Downgrade:
+## Downgrading
 
 
 PS.: optionally it can be used the "-d" flag for debug mode (before -f).
@@ -153,7 +151,14 @@ DBI1070I  Program db2iupdt completed successfully.
 
 
 
-The, run db2updv:
+### db2updbv
+
+  The documentation doesn't mention but it is needed to run the db2updv in the instance where the database resides now, otherwise future problem can happen like SQL0444N and crashes as reported in this old technote:
+
+75 ways to demystify DB2: #21: Techtip: Getting SQL0444N with Reason code: "6"
+https://web.archive.org/web/20200813005324/https://www.ibm.com/support/pages/node/1141168?lang=en
+
+ Running db2updv:
 
 db2inst4@sles-15-sp7-host1:~> db2updv115 -d updb
 
@@ -209,5 +214,13 @@ VERSIONNUMBER VERSION_TIMESTAMP          AUTHID
 
 
 
+References:
+
 Revert an existing Db2 database product to a previous fix pack level (Linux and Unix)
 https://www.ibm.com/docs/en/db2/11.5.x?topic=ifplu-revert-existing-db2-database-product-previous-fix-pack-level
+
+db2updv115 - Update database to version 11.5 mod pack or fix pack command
+https://www.ibm.com/docs/en/db2/11.5.x?topic=sc-db2updv115-update-database-version-115-mod-pack-fix-pack-command
+
+db2iupdt - Update instances command
+https://www.ibm.com/docs/en/db2/11.5.x?topic=commands-db2iupdt-update-instances
