@@ -138,6 +138,27 @@ MESSAGE : FCM Automatic/Dynamic Resource Adjustment (Session): 895 successfully
 But remember that those are possible messages. Maybe you will see only one type (only "Detected Client Termination", or only "AgentBreathingPoint" or just the sqkfDynamicResourceMgr::AdjustResources") of those messages in your db2diag.log.
 
 
+# How to Prevent a Connection Storm
+
+This is a really complex question.
+
+Websphere Application Server has a mechanism called Surge Protection that is controlled by two properties, surge threshold and surge creation interval (see the References section for more information).
+
+But I am never saw that configured by myself and I am not a Websphere Application Server support. But infrastructure of configured DataSources in the Websphere Application may or may not allow that protection to be configured. Talk to your Application Server team.
+
+Anyway, that Surge Protection or some configuration in the Application Server would prevent a Connection Storm.
+
+## What about the Database Server?
+
+But best practices performance (that includes the application consuming the database) will help to prevent the Connection Storm.
+
+Remember that Something must goes slow to trigger a Connection Storm.
+If WAS (Websphere Application Server) is good, database is good but the application. Then a storm may happen. If those are good by the Network. Again, storm may happen... You got it..
+
+# How to make the Db2 Database resilient to the Connection Storm?
+
+
+gerhehteht
 
 <br>
 
@@ -164,7 +185,7 @@ _https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous_
 _Connection pool settings<br>_
 _https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings_
 
-_Connection pool advanced settings<br>_
+_Connection pool advanced settings - Surge Protection<br>_
 _https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-advanced-settings_
 
 
