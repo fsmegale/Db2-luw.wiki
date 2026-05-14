@@ -1,7 +1,7 @@
 
 # Introduction
 
-Connection Storms may happen in any relational database. Here we will be more specific about Db2.
+Connection Storms may happen in any relational database. Here I will be more specific about Db2.
 
 The intention of this post is to add information about:
 
@@ -11,7 +11,7 @@ The intention of this post is to add information about:
  
 # What is a Connection Storm?
 
-There are articles about Connection Storm in the internet. I am referencing on in Reference section for more information about the Behavior.
+There are articles about Connection Storm in the internet. I am referencing one in Reference section for more information about the Behavior.
 
 But, a breath about what Connection Storm is:
 
@@ -27,7 +27,7 @@ Connection Storm may be summarized in few phases:
 
 2- The slowdown in some of the mentioned layers make the Application Server to terminate the connection and open a new connection with the same request that was slow before.
 
-3- The first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those process gets CPUs.
+3- The first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those processes gets CPU.
 
 4- That behavior becomes a loop. Actually, much more like a snow ball where things gets worst each second:
 
@@ -45,7 +45,7 @@ Actually, let's talk about a more specific database: Db2 Server.
 
 
 When a connection comes to the Db2 database a daemon called db2ckpwd is called.
-
+## ## 
 That is the daemon responsible to talk to the Operation System to authenticate the user/password. That causes CPU use.
 
 Let's add, for example, a bad query/UOW (Unit of Work) consuming CPU by the App. Server request.
@@ -55,17 +55,17 @@ Add a rollback to that bad UOW caused by the App. Server terminating the connect
 Now, add the App. Server sending several New Connections, making the daemons (that are limited - default: 3) to consume CPU, sending the same bad transaction (consuming CPU), terminating those transactions (consuming CPU), and then sending even more connections and making all of that again.
 
 
-Possible Results/Symptoms in the Database Server:
+## ## Possible Results/Symptoms in the Database Server
 
 - entire Server hang 
-- very very slow down in entire server
+- very very slowdown in entire server
 - CPU topped 100%
 - Load Average more than 100%
 
 
 # How to diagnose a Connection Storm?
 
-After your server came back, that means.. If you got a Connection Storm your Database Server had a very very slow down or hang. So, you will start a RCA (Root Cause Analysis) with the Server working (out of the Connection Storm).
+After your server came back, that means.. If you got a Connection Storm your Database Server had a very very slowdown or hang. So, you will start a RCA (Root Cause Analysis) with the Server working (out of the Connection Storm).
 
 So, after your server came back you need to check the Connection history. Maybe from DMC (Now, Db2 Genius) graphs or maybe any monitoring you have.
 
@@ -192,7 +192,7 @@ All of those makes sense...
 
 But I saw Db2 Servers getting very very slow with CPU 100% and Load Average more than 100% during a Connection Storm, preventing DBAs to run commands in the server.
 
-What really helped?
+## ## What really helped?
 
 The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU was after enabling User Authentication Cache (see documentation about in the Reference sections).
 
