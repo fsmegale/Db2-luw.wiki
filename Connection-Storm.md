@@ -232,7 +232,7 @@ We see Idle CPU. CPU gets topped:
 
 
 
-Average time each application spent to get their 1.000 connections: 24.2 seconds
+Average time each application spent to get their 1.000 connections: 24.2 seconds<br<
 Max time an application spent to get its 1.000 connections: 27.4 seconds
 
 <img width="790" height="569" alt="image" src="https://github.com/user-attachments/assets/f8eca011-1350-447f-bc23-15f32de55395" />
@@ -246,7 +246,7 @@ We see Idle CPU. CPU gets topped too. But for shorter time:
 <img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/513b690e-be78-4a63-93b4-098d94a09e0f" />
 
 
-Average time each application spent to get their 1.000 connections: 10.2 seconds
+Average time each application spent to get their 1.000 connections: 10.2 seconds<br>
 Max time an application spent to get its 1.000 connections: 10.9 seconds
 
 <img width="677" height="484" alt="image" src="https://github.com/user-attachments/assets/e34707ee-21e2-4dfa-8bc1-aa5c0bc50985" />
