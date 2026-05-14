@@ -74,12 +74,17 @@ So, after your server came back you need to check the Connection history. Maybe 
 A graph like this is a clear Connection Storm:
 
 <img width="799" height="463" alt="image" src="https://github.com/user-attachments/assets/15edc6f3-1f36-4bd0-88a5-3983c8f0fc0e" />
+<br>
 
+aasfsdvsvf
  
 
 
 
-References:
+
+
+<br<
+# References:
 
 Beware of Connection Storm
 https://www.ibm.com/support/pages/beware-connection-storm
