@@ -45,7 +45,7 @@ Actually, let's talk about a more specific database: Db2 Server.
 
 
 When a connection comes to the Db2 database a daemon called db2ckpwd is called.
-## ## 
+
 That is the daemon responsible to talk to the Operation System to authenticate the user/password. That causes CPU use.
 
 Let's add, for example, a bad query/UOW (Unit of Work) consuming CPU by the App. Server request.
