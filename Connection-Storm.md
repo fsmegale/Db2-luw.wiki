@@ -63,6 +63,8 @@ Possible Results/Symptoms in the Database Server:
 
 - entire Server hang 
 - very very slow down in entire server
+- CPU topped 100%
+- Load Average more than 100%
 
 
 # How to diagnose a Connection Storm?
@@ -146,7 +148,7 @@ Websphere Application Server has a mechanism called Surge Protection that is con
 
 But I am never saw that configured by myself and I am not a Websphere Application Server support. But infrastructure of configured DataSources in the Websphere Application may or may not allow that protection to be configured. Talk to your Application Server team.
 
-Anyway, that Surge Protection or some configuration in the Application Server would prevent a Connection Storm.
+Anyway, that Surge Protection or some configuration like tuning Connection Pool in the Application Server would prevent a Connection Storm.
 
 ## What about the Database Server?
 
@@ -158,7 +160,65 @@ If WAS (Websphere Application Server) is good, database is good but the applicat
 # How to make the Db2 Database resilient to the Connection Storm?
 
 
-gerhehteht
+For a while what I've been seeing implemented was:
+
+- to increase DB2_NUM_CKPW_DAEMONS.
+
+The default is 3. Usually increased to 10, 20 or even 30.
+That makes more db2ckpwd daemons to be created. It makes sense to increase it once the documentation (see Reference section) says:
+
+"
+_Increasing the setting for DB2_NUM_CKPW_DAEMONS can decrease the time required to establish a database connection, but this is only effective in scenarios where many connections are being made simultaneously and where authentication is expensive._
+"
+
+- limit MAXAPPLS and MAX_CONNECTIONS database configurarion
+
+That is to limit the number of applications and connections. Makes sense...
+
+- Use WLM (Workload Manager)
+
+Configure, for example, the following in WLM:
+
+• CONCURRENTDBCOORDACTIVITES
+Controls the number of concurrent activities that can run on the
+database at a time
+
+• UOWTOTALTIME
+Specifies the maximum amount of time that a unit of work may spend
+in the DB2 engine. Minimum time unit – 10 secs (9.7FP6+), 1 min for
+earlier versions
+
+• ACTIVITYTOTALTIME
+Specifies the maximum amount of time the data server can spend on
+an activity. Granularity – 10 secs (9.7FP5+), 1 min for earlier versions
+
+All of those makes sense...
+
+But I saw Db2 Servers getting very very slow with CPU 100% and Load Average more than 100% during a Connection Storm, preventing DBAs to run commands in the server.
+
+What really helped?
+
+The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU was after enabling User Authentication Cache (see documentation about in the Reference sections).
+
+With the Cache enabled there is (not for a first action at least) a need to increase the db2ckpwd daemons (DB2_NUM_CKPW_DAEMONS) once those will not be used when the authentication is cached.
+
+So no CPU is used for authentication during the storm. The authentication seems to be worst in such event.
+
+The Cache is enabled with AUTHN_CACHE_USERS and AUTHN_CACHE_DURATION  (db cfg).
+
+It is a online change. Let's say you would cache 1000 users for 24 hours. It will be:
+
+```
+db2 update db cfg using AUTHN_CACHE_USERS 1000  IMMEDIATE
+db2 update db cfg using AUTHN_CACHE_DURATION 1440 IMMEDIATE
+```
+
+With that configuration I saw a Db2 Server during a Connection Storm working fine. And the graphs shows the Total Connections increasing when the 
+Authentication Time was decreasing:
+
+
+
+
 
 <br>
 
@@ -181,6 +241,12 @@ _https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentic
 
 _DB2_NUM_CKPW_DAEMONS<br>_
 _https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous_
+
+_max_connections - Maximum number of client connections configuration parameter<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=parameters-max-connections-maximum-number-client-connections_
+
+_maxappls - Maximum number of active applications configuration parameter<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=parameters-maxappls-maximum-number-active-applications_
 
 _Connection pool settings<br>_
 _https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings_
