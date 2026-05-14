@@ -198,7 +198,7 @@ The only Connection Storm event I saw where the Db2 Server got resilient, that m
 
 With the Cache enabled there is (not for a first action at least) a need to increase the db2ckpwd daemons (DB2_NUM_CKPW_DAEMONS) once those will not be used when the authentication is cached.
 
-So no CPU is used for authentication during the storm. The authentication seems to be worst in such event.
+So no CPU is used for authentication during the storm. The authentication seems to be worst in such event with no cached users.
 
 The Cache is enabled with AUTHN_CACHE_USERS and AUTHN_CACHE_DURATION  (db cfg).
 
