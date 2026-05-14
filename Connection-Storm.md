@@ -110,7 +110,20 @@ RETCODE : ZRC=0x00000036=54
 ```
 
 
-bbdfbdf
+So you can grep your db2diag.log to count those messages in a short time (some minutes). Lots of those messages in short time indicates a Connection Storm.
+
+Example about to grep:
+
+```
+db2diag -t 2026-03-10-03.20:2026-03-10-03.28  | grep  -i "AgentBreathingPoint" |wc -l  
+```
+
+```
+db2diag -t 2026-03-10-03.20:2026-03-10-03.28 | grep -i "Detected client termination" |wc -l  
+```
+
+
+
 
 
 <br>
