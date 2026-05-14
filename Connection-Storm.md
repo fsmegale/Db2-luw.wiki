@@ -223,6 +223,8 @@ Now, a test in a test environment:
 Db2 v12.1.3.0
 Linux
 4 java application opening 1000 connections each (total: 4.000 connections)
+The host was doing nothing else.
+The java application was build to open connections, only.
 
 ## NO Cache
 
