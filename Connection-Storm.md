@@ -88,29 +88,28 @@ aasfsdvsvf
 
 # References:
 
-Beware of Connection Storm
+Beware of Connection Storm<br>
 https://www.ibm.com/support/pages/beware-connection-storm
 
-"Detected client termination" in db2diag.log file.
+"Detected client termination" in db2diag.log file.<br>
 https://www.ibm.com/support/pages/detected-client-termination-db2diaglog-file
 
-Authentication and group cache
+Authentication and group cache<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=details-authentication-group-cache
 
-authn_cache_users - Authentication cache users configuration parameter
+authn_cache_users - Authentication cache users configuration parameter<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-users-authentication-cache-users-configuration-parameter
 
-authn_cache_duration - Authentication cache duration configuration parameter
+authn_cache_duration - Authentication cache duration configuration parameter<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentication-cache-duration-configuration-parameter
 
-DB2_NUM_CKPW_DAEMONS
+DB2_NUM_CKPW_DAEMONS<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous
 
-
-Connection pool settings
+Connection pool settings<br>
 https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings
 
-Connection pool advanced settings
+Connection pool advanced settings<br>
 https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-advanced-settings
 
 
