@@ -196,6 +196,8 @@ But I saw Db2 Servers getting very very slow with CPU 100% and Load Average more
 
 The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU was after enabling User Authentication Cache (see documentation about in the Reference sections).
 
+Note* : Authentication Cache is available since Db2 v11.5.3.0
+
 With the Cache enabled there is (not for a first action at least) a need to increase the db2ckpwd daemons (DB2_NUM_CKPW_DAEMONS) once those will not be used when the authentication is cached.
 
 So no CPU is used for authentication during the storm. The authentication seems to be worst in such event with no cached users.
