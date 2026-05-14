@@ -55,7 +55,7 @@ Add a rollback to that bad UOW caused by the App. Server terminating the connect
 Now, add the App. Server sending several New Connections, making the daemons (that are limited - default: 3) to consume CPU, sending the same bad transaction (consuming CPU), terminating those transactions (consuming CPU), and then sending even more connections and making all of that again.
 
 
-## ## Possible Results/Symptoms in the Database Server
+## Possible Results/Symptoms in the Database Server
 
 - entire Server hang 
 - very very slowdown in entire server
