@@ -228,8 +228,8 @@ The java application was build to open connections, only.
 
 ## NO Cache
 
-The output below is from sa.
-We see Idle CPU column in the very right side.
+The output below is from sar.<br>
+We see Idle CPU column in the very right side.<br>
 CPU gets topped:
 
 <img width="567" height="547" alt="image" src="https://github.com/user-attachments/assets/f92e3fc1-5304-43f9-85f6-33f814f1207b" />
