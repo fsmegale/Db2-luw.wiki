@@ -122,7 +122,20 @@ db2diag -t 2026-03-10-03.20:2026-03-10-03.28  | grep  -i "AgentBreathingPoint"
 db2diag -t 2026-03-10-03.20:2026-03-10-03.28 | grep -i "Detected client termination" |wc -l  
 ```
 
+Another possible message is this one, indicating the connections increased (see the last row "New Total").
 
+```
+2025-05-09-15.43.31.566822-180 I439866318A457       LEVEL: Warning
+PID     : 7304                 TID : 4395865467072  PROC : db2sysc 0
+INSTANCE: db2inst1             NODE : 000
+HOSTNAME: XXXXXXXX
+EDUID   : 18                   EDUNAME: db2tcpcm 0
+FUNCTION: DB2 UDB, fast comm manager, sqkfDynamicResourceMgr::AdjustResources, probe:175
+MESSAGE : FCM Automatic/Dynamic Resource Adjustment (Session): 895 successfully
+          allocated. New total is 3580
+```
+
+But remember that those are possible messages. Maybe you will see only one type (only "Detected Client Termination", or only "AgentBreathingPoint" or just the sqkfDynamicResourceMgr::AdjustResources") of those messages in your db2diag.log.
 
 
 
