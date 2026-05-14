@@ -192,7 +192,7 @@ All of those makes sense...
 
 But I saw Db2 Servers getting very very slow with CPU 100% and Load Average more than 100% during a Connection Storm, preventing DBAs to run commands in the server.
 
-## ## What really helped?
+## What really helped?
 
 The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU was after enabling User Authentication Cache (see documentation about in the Reference sections).
 
