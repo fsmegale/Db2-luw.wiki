@@ -94,11 +94,23 @@ DATA #1 : Hexdump, 2 bytes
 0x00007FD9EF7F6748 : 3600
 ```
 
+Also, it may log messages with function AgentBreathingPoint, like this:
 
 
-svvsv
+```
+2021-06-07-16.35.03.960357-180 I130974058A552       LEVEL: Error
+PID     : 44389                TID : 4327502506256  PROC : db2sysc 0
+INSTANCE: db2inst1             NODE : 000           DB   : XXXXXXX
+APPHDL  : 0-28469              APPID: XX.XX.XX.XX.46374.210627173418
+AUTHID  : XXXXXX               HOSTNAME: XXXXXXXX
+EDUID   : 25871                EDUNAME: db2agent (XXXXXXX) 0
+FUNCTION: DB2 UDB, base sys utilities, sqeAgent::AgentBreathingPoint, probe:10
+CALLED  : DB2 UDB, common communication, sqlcctest
+RETCODE : ZRC=0x00000036=54
+```
 
 
+bbdfbdf
 
 
 <br>
