@@ -11,13 +11,13 @@ The intention of this post is to add information about:
  
 # What is a Connection Storm?
 
-There are articles about Connection Storm in the internet. I am referencing one in Reference section for more information about the Behavior.
+There are many articles about Connection Storm in the internet. I am referencing one in Reference section for more information about the Behavior.
 
 But, a breath about what Connection Storm is:
 
 ## The short answer 
 
-It is when in fact the database suddenly gets a lot of connection in a very few time. Let's say it went from 300 connections to 3000 in 5 minutes.
+It is when in fact the database suddenly gets a lot of connection in a very short time. Let's say it went from 300 connections to 3000 in 5 minutes.
 
 ## A more complete answer
 
