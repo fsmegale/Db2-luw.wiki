@@ -222,6 +222,7 @@ You can monitor the Authentication Cache with the following queries:
 
 - Cache Hit Ratio:
 
+```
 SELECT 
     authn_cache_lookups, 
     authn_cache_hits,
@@ -231,7 +232,7 @@ SELECT
         ELSE 0 
     END AS cache_hit_ratio
 FROM TABLE(MON_GET_DATABASE(-2));
-
+```
 
 - Check Connect and Authentication Time
 
