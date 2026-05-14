@@ -1,8 +1,4 @@
 
-++++++++++++++++++
-UNDER CONSTRUCTION
-++++++++++++++++++
-
 # Introduction
 
 Connection Storms may happen in any relational database. Here we will be more specific about Db2.
@@ -171,7 +167,7 @@ That makes more db2ckpwd daemons to be created. It makes sense to increase it on
 _Increasing the setting for DB2_NUM_CKPW_DAEMONS can decrease the time required to establish a database connection, but this is only effective in scenarios where many connections are being made simultaneously and where authentication is expensive._
 "
 
-- limit MAXAPPLS and MAX_CONNECTIONS database configurarion
+- limit MAXAPPLS and MAX_CONNECTIONS database configuration
 
 That is to limit the number of applications and connections. Makes sense...
 
@@ -285,7 +281,7 @@ WITH UR;
 Conclusion
 
 
-Connection Storm may happen. Your team (DBAs, Application Developers, Application Server Administrators, Networks Administratos, Operation System Administrators) should work together for Performance Best Practices being in use.
+Connection Storm may happen. Your team (DBAs, Application Developers, Application Server Administrators, Networks Administrators, Operation System Administrators) should work together for Performance Best Practices being in use.
 
 Once there are so many layers involved, DBA should try to make the database more resilient to Connection Storm.
 
