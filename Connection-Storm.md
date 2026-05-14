@@ -214,7 +214,7 @@ db2 update db cfg using AUTHN_CACHE_DURATION 1440 IMMEDIATE
 ```
 
 With that configuration I saw a Db2 Server during a Connection Storm working fine. And the graphs shows the Total Connections increasing when the 
-Authentication Time was decreasing:
+Authentication Time was decreasing (AVG_CONNECT_REQUEST_TIME is milliseconds):
 
 <img width="555" height="634" alt="image" src="https://github.com/user-attachments/assets/312b793a-ed18-41ac-a0ba-fd3bd303139d" />
 
@@ -282,6 +282,16 @@ WITH UR;
 ```
 
 
+Conclusion
+
+
+Connection Storm may happen. Your team (DBAs, Application Developers, Application Server Administrators, Networks Administratos, Operation System Administrators) should work together for Performance Best Practices being in use.
+
+Once there are so many layers involved, DBA should try to make the database more resilient to Connection Storm.
+
+A good (and easy) way to try to reach that is enabling the Authentication Cache.
+
+It is a Gold Bullet? There are several configurations and environments but it should help for sure.
 
 
 <br>
