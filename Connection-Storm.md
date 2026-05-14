@@ -88,23 +88,23 @@ aasfsdvsvf
 
 # References:
 
-Beware of Connection Storm<br>
-https://www.ibm.com/support/pages/beware-connection-storm
+_Beware of Connection Storm<br>_
+_https://www.ibm.com/support/pages/beware-connection-storm_
 
-"Detected client termination" in db2diag.log file.<br>
-https://www.ibm.com/support/pages/detected-client-termination-db2diaglog-file
+_"Detected client termination" in db2diag.log file.<br>_
+_https://www.ibm.com/support/pages/detected-client-termination-db2diaglog-file_
 
-Authentication and group cache<br>
-https://www.ibm.com/docs/en/db2/11.5.x?topic=details-authentication-group-cache
+_Authentication and group cache<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=details-authentication-group-cache_
 
-authn_cache_users - Authentication cache users configuration parameter<br>
-https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-users-authentication-cache-users-configuration-parameter
+_authn_cache_users - Authentication cache users configuration parameter<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-users-authentication-cache-users-configuration-parameter_
 
-authn_cache_duration - Authentication cache duration configuration parameter<br>
-https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentication-cache-duration-configuration-parameter
+_authn_cache_duration - Authentication cache duration configuration parameter<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentication-cache-duration-configuration-parameter_
 
-DB2_NUM_CKPW_DAEMONS<br>
-https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous
+_DB2_NUM_CKPW_DAEMONS<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous_
 
 _Connection pool settings<br>_
 _https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings_
