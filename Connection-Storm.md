@@ -216,6 +216,28 @@ db2 update db cfg using AUTHN_CACHE_DURATION 1440 IMMEDIATE
 With that configuration I saw a Db2 Server during a Connection Storm working fine. And the graphs shows the Total Connections increasing when the 
 Authentication Time was decreasing:
 
+<img width="555" height="634" alt="image" src="https://github.com/user-attachments/assets/312b793a-ed18-41ac-a0ba-fd3bd303139d" />
+
+<br>
+<br>
+<br>
+
+You can monitor the Authentication Cache with the following queries:
+
+- Cache Hit Ratio:
+
+SELECT 
+    authn_cache_lookups, 
+    authn_cache_hits,
+    CASE 
+        WHEN authn_cache_lookups > 0 
+        THEN (CAST(authn_cache_hits AS FLOAT) / authn_cache_lookups) * 100 
+        ELSE 0 
+    END AS cache_hit_ratio
+FROM TABLE(MON_GET_DATABASE(-2));
+
+
+- 
 
 
 
