@@ -224,12 +224,38 @@ Db2 v12.1.3.0
 Linux
 4 java application opening 1000 connections each (total: 4.000 connections)
 
-NO Cache
+## NO Cache
 
 We see Idle CPU. CPU gets topped:
 
 <img width="625" height="605" alt="image" src="https://github.com/user-attachments/assets/595019b6-5926-45c2-b94a-6804dafa67c2" />
-<img width="625" height="605" alt="image" src="https://github.com/user-attachments/assets/595019b6-5926-45c2-b94a-6804dafa67c2" />
+
+
+Average time each application spent to get their 1.000 connections: 24.2 seconds
+Max time an application spent to get its 1.000 connections: 27.4 seconds
+
+<img width="790" height="569" alt="image" src="https://github.com/user-attachments/assets/f8eca011-1350-447f-bc23-15f32de55395" />
+
+
+## Cache Enabled
+
+We see Idle CPU. CPU gets topped too. But for shorter time:
+
+
+<img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/513b690e-be78-4a63-93b4-098d94a09e0f" />
+
+
+Average time each application spent to get their 1.000 connections: 10.2 seconds
+Max time an application spent to get its 1.000 connections: 10.9 seconds
+
+<img width="677" height="484" alt="image" src="https://github.com/user-attachments/assets/e34707ee-21e2-4dfa-8bc1-aa5c0bc50985" />
+
+
+
+## Comparing
+
+<img width="686" height="74" alt="image" src="https://github.com/user-attachments/assets/fb52514f-be11-4914-a1f0-ad0c5662acf5" />
+
 
 
 # # How to monitor Authentication/Connections?
