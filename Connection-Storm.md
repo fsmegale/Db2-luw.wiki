@@ -17,7 +17,7 @@ But, a breath about what Connection Storm is:
 
 ## The short answer 
 
-It is when in fact the database suddenly gets a lot of connection in a very few time. Let's say it won't from 300 connections to 3000 in 5 minutes.
+It is when in fact the database suddenly gets a lot of connection in a very few time. Let's say it went from 300 connections to 3000 in 5 minutes.
 
 ## A more complete answer
 
