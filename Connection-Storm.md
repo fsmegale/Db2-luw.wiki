@@ -106,11 +106,11 @@ https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentica
 DB2_NUM_CKPW_DAEMONS<br>
 https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous
 
-Connection pool settings<br>
-https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings
+_Connection pool settings<br>_
+_https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-settings_
 
-Connection pool advanced settings<br>
-https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-advanced-settings
+_Connection pool advanced settings<br>_
+_https://www.ibm.com/docs/en/was-nd/8.5.5?topic=applications-connection-pool-advanced-settings_
 
 
 
