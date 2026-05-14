@@ -81,16 +81,16 @@ If you don't have such monitoring (you should), you can go to db2diag.log.
 
 Remember App. Server may terminate the connections? That logs to the db2diag.log like this:
 
-2012-10-07-03.31.44.543149+480 I560509E538 LEVEL: Error
-PID : 2160 TID : 140574002767616PROC : db2sysc
-INSTANCE: db2inst1 NODE : 000 DB : SAMPLE
-APPHDL : 0-4510 APPID: XX.XX.XX.XX.2286.121006192634
-AUTHID : DB2INST1
-EDUID : 570 EDUNAME: db2agent (SAMPLE)
-FUNCTION: DB2 UDB, common communication, sqlcctcptest, probe:11
-MESSAGE : Detected client termination
-DATA #1 : Hexdump, 2 bytes
-0x00007FD9EF7F6748 : 3600
+2012-10-07-03.31.44.543149+480 I560509E538 LEVEL: Error<br>
+PID : 2160 TID : 140574002767616PROC : db2sysc<br>
+INSTANCE: db2inst1 NODE : 000 DB : SAMPLE<br>
+APPHDL : 0-4510 APPID: XX.XX.XX.XX.2286.121006192634<br>
+AUTHID : DB2INST1<br>
+EDUID : 570 EDUNAME: db2agent (SAMPLE)<br>
+FUNCTION: DB2 UDB, common communication, sqlcctcptest, probe:11<br>
+MESSAGE : Detected client termination<br>
+DATA #1 : Hexdump, 2 bytes<br>
+0x00007FD9EF7F6748 : 3600<br>
 
 
 
