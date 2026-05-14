@@ -237,9 +237,12 @@ SELECT
 FROM TABLE(MON_GET_DATABASE(-2));
 
 
-- 
+- Check Connect and Authentication Time
 
 
+Whit this query you can see the benefits of the cache. You can get some outputs of it before and after enabling the cache to compare. 
+
+```
 WITH
 CONN_LIST AS (
     SELECT
@@ -276,6 +279,7 @@ WHERE 1 = 1
 --ORDER BY AUTH_WAIT_S DESC
 FETCH FIRST 6000 ROWS ONLY
 WITH UR;
+```
 
 
 
@@ -301,6 +305,9 @@ _https://www.ibm.com/docs/en/db2/11.5.x?topic=dcp-authn-cache-duration-authentic
 
 _DB2_NUM_CKPW_DAEMONS<br>_
 _https://www.ibm.com/docs/en/db2/11.5.x?topic=variables-miscellaneous_
+
+_MON_GET_CONNECTION table function - Get connection metrics<br>_
+_https://www.ibm.com/docs/en/db2/11.5.x?topic=routines-mon-get-connection-get-connection-metrics_
 
 _max_connections - Maximum number of client connections configuration parameter<br>_
 _https://www.ibm.com/docs/en/db2/11.5.x?topic=parameters-max-connections-maximum-number-client-connections_
