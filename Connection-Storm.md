@@ -17,7 +17,7 @@ But, a breath about what Connection Storm is:
 
 ## The short answer 
 
-It is when in fact the database suddenly gets a lot of connection in a very short time. Let's say it went from 300 connections to 3000 in 5 minutes.
+It is when in fact the database suddenly gets a lot of connection in a very short time. Let's say it went from 300 connections to 3000 in 5 minutes or even few seconds.
 
 ## A more complete answer
 
@@ -27,7 +27,7 @@ Connection Storm may be summarized in few phases:
 
 2- The slowdown in some of the mentioned layers make the Application Server to terminate the connection and open a new connection with the same request that was slow before.
 
-3- The first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those processes gets CPU.
+3- The first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those processes gets CPU. But Application Server keeps opening more connections then terminating those. That also causes the Connection Pool from the Application Sever to get full.
 
 4- That behavior becomes a loop. Actually, much more like a snow ball where things gets worst each second:
 
