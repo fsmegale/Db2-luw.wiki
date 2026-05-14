@@ -32,7 +32,7 @@ Connection Storm may be summarized in few phases:
 4- That behavior becomes a loop. Actually, much more like a snow ball where things gets worst each second:
 
 - the App. Server opens a connection to the database
-- the slow down makes the request to not answer in time to the App. Server
+- the slowdown makes the request to not answer in time to the App. Server
 - App. Server terminates the connection
 - App. Server opens a new connection with the same request as the first connection that was terminated
 - This time it could be now processing 2 connections in the database (the one terminated and the new one just opened)
