@@ -151,7 +151,7 @@ Anyway, that Surge Protection or some configuration like tuning Connection Pool 
 Best practices performance (that includes the application consuming the database) will help to prevent the Connection Storm.
 
 Remember that Something must goes slow to trigger a Connection Storm.
-If WAS (Websphere Application Server) is good, database is good but the application. Then a storm may happen. If those are good by the Network. Again, storm may happen... You got it..
+If WAS (Websphere Application Server) is good, database is good but the application. Then a storm may happen. If those are good but the Network. Again, storm may happen... You got it..
 
 # How to make the Db2 Database resilient to the Connection Storm?
 
