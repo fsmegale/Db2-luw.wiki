@@ -228,7 +228,8 @@ Linux
 
 We see Idle CPU. CPU gets topped:
 
-<img width="625" height="605" alt="image" src="https://github.com/user-attachments/assets/595019b6-5926-45c2-b94a-6804dafa67c2" />
+<img width="567" height="547" alt="image" src="https://github.com/user-attachments/assets/f92e3fc1-5304-43f9-85f6-33f814f1207b" />
+
 
 
 Average time each application spent to get their 1.000 connections: 24.2 seconds
