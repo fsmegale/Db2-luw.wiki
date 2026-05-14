@@ -240,10 +240,11 @@ Max time an application spent to get its 1.000 connections: 27.4 seconds
 
 ## Cache Enabled
 
-We see Idle CPU. CPU gets topped too. But for shorter time:
+We see Idle CPU. CPU gets topped too. It is for shorter time:
 
 
-<img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/513b690e-be78-4a63-93b4-098d94a09e0f" />
+<img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/bf0aaa75-33d9-498b-9295-8effcaa5ba3c" />
+
 
 
 Average time each application spent to get their 1.000 connections: 10.2 seconds<br>
@@ -259,7 +260,7 @@ Max time an application spent to get its 1.000 connections: 10.9 seconds
 
 
 
-# # How to monitor Authentication/Connections?
+# How to monitor Authentication/Connections?
 
 You can monitor the Authentication Cache with the following queries:
 
@@ -325,14 +326,17 @@ WITH UR;
 # Conclusion
 
 
-Connection Storm may happen. Your team (DBAs, Application Developers, Application Server Administrators, Networks Administrators, Operation System Administrators) should work together for Performance Best Practices being in use.
+Connection Storm may happen and it will impact the environment anyway. 
 
-Once there are so many layers involved, DBA should try to make the database more resilient to Connection Storm.
+Your team (DBAs, Application Developers, Application Server Administrators, Networks Administrators, Operation System Administrators) should work together for Performance Best Practices being in use.
+
+Once there are so many layers involved, DBA should try to make the database more resilient to Connection Storm. That will avoid is most cases the system to hang and allow DBAs to take actions with application/application server team to reestablish the system.
 
 A good (and easy) way to try to reach that is enabling the Authentication Cache.
 
-It is a Gold Bullet? There are several configurations and environments but it should help for sure.
+It is a Gold Bullet? There are several configurations and environments but it should help.
 
+The RCA for the Connection Storm should be investigated to prevent it to happen again in that way again.
 
 <br>
 
