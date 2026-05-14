@@ -216,7 +216,23 @@ Authentication Time was decreasing (AVG_CONNECT_REQUEST_TIME is milliseconds):
 
 <br>
 <br>
-<br>
+That graph is from a Production system - Real Word, with Db2 v11.5.9.0 Linux.
+
+Now, a test in a test environment:
+
+Db2 v12.1.3.0
+Linux
+4 java application opening 1000 connections each (total: 4.000 connections)
+
+NO Cache
+
+We see Idle CPU. CPU gets topped:
+
+<img width="625" height="605" alt="image" src="https://github.com/user-attachments/assets/595019b6-5926-45c2-b94a-6804dafa67c2" />
+<img width="625" height="605" alt="image" src="https://github.com/user-attachments/assets/595019b6-5926-45c2-b94a-6804dafa67c2" />
+
+
+# # How to monitor Authentication/Connections?
 
 You can monitor the Authentication Cache with the following queries:
 
