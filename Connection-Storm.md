@@ -234,7 +234,6 @@ The output below is from sar.<br>
 We see Idle CPU column in the very right side.<br>
 CPU gets topped:
 
-<img width="647" height="917" alt="image" src="https://github.com/user-attachments/assets/f6d45426-70ae-44e4-ab67-d578bb43ba52" />
 <img width="647" height="1076" alt="image" src="https://github.com/user-attachments/assets/80f5e219-3610-419a-9a03-3e97e9c0bddf" />
 
 
