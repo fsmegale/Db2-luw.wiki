@@ -238,8 +238,8 @@ CPU gets topped:
 
 
 
-Average time each application spent to get their 1.000 connections: 58.8 seconds<br>
-Max time an application spent to get its 1.000 connections: 58.1 seconds
+Average time each application spent to get their 1.000 connections: 58.1 seconds<br>
+Max time an application spent to get its 1.000 connections: 58.8 seconds
 
 
 <img width="699" height="552" alt="image" src="https://github.com/user-attachments/assets/95067999-03e7-4531-833b-78fa266b3dc8" />
