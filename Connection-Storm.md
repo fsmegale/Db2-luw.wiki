@@ -346,13 +346,13 @@ Output example with Cache Enabled:
 # Conclusion
 
 
-Connection Storm may happen and it will impact the environment anyway. 
+Connection Storm may happen and it will impact the environment anyway, but there are actions DBA may take to make the Database more resilient during this kind of event.
 
 Your team (DBAs, Application Developers, Application Server Administrators, Networks Administrators, Operation System Administrators) should work together for Performance Best Practices being in use.
 
 Once there are so many layers involved, DBA should try to make the database more resilient to Connection Storm. That will avoid is most cases the system to hang and allow DBAs to take actions with application/application server team to reestablish the system.
 
-A good (and easy) way to try to reach that is enabling the Authentication Cache.
+A good (and easy) way to try to make database more resilient to Connection Storms is enabling the Authentication Cache.
 
 It is a Gold Bullet? There are several configurations and environments but it should help.
 
