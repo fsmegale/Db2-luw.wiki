@@ -66,7 +66,7 @@ Now, add the App. Server sending several New Connections, making the daemons (th
 
 After your server came back, that means.. If you got a Connection Storm your Database Server had a very very slowdown or hang. So, you will start a RCA (Root Cause Analysis) with the Server working (out of the Connection Storm).
 
-So, after your server came back you need to check the Connection history. Maybe from DMC (Now, Db2 Genius) graphs or maybe any monitoring you have.
+So, after your server came back you need to check the Connection history. Maybe from DMC (now, Db2 Genius) graphs or maybe any monitoring you have.
 
 A graph like this is a clear Connection Storm:
 
@@ -139,9 +139,9 @@ But remember that those are possible messages. Maybe you will see only one type 
 
 This is a really complex question.
 
-Websphere Application Server has a mechanism called Surge Protection that is controlled by two properties, surge threshold and surge creation interval (see the References section for more information).
+Websphere Application Server has a mechanism called Surge Protection that is controlled by two properties, "Surge Threshold" and "Surge Creation Interval" (see the References section for more information).
 
-But I am never saw that configured by myself and I am not a Websphere Application Server support. But infrastructure of configured DataSources in the Websphere Application may or may not allow that protection to be configured. Talk to your Application Server team.
+But I never saw that configured by myself and I am not a Websphere Application Server specialist. But infrastructure of configured DataSources in the Websphere Application Server may or may not allow that protection to be configured. Talk to your Application Server team.
 
 Anyway, that Surge Protection or some configuration like tuning Connection Pool in the Application Server would prevent a Connection Storm.
 
@@ -150,7 +150,7 @@ Anyway, that Surge Protection or some configuration like tuning Connection Pool 
 Best practices performance (that includes the application consuming the database) will help to prevent the Connection Storm.
 
 Remember that Something must goes slow to trigger a Connection Storm.
-If WAS (Websphere Application Server) is good, database is good but the application. Then a storm may happen. If those are good but the Network. Again, storm may happen... You got it..
+If WAS (Websphere Application Server) is good, database is good but the application, then a storm may happen. If those are good but the Network, again, storm may happen... You got it..
 
 # How to make the Db2 Database resilient to the Connection Storm?
 
@@ -168,7 +168,7 @@ _Increasing the setting for DB2_NUM_CKPW_DAEMONS can decrease the time required 
 
 - limit MAXAPPLS and MAX_CONNECTIONS database configuration
 
-That is to limit the number of applications and connections. Makes sense...
+That is to limit the number of applications and connections. Makes sense... But, think that you limited it to 2.000 connections and you saw your database working thing with that quantity. But now, think all those 2.000 coming to database in seconds or few minutes. It's different if the connections were opened in hours.
 
 - Use WLM (Workload Manager)
 
@@ -193,13 +193,13 @@ But I saw Db2 Servers getting very very slow with CPU 100% and Load Average more
 
 ## What really helped?
 
-The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU was after enabling User Authentication Cache (see documentation about in the Reference sections).
+The only Connection Storm event I saw where the Db2 Server got resilient, that means.. A Connection Storm started and the Db2 Server didn't get topped CPU for much time was after enabling User Authentication Cache (see documentation about in the Reference sections).
 
 Note* : Authentication Cache is available since Db2 v11.5.3.0
 
-With the Cache enabled there is (not for a first action at least) a need to increase the db2ckpwd daemons (DB2_NUM_CKPW_DAEMONS) once those will not be used when the authentication is cached.
+With the Cache enabled there isn't a need to increase the db2ckpwd daemons (DB2_NUM_CKPW_DAEMONS) (not for a first action at least) once those will not be used when the authentication is cached.
 
-So no CPU is used for authentication during the storm. The authentication seems to be worst in such event with no cached users.
+So CPU is alleviated for authentication during the storm. The authentication seems to be worst in such event with no cached users.
 
 The Cache is enabled with AUTHN_CACHE_USERS and AUTHN_CACHE_DURATION  (db cfg).
 
@@ -210,8 +210,9 @@ db2 update db cfg using AUTHN_CACHE_USERS 1000  IMMEDIATE
 db2 update db cfg using AUTHN_CACHE_DURATION 1440 IMMEDIATE
 ```
 
-With that configuration I saw a Db2 Server during a Connection Storm working fine. And the graphs shows the Total Connections increasing when the 
-Authentication Time was decreasing (AVG_CONNECT_REQUEST_TIME is milliseconds):
+With that configuration I saw a Db2 Server during a Connection Storm working fine. 
+
+The graphs below from a real production environment with Authentication Cache enabled shows the Total Connections increasing when the Authentication Time was decreasing (AVG_CONNECT_REQUEST_TIME is milliseconds):
 
 <img width="555" height="634" alt="image" src="https://github.com/user-attachments/assets/312b793a-ed18-41ac-a0ba-fd3bd303139d" />
 
@@ -245,7 +246,7 @@ Max time an application spent to get its 1.000 connections: 27.4 seconds
 
 ## Cache Enabled
 
-We see Idle CPU. CPU gets topped too. It is for shorter time:
+We see Idle CPU. CPU gets topped too. It is for shorter time, around 26% of the time of the first test:
 
 
 <img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/bf0aaa75-33d9-498b-9295-8effcaa5ba3c" />
