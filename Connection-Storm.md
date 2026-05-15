@@ -290,6 +290,10 @@ Output example with Cache Enabled:
 <img width="719" height="252" alt="image" src="https://github.com/user-attachments/assets/a6fe1108-2afc-472e-bf1c-bfbbc4656104" />
 
 
+Output example with NO Cache:
+
+<img width="2017" height="587" alt="image" src="https://github.com/user-attachments/assets/69814fe4-1b56-424f-aa40-9ae501de677a" />
+
 
 - Check Connect and Authentication Time
 
