@@ -285,9 +285,10 @@ SELECT
 FROM TABLE(MON_GET_DATABASE(-2));
 ```
 
-Output example with Cache Enabled:
+Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
 
-<img width="719" height="252" alt="image" src="https://github.com/user-attachments/assets/a6fe1108-2afc-472e-bf1c-bfbbc4656104" />
+<img width="2014" height="584" alt="image" src="https://github.com/user-attachments/assets/650b2a15-e1f2-4051-abb5-669b112be321" />
+
 
 
 
