@@ -287,7 +287,8 @@ FROM TABLE(MON_GET_DATABASE(-2));
 
 Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
 
-<img width="2014" height="584" alt="image" src="https://github.com/user-attachments/assets/650b2a15-e1f2-4051-abb5-669b112be321" />
+<img width="2014" height="584" alt="image" src="https://github.com/user-attachments/assets/ff7cf000-5be6-4a3c-a403-8dd0d9dcec93" />
+
 
 
 
