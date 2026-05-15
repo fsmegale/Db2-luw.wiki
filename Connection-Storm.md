@@ -278,11 +278,17 @@ SELECT
     authn_cache_hits,
     CASE 
         WHEN authn_cache_lookups > 0 
-        THEN (CAST(authn_cache_hits AS FLOAT) / authn_cache_lookups) * 100 
+        THEN decimal((CAST(authn_cache_hits AS FLOAT) / authn_cache_lookups) * 100,9,2) 
         ELSE 0 
     END AS cache_hit_ratio
 FROM TABLE(MON_GET_DATABASE(-2));
 ```
+
+Output example with Cache Enabled:
+
+<img width="719" height="252" alt="image" src="https://github.com/user-attachments/assets/a6fe1108-2afc-472e-bf1c-bfbbc4656104" />
+
+
 
 - Check Connect and Authentication Time
 
@@ -327,6 +333,11 @@ WHERE 1 = 1
 FETCH FIRST 6000 ROWS ONLY
 WITH UR;
 ```
+
+Output example with Cache Enabled:
+
+<img width="2036" height="677" alt="image" src="https://github.com/user-attachments/assets/73bff854-27d0-47b3-89c2-3845afde0536" />
+
 
 
 # Conclusion
