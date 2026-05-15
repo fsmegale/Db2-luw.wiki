@@ -263,7 +263,7 @@ Max time an application spent to get its 1.000 connections: 10.9 seconds
 
 ## Comparing
 
-<img width="686" height="74" alt="image" src="https://github.com/user-attachments/assets/fb52514f-be11-4914-a1f0-ad0c5662acf5" />
+<img width="682" height="73" alt="image" src="https://github.com/user-attachments/assets/2a753fd7-1a6e-466d-9333-cef34e93877e" />
 
 
 
