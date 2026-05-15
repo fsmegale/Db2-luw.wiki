@@ -234,12 +234,13 @@ The output below is from sar.<br>
 We see Idle CPU column in the very right side.<br>
 CPU gets topped:
 
-<img width="567" height="547" alt="image" src="https://github.com/user-attachments/assets/f92e3fc1-5304-43f9-85f6-33f814f1207b" />
+<img width="647" height="917" alt="image" src="https://github.com/user-attachments/assets/f6d45426-70ae-44e4-ab67-d578bb43ba52" />
+<img width="647" height="1076" alt="image" src="https://github.com/user-attachments/assets/80f5e219-3610-419a-9a03-3e97e9c0bddf" />
 
 
 
-Average time each application spent to get their 1.000 connections: 24.2 seconds<br<
-Max time an application spent to get its 1.000 connections: 27.4 seconds
+Average time each application spent to get their 1.000 connections: 58.8 seconds<br<
+Max time an application spent to get its 1.000 connections: 58.1 seconds
 
 
 <img width="699" height="552" alt="image" src="https://github.com/user-attachments/assets/95067999-03e7-4531-833b-78fa266b3dc8" />
