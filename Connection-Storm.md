@@ -25,19 +25,18 @@ Connection Storm may be summarized in few phases:
 
 1- Something gets slow in some layer that answers the application. It could be the Application Server, the network, the database server. The slowdown could even include the Operation System from the Servers involved. It could be bad queries with slow response time. Anyway, something gets slow.
 
-2- The slowdown in some of the mentioned layers make the Application Server to terminate the connection and open a new connection with the same request that was slow before.
+2- The slowdown in some of the mentioned layers make the Application Server to open more connections to attend new request. The Application Server may also terminate the connection that was slow (by its an internal timeout) and open a new connection with the same request that was slow before.
 
-3- The first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those processes gets CPU. But Application Server keeps opening more connections then terminating those. That also causes the Connection Pool from the Application Sever to get full.
+3- About the terminated connections: the first connection that was terminated by the Application Server is gone in the point of view of the Application Server. But in the Database Server that connection should be processing yet, maybe finishing the authentication, maybe rolling back the transaction. And those processes gets CPU. But Application Server keeps opening more connections than terminating those. That causes the Connection Pool from the Application Sever to get full and Database Server to get very busy.
 
 4- That behavior becomes a loop. Actually, much more like a snow ball where things gets worst each second:
 
 - the App. Server opens a connection to the database
 - the slowdown makes the request to not answer in time to the App. Server
-- App. Server terminates the connection
-- App. Server opens a new connection with the same request as the first connection that was terminated
-- This time it could be now processing 2 connections in the database (the one terminated and the new one just opened)
-- The new connection isn't answered in time to the App. Server again. The App. Server terminates the connection and opens a new one
-- And this Opening and Terminating Connections increases very very fast like snow ball
+- App. Server opens more connections and times out others (but opens more than terminates)
+- Database gets busy processing new connections plus finishing connections that the Applications Server timed out.
+- The new connection isn't answered in time to the App. Server again. The App. Server then opens even more new ones.
+- And this Opening and Terminating Connections (specially Opening) increases very very fast like snow ball
 
 ## What happens in the database server? 
 
