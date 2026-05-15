@@ -336,7 +336,8 @@ WITH UR;
 
 Output example with Cache Enabled:
 
-<img width="2036" height="677" alt="image" src="https://github.com/user-attachments/assets/73bff854-27d0-47b3-89c2-3845afde0536" />
+<img width="2036" height="677" alt="image" src="https://github.com/user-attachments/assets/25d4f4d7-24ff-4fce-9109-b2963543b247" />
+
 
 
 
