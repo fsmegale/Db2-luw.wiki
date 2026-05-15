@@ -335,8 +335,9 @@ WITH UR;
 ```
 
 Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
+_output with "ORDER by TCONN_REQ_TIME DESC"_
 
-<img width="2019" height="579" alt="image" src="https://github.com/user-attachments/assets/b2ebccde-78a6-4879-a1b8-32135680ae81" />
+<img width="2012" height="583" alt="image" src="https://github.com/user-attachments/assets/bd76b7f3-3f80-476a-82c7-93884a54e324" />
 
 <br>
 <br>
@@ -344,8 +345,8 @@ Output example with Cache Enabled (you can open the screenshot in a new tab for 
 Output example with NO Cache (you can open the screenshot in a new tab for better view):
 <br>
 <br>
-
-<img width="2019" height="580" alt="image" src="https://github.com/user-attachments/assets/e123ad7e-0a31-4e02-8a91-a623d98afdeb" />
+_output with "ORDER by TCONN_REQ_TIME DESC"_
+<img width="2014" height="584" alt="image" src="https://github.com/user-attachments/assets/a4520d7d-b44a-492b-8f34-efb94b3d3957" />
 
 
 
