@@ -238,7 +238,7 @@ CPU gets topped:
 
 
 
-Average time each application spent to get their 1.000 connections: 58.8 seconds<br<
+Average time each application spent to get their 1.000 connections: 58.8 seconds<br>
 Max time an application spent to get its 1.000 connections: 58.1 seconds
 
 
@@ -247,7 +247,7 @@ Max time an application spent to get its 1.000 connections: 58.1 seconds
 
 ## Cache Enabled
 
-We see Idle CPU. CPU gets topped too. It is for shorter time, around 26% of the time of the first test:
+We see Idle CPU. CPU gets topped too. It is for shorter time, around 24% of the time of the first test:
 
 
 <img width="625" height="271" alt="image" src="https://github.com/user-attachments/assets/bf0aaa75-33d9-498b-9295-8effcaa5ba3c" />
