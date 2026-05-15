@@ -285,9 +285,9 @@ SELECT
 FROM TABLE(MON_GET_DATABASE(-2));
 ```
 
-Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
+Output example with Cache Enabled:
 
-<img width="2014" height="584" alt="image" src="https://github.com/user-attachments/assets/ff7cf000-5be6-4a3c-a403-8dd0d9dcec93" />
+<img width="701" height="280" alt="image" src="https://github.com/user-attachments/assets/3d16d9fb-3035-4c2f-ac65-56ca4b0cba43" />
 
 
 
@@ -339,7 +339,7 @@ WITH UR;
 
 Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
 
-<img width="1425" height="473" alt="image" src="https://github.com/user-attachments/assets/3144ab4c-3bd6-4e3e-8977-b54ceb0d718f" />
+<img width="2012" height="579" alt="image" src="https://github.com/user-attachments/assets/1b165d9a-26ec-4928-8c3c-8291431fa6f8" />
 
 <br>
 <br>
