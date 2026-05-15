@@ -294,7 +294,7 @@ Output example with Cache Enabled:
 
 
 Whit this query you can see the benefits of the cache. You can get some outputs of it before and after enabling the cache to compare. 
-_- Check Connect Request Time, Authentication Time and Authentication Processing Time._
+_- Check Connect Request Time, Authentication Time, Authentication Processing Time and Authentication Waits._
 ```
 WITH
 CONN_LIST AS (
