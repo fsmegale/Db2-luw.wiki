@@ -220,6 +220,7 @@ The graphs below from a real production environment with Authentication Cache en
 <br>
 That graph is from a Production system - Real Word, with Db2 v11.5.9.0 Linux.
 <br>
+
 ## Now, a test in a test environment
 
 Db2 v12.1.3.0
