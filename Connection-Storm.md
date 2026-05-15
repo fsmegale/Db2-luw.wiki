@@ -290,10 +290,6 @@ Output example with Cache Enabled:
 <img width="719" height="252" alt="image" src="https://github.com/user-attachments/assets/a6fe1108-2afc-472e-bf1c-bfbbc4656104" />
 
 
-Output example with NO Cache:
-
-<img width="2017" height="587" alt="image" src="https://github.com/user-attachments/assets/69814fe4-1b56-424f-aa40-9ae501de677a" />
-
 
 - Check Connect and Authentication Time
 
@@ -339,11 +335,13 @@ FETCH FIRST 6000 ROWS ONLY
 WITH UR;
 ```
 
-Output example with Cache Enabled:
+Output example with Cache Enabled (you can open the screenshot in a new tab for better view):
 
 <img width="1425" height="473" alt="image" src="https://github.com/user-attachments/assets/3144ab4c-3bd6-4e3e-8977-b54ceb0d718f" />
 
+Output example with NO Cache (you can open the screenshot in a new tab for better view):
 
+<img width="2017" height="587" alt="image" src="https://github.com/user-attachments/assets/69814fe4-1b56-424f-aa40-9ae501de677a" />
 
 
 
