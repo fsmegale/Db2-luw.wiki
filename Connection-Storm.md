@@ -241,7 +241,8 @@ CPU gets topped:
 Average time each application spent to get their 1.000 connections: 24.2 seconds<br<
 Max time an application spent to get its 1.000 connections: 27.4 seconds
 
-<img width="790" height="569" alt="image" src="https://github.com/user-attachments/assets/f8eca011-1350-447f-bc23-15f32de55395" />
+
+<img width="699" height="552" alt="image" src="https://github.com/user-attachments/assets/95067999-03e7-4531-833b-78fa266b3dc8" />
 
 
 ## Cache Enabled
