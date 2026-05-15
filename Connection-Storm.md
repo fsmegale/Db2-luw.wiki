@@ -225,11 +225,11 @@ That graph is from a Production system - Real Word, with Db2 v11.5.9.0 Linux.
 
 Db2 v12.1.3.0
 Linux
-4 java application opening 1000 connections each (total: 4.000 connections)
-The host was doing nothing else.
+4 java application opening 1000 connections each (total: 4.000 connections)<br>
+The host was doing nothing else.<br>
 The java application was build to open connections, only.
 
-## NO Cache
+### NO Cache
 
 The output below is from sar.<br>
 We see Idle CPU column in the very right side.<br>
@@ -246,7 +246,7 @@ Max time an application spent to get its 1.000 connections: 58.8 seconds
 <img width="699" height="552" alt="image" src="https://github.com/user-attachments/assets/95067999-03e7-4531-833b-78fa266b3dc8" />
 
 
-## Cache Enabled
+### Cache Enabled
 
 We see Idle CPU. CPU gets topped too. It is for shorter time, around 24% of the time of the first test:
 
