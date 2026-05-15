@@ -343,6 +343,7 @@ Output example with Cache Enabled (you can open the screenshot in a new tab for 
 <br>
 <br>
 Output example with NO Cache (you can open the screenshot in a new tab for better view):
+<br>
 
 <img width="2017" height="587" alt="image" src="https://github.com/user-attachments/assets/69814fe4-1b56-424f-aa40-9ae501de677a" />
 
