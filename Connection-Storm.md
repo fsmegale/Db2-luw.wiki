@@ -13,7 +13,7 @@ The intention of this post is to add information about:
 
 There are many articles about Connection Storm in the internet. I am referencing one in Reference section for more information about the Behavior.
 
-But, a breath about what Connection Storm is:
+But, a brief about what Connection Storm is:
 
 ## The short answer 
 
@@ -36,7 +36,7 @@ Connection Storm may be summarized in few phases:
 - App. Server opens more connections and times out others (but opens more than terminates)
 - Database gets busy processing new connections plus finishing connections that the Applications Server timed out.
 - The new connection isn't answered in time to the App. Server again. The App. Server then opens even more new ones.
-- And this Opening and Terminating Connections (specially Opening) increases very very fast like snow ball
+- And this Opening and Terminating Connections (especially Opening) increases very very fast like snow ball
 
 ## What happens in the database server? 
 
